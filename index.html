@@ -513,7 +513,7 @@
     else if (type !== 'sight') buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
     $('modalTitle').textContent = TYPE_LABEL[type] + ' 상세';
-    $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + rows + buttons +
+    $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
       '<hr style="margin:16px 0;border:none;border-top:1px solid #eee"><div style="font-weight:700;margin-bottom:8px;">💬 리뷰</div><div id="modalReviews"></div><button class="book-btn secondary" data-act="write">✍️ 이 장소 리뷰 쓰기</button>';
     renderModalReviews();
     $('infoModal').classList.add('show');
@@ -523,6 +523,7 @@
     var p = state.places[type].find(function (x) { return x.id === id; });
     var list = [];
     if (p && p.image) list.push({ src: p.image, cap: '대표 사진' });
+    if (p && p.photos) p.photos.forEach(function (ph) { if (safeUrl(ph.src)) list.push({ src: ph.src, cap: ph.cap || '사진' }); });
     reviewsFor(type, id).forEach(function (r) { r.images.forEach(function (src) { list.push({ src: src, cap: (r.date || '') + ' 리뷰 사진' }); }); });
     return list;
   }
