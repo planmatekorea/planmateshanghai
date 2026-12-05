@@ -19,6 +19,13 @@
     .app { max-width: 500px; margin: 0 auto; background: white; min-height: 100vh; position: relative; }
     .header { background: #1B2D5B; padding: 16px; position: sticky; top: 0; z-index: 100; }
     .logo-area { display: flex; justify-content: space-between; align-items: center; }
+    .share-chip { border: 1px solid #cfd6e6; background: #fff; color: #1B2D5B; border-radius: 14px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .share-box { text-align: center; }
+    .share-box img { width: 220px; max-width: 70%; height: auto; image-rendering: pixelated; border: 1px solid #e3e6ee; border-radius: 12px; padding: 8px; background: #fff; }
+    .share-box .url { font-size: 12px; color: #667; word-break: break-all; margin: 8px 0 12px; }
+    .share-box .row { display: flex; gap: 8px; }
+    .share-box .row button { flex: 1; padding: 12px 8px; border-radius: 12px; border: 0; background: #1B2D5B; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+    .share-box .row button.sub { background: #eef1f8; color: #1B2D5B; }
     .logo-image { height: 42px; border-radius: 12px; object-fit: contain; }
     .lang-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #E2C97A; }
     .search-bar { margin-top: 12px; display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.1); border-radius: 30px; padding: 4px 12px; }
@@ -195,8 +202,8 @@
 <div class="app">
   <div class="header">
     <div class="logo-area">
-      <img class="logo-image" id="headerLogo" alt="플랜메이트 로고">
-      <div class="lang-badge">🇰🇷 한국어</div>
+      <img class="logo-image" id="headerLogo" alt="플랜메이트 로고 (누르면 공유 QR)" role="button" tabindex="0" style="cursor:pointer">
+      <div style="display:flex;align-items:center;gap:8px"><button type="button" class="share-chip" id="shareBtn" aria-label="친구에게 앱 공유하기 (QR)">📲 QR 공유</button><div class="lang-badge">🇰🇷 한국어</div></div>
     </div>
     <div class="search-bar">
       <input type="text" id="searchInput" placeholder="가게명 또는 주소 검색..." autocomplete="off">
@@ -545,6 +552,21 @@
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(); });
     return Promise.resolve(legacy());
   }
+  // ===== 로고를 누르면 공유 QR: 친구가 카메라로 찍으면 같은 앱이 열려요 =====
+  var APP_URL = 'https://planmatekorea.github.io/planmateshanghai/';
+  function openShare() {
+    state.openItem = null; $('modalTitle').textContent = '📲 친구에게 앱 공유';
+    $('modalBody').innerHTML = '<div class="share-box"><img src="img/qr.png" alt="플랜메이트 QR코드"><div style="font-size:14px;line-height:1.6;margin-top:10px">카메라로 이 QR을 찍으면<br><b>플랜메이트</b>가 열려요</div><div class="url">' + esc(APP_URL) + '</div><div class="row"><button type="button" id="shareLink">🔗 링크 공유</button><button type="button" class="sub" id="shareCopy">복사</button></div><div style="font-size:12px;color:#667;margin-top:12px;line-height:1.5">열린 화면에서 <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요</div></div>';
+    $('infoModal').classList.add('show');
+    $('shareCopy').addEventListener('click', function () { copyText(APP_URL).then(function (ok) { toast(ok ? '링크를 복사했어요' : '복사에 실패했어요'); }); });
+    $('shareLink').addEventListener('click', function () {
+      if (navigator.share) navigator.share({ title: '플랜메이트 · 상하이 여행', text: '상하이 여행 가이드 앱이에요', url: APP_URL }).catch(function () {});
+      else copyText(APP_URL).then(function () { toast('링크를 복사했어요. 카톡에 붙여넣어 보내세요'); });
+    });
+  }
+  $('headerLogo').addEventListener('click', openShare);
+  $('headerLogo').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShare(); } });
+  $('shareBtn').addEventListener('click', openShare);
   function requestBooking(o) {
     var p = state.places[o.type].find(function (x) { return x.id === o.id; }); if (!p) return;
     window.open(CONFIG.KAKAO_URL, '_blank', 'noopener');  // 클릭 직후에 열어야 팝업으로 차단되지 않습니다
