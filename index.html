@@ -38,6 +38,11 @@
     .tab.active { color: #1B2D5B; border-bottom: 2px solid #C9A84C; font-weight: 700; }
     .panel { display: none; padding: 16px; min-height: 60vh; }
     .panel.active { display: block; }
+    body.searching .panel { display: none !important; }
+    body.searching #panel-search { display: block !important; }
+    .search-sec { font-weight: 800; color: #1B2D5B; margin: 14px 0 8px; font-size: 15px; }
+    .search-sec span { background: #C9A84C; color: #1B2D5B; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 4px; }
+    .search-head { font-size: 13px; color: #666; margin-bottom: 4px; }
     .empty { text-align: center; color: #aaa; padding: 40px 0; font-size: 13px; }
     .rest-card { background: white; border-radius: 16px; padding: 14px; margin-bottom: 12px; display: flex; gap: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: transform 0.1s; }
     .rest-card:active { transform: scale(0.98); }
@@ -206,7 +211,7 @@
       <div style="display:flex;align-items:center;gap:8px"><button type="button" class="share-chip" id="shareBtn" aria-label="친구에게 앱 공유하기 (QR)">📲 QR 공유</button><div class="lang-badge">🇰🇷 한국어</div></div>
     </div>
     <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="가게명 또는 주소 검색..." autocomplete="off">
+      <input type="text" id="searchInput" placeholder="맛집·관광지·호텔 통합 검색 (예: 베이징덕)" autocomplete="off">
       <button id="searchClearBtn" aria-label="검색 지우기">✕</button>
       <button class="nearby-btn" id="nearbyBtn">📍 내 주변</button>
     </div>
@@ -222,6 +227,7 @@
   </div>
 
   <div class="panel active" id="panel-list"><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div id="restaurantList"></div></div>
+  <div class="panel" id="panel-search"><div id="searchList"></div></div>
   <div class="panel" id="panel-sights"><div id="sightsList"></div></div>
   <div class="panel" id="panel-hotels"><div id="hotelsList"></div></div>
 
@@ -356,7 +362,7 @@
       flushOutbox();
     }).catch(function (e) {
       console.error(e);
-      ['restaurantList', 'sightsList', 'hotelsList', 'shopList'].forEach(function (id) { $(id).innerHTML = '<div class="empty">데이터를 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>'; });
+      ['restaurantList', 'sightsList', 'hotelsList', 'shopList', 'searchList'].forEach(function (id) { $(id).innerHTML = '<div class="empty">데이터를 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>'; });
     });
   }
 
@@ -450,13 +456,32 @@
   function reviewsFor(type, id) { return state.reviews.filter(function (r) { return r.type === type && r.targetId === id; }); }
   function avgOf(type, id) { var rr = reviewsFor(type, id); return rr.length ? (rr.reduce(function (a, b) { return a + b.rating; }, 0) / rr.length).toFixed(1) : null; }
 
+  // ===== 검색: 비슷한 말(동의어) 묶음 =====
+  var SYN = [
+    ['북경오리', '베이징덕', '베이징적', '북경덕', '베이징오리', '북경요리', '베이징요리', '카오야', '烤鸭', '北京烤鸭'],
+    ['후난', '호남', '후난요리', '호남요리', '샹차이', '상차이', '湘菜', '湖南'],
+    ['딤섬', '딤썸', '点心', '얌차', '飲茶'],
+    ['훠궈', '훠거', '火锅', '핫팟'],
+    ['양꼬치', '양고기', '羊肉串'],
+    ['사천', '쓰촨', '四川', '마라'],
+    ['꿔바로우', '궈바오로우', '동북탕수육', '锅包肉'],
+    ['상하이', '상해', '上海']
+  ];
+  function kwTerms(kw) {
+    var out = [kw];
+    if (kw.length < 2) return out;
+    SYN.forEach(function (g) {
+      if (g.some(function (w) { var x = w.toLowerCase(); return x === kw || (kw.length >= 2 && x.indexOf(kw) >= 0) || (x.length >= 2 && kw.indexOf(x) >= 0); })) g.forEach(function (w) { out.push(w.toLowerCase()); });
+    });
+    return out;
+  }
+
   // ===== 목록 화면 =====
   function matches(type, p) {
     if (isLocked(p) && (state.keyword || state.nearby)) return false;
     if (state.keyword) {
-      var kw = state.keyword;
       var hay = [p.name, p.nameKr, p.address, p.cat, p.desc, type === 'hotel' ? (p.stars + '성급') : ''].join(' ').toLowerCase();
-      if (hay.indexOf(kw) < 0) return false;
+      if (!kwTerms(state.keyword).some(function (t) { return hay.indexOf(t) >= 0; })) return false;
     }
     if (state.nearby) {
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') return false;
@@ -487,7 +512,21 @@
     var all = [{ name: '', emoji: '🛍️', label: '전체' }].concat(state.shopCats.map(function (c) { return { name: c.name, emoji: c.emoji, label: c.name }; }));
     $('shopCats').innerHTML = all.map(function (c) { return '<button type="button" class="shop-chip' + (state.shopCat === c.name ? ' on' : '') + '" data-cat="' + esc(c.name) + '">' + esc(c.emoji) + ' ' + esc(c.label) + '</button>'; }).join('');
   }
-  function renderAll() { renderType('rest', 'restaurantList'); renderType('sight', 'sightsList'); renderType('hotel', 'hotelsList'); renderShopChips(); renderType('shop', 'shopList'); if ($('infoModal').classList.contains('show') && state.openItem) renderModalReviews(); }
+  var TYPE_SECTION = { rest: '🍜 맛집', sight: '🏛️ 관광지', hotel: '🏨 호텔', shop: '🛍️ 쇼핑' };
+  function renderSearch() {
+    var on = !!(state.keyword && state.searchView);
+    document.body.classList.toggle('searching', on);
+    if (!on) return;
+    var html = '', total = 0;
+    ['rest', 'sight', 'hotel', 'shop'].forEach(function (t) {
+      var items = state.places[t].filter(function (p) { return !p.locked && matches(t, p); });
+      if (!items.length) return;
+      total += items.length;
+      html += '<div class="search-sec">' + TYPE_SECTION[t] + ' <span>' + items.length + '</span></div>' + items.map(function (p) { return card(t, p); }).join('');
+    });
+    $('searchList').innerHTML = '<div class="search-head">🔎 "' + esc(state.keyword) + '" 통합 검색 · ' + total + '곳</div>' + (total ? html : '<div class="empty">검색 결과가 없어요<br><small>다른 단어로 찾아보세요 (예: 베이징덕, 딤섬, 호텔)</small></div>');
+  }
+  function renderAll() { renderSearch(); renderType('rest', 'restaurantList'); renderType('sight', 'sightsList'); renderType('hotel', 'hotelsList'); renderShopChips(); renderType('shop', 'shopList'); if ($('infoModal').classList.contains('show') && state.openItem) renderModalReviews(); }
 
   // ===== 상세 모달 =====
   function mapLinks(addr) {
@@ -511,6 +550,7 @@
     var buttons = '';
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
     else if (type !== 'sight') buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
+    if (p.link && /^https:\/\//.test(p.link.url || '')) buttons += '<a class="book-btn secondary" style="display:block;text-align:center;text-decoration:none" href="' + esc(p.link.url) + '" target="_blank" rel="noopener">📝 ' + esc(p.link.label || '원문 보기') + '</a>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
     $('modalTitle').textContent = TYPE_LABEL[type] + ' 상세';
     $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
@@ -813,14 +853,14 @@
     t.addEventListener('click', function () {
       document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
       document.querySelectorAll('.panel').forEach(function (x) { x.classList.remove('active'); });
-      t.classList.add('active'); $('panel-' + t.dataset.tab).classList.add('active');
+      t.classList.add('active'); $('panel-' + t.dataset.tab).classList.add('active'); state.searchView = false; renderAll();
     });
   });
-  $('searchInput').addEventListener('input', function () { state.keyword = this.value.trim().toLowerCase(); renderAll(); });
-  $('searchClearBtn').addEventListener('click', function () { $('searchInput').value = ''; state.keyword = ''; state.nearby = null; renderAll(); });
+  $('searchInput').addEventListener('input', function () { state.keyword = this.value.trim().toLowerCase(); state.searchView = !!state.keyword; renderAll(); });
+  $('searchClearBtn').addEventListener('click', function () { $('searchInput').value = ''; state.keyword = ''; state.searchView = false; state.nearby = null; renderAll(); });
   $('nearbyBtn').addEventListener('click', nearby);
   $('shopCats').addEventListener('click', function (e) { var b = e.target.closest('.shop-chip'); if (!b) return; state.shopCat = b.dataset.cat; renderAll(); });
-  ['restaurantList', 'sightsList', 'hotelsList', 'shopList'].forEach(function (cid) {
+  ['restaurantList', 'sightsList', 'hotelsList', 'shopList', 'searchList'].forEach(function (cid) {
     $(cid).addEventListener('click', function (e) { if (e.target.closest('[data-act="pass"]')) { openPassModal(); return; } var c = e.target.closest('.rest-card'); if (c) { if (c.dataset.lock) openPassModal(); else openDetail(c.dataset.type, c.dataset.id); } });
   });
   $('modalClose').addEventListener('click', closeModal);
