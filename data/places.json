@@ -569,9 +569,9 @@
    "name": "THE BVLGARI BAR(上海宝格丽酒店)",
    "nameKr": "불가리 바 (상하이 불가리 호텔)",
    "address": "上海市静安区山西北路108弄 宝格丽酒店47层",
-   "phone": "",
+   "phone": "021-36067788",
    "hours": "10:00~다음날 01:00",
-   "price": "1인 약 417 RMB (따종디엔핑 기준)",
+   "price": "1인 약 420 RMB",
    "desc": "#상하이 #상해 #야경 #루프탑바 #불가리바 #불가리호텔 #宝格丽 #쑤허완 #애프터눈티 #칵테일",
    "mapQ": "THE BVLGARI BAR 上海宝格丽酒店",
    "geo": {
@@ -586,7 +586,47 @@
     "label": "블로그 후기 보기 (Margot K)"
    },
    "ord": 14,
-   "floor": "47층"
+   "floor": "47층",
+   "phoneNote": "호텔 대표번호",
+   "image": "img/rest15-01.jpg",
+   "photos": [
+    {
+     "src": "img/rest15-01.jpg",
+     "cap": "테라스 야경 (와이탄·루자주이 뷰)"
+    },
+    {
+     "src": "img/rest15-02.jpg",
+     "cap": "BVLGARI 사인과 야경"
+    },
+    {
+     "src": "img/rest15-03.jpg",
+     "cap": "창가 자리 동방명주 뷰"
+    },
+    {
+     "src": "img/rest15-04.jpg",
+     "cap": "낮 애프터눈 티"
+    },
+    {
+     "src": "img/rest15-05.jpg",
+     "cap": "칵테일과 아페리티보 안주"
+    },
+    {
+     "src": "img/rest15-06.jpg",
+     "cap": "칵테일"
+    },
+    {
+     "src": "img/rest15-07.jpg",
+     "cap": "디저트 진열대"
+    },
+    {
+     "src": "img/rest15-08.jpg",
+     "cap": "라운지"
+    },
+    {
+     "src": "img/rest15-09.jpg",
+     "cap": "라운지 복도"
+    }
+   ]
   },
   {
    "id": "rest16",
@@ -595,9 +635,9 @@
    "name": "人和馆(徐汇店)",
    "nameKr": "런허관 (쉬후이점)",
    "address": "上海市徐汇区肇嘉浜路407号 (지하철 嘉善路역 5번 출구 도보 230m)",
-   "phone": "",
-   "hours": "",
-   "price": "1인 약 186 RMB (高德지도 기준)",
+   "phone": "021-64030731",
+   "hours": "월~금 11:00~14:00, 16:45~21:30 / 토·일 11:00~21:30",
+   "price": "1인 약 186 RMB",
    "desc": "#상하이 #상해 #런허관 #人和馆 #미쉐린 #미쉐린1스타 #상하이요리 #본방요리 #本帮菜 #쉬후이 #웨이팅",
    "link": {
     "url": "https://blog.naver.com/margot365/224440320627",
@@ -610,7 +650,38 @@
     "lng": 121.458032
    },
    "lat": 31.20361,
-   "lng": 121.45345
+   "lng": 121.45345,
+   "image": "img/rest16-01.jpg",
+   "photos": [
+    {
+     "src": "img/rest16-01.jpg",
+     "cap": "런허관 쉬후이점 입구"
+    },
+    {
+     "src": "img/rest16-02.jpg",
+     "cap": "매장 안 (미쉐린 표시)"
+    },
+    {
+     "src": "img/rest16-03.jpg",
+     "cap": "게살 요리(蟹粉)와 밥"
+    },
+    {
+     "src": "img/rest16-04.jpg",
+     "cap": "홍샤오러우 (红烧肉)"
+    },
+    {
+     "src": "img/rest16-05.jpg",
+     "cap": "셩젠바오 (生煎包)"
+    },
+    {
+     "src": "img/rest16-06.jpg",
+     "cap": "다람쥐 쏘가리 (松鼠桂鱼)"
+    },
+    {
+     "src": "img/rest16-07.jpg",
+     "cap": "제철 채소볶음"
+    }
+   ]
   }
  ],
  "sights": [
