@@ -376,7 +376,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '4'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '5'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -593,6 +593,8 @@
     rest14: ['페이따추', '페이다추', '비대주', '费大厨'],
     rest15: ['불가리', '불가리바', '불가리 바', 'bvlgari', 'bulgari', '宝格丽'],
     rest16: ['런허관', '런허', '인화관', '人和馆', 'renheguan', '미쉐린'],
+    shop02: ['말차', '마차', '오트', '귀리', '초콜릿'], shop03: ['파기름국수', '총요우미엔', '총유반미엔', '파기름', '국수'], shop04: ['쿠키', '딸기', '블루베리', '두리안'], shop05: ['레몬', '음료', '무쿠니'], shop06: ['치즈', '아몬드', '과자'], shop07: ['시나몬', '계피', '강황', '향신료'],
+    shop01: ['콜게이트', '치약', '트리치약', '크리스마스', 'colgate', '高露洁', '牙膏'],
     hotel01: ['w호텔', '더블유', 'w hotel'],
     hotel02: ['리츠칼튼', '리츠', 'ritz']
   };
@@ -697,6 +699,8 @@
     if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phoneNote ? ' <span style="font-size:12px;color:#888">(' + esc(p.phoneNote) + ')</span>' : '') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
     if (p.price) rows += '<div class="modal-info-row"><span class="icon">💰</span> ' + esc(p.price) + '</div>';
     if (p.hours) rows += '<div class="modal-info-row"><span class="icon">🕒</span> ' + esc(p.hours) + '</div>';
+    if (p.note) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">💡</span><span style="flex:1;min-width:0">' + esc(p.note) + '</span></div>';
+    if (p.where) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">🛒</span><span style="flex:1;min-width:0">' + esc(p.where) + '</span></div>';
     if (type === 'rest' || (type === 'shop' && p.cat)) rows += '<div class="modal-info-row"><span class="icon">🏷️</span> ' + ((cat && cat.emoji) || (type === 'shop' ? '🛍️' : '🍜')) + ' ' + esc(p.cat || '') + '</div>';
     var buttons = '';
     if (type !== 'shop' && hasXY(p)) buttons += '<button class="book-btn" data-act="route">' + (isPicked(type, p.id) ? '✓ 동선에 담겼어요 (누르면 빼기)' : (type === 'hotel' ? '🏨 이 호텔에서 출발하기 (동선)' : '🗺️ 동선에 담기')) + '</button>';

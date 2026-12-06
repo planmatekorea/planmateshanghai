@@ -977,5 +977,174 @@
    "floor": "로비 52층"
   }
  ],
- "shops": []
+ "shops": [
+  {
+   "id": "shop01",
+   "cat": "기념품",
+   "emoji": "🎄",
+   "name": "高露洁 圣诞限定牙膏 (Colgate)",
+   "nameKr": "콜게이트 크리스마스 에디션 치약 (트리 치약)",
+   "where": "타오바오·티몰 슈퍼에서 구매 · 허마(盒马)는 다음날 배송 · 오프라인 판매처는 확인 안 됨",
+   "desc": "#콜게이트 #콜게이트치약 #크리스마스치약 #트리치약 #크리스마스선물 #선물추천 #타오바오 #티몰슈퍼 #허마 #아이치약",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224500001782",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 0,
+   "photos": [
+    {
+     "src": "img/shop01-01.jpg",
+     "cap": "트리 조각이 든 투명 젤"
+    },
+    {
+     "src": "img/shop01-02.jpg",
+     "cap": "콜게이트 한정판 치약 종류"
+    }
+   ],
+   "image": "img/shop01-01.jpg"
+  },
+  {
+   "id": "shop02",
+   "cat": "차·식품",
+   "emoji": "🍵",
+   "name": "贵州抹茶味脆墩墩黑巧燕麦",
+   "nameKr": "말차 다크초콜릿 오트 과자",
+   "where": "허마(盒马) 매장·허마 앱 배달",
+   "desc": "#허마 #盒马 #말차 #다크초콜릿 #오트밀과자 #개별포장 #선물추천 #나눠먹기",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224475863612",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 1,
+   "photos": [
+    {
+     "src": "img/shop02-01.jpg",
+     "cap": "상자 포장"
+    }
+   ],
+   "image": "img/shop02-01.jpg"
+  },
+  {
+   "id": "shop03",
+   "cat": "차·식품",
+   "emoji": "🍜",
+   "name": "上海葱油拌面",
+   "nameKr": "상하이 파기름국수 (총요우반미엔)",
+   "where": "허마(盒马) 매장·허마 앱 배달",
+   "desc": "#허마 #盒马 #총요우반미엔 #葱油拌面 #상하이음식 #간편식 #가성비 #아이들추천",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224475863612",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 2,
+   "note": "냉장 제품이라 면을 삶아야 해요 (호텔에선 조리 어려움) · 추운 계절엔 캐리어에 넣어 가져가도 괜찮아요",
+   "photos": [
+    {
+     "src": "img/shop03-01.jpg",
+     "cap": "상품 포장 (허마 공방)"
+    }
+   ],
+   "image": "img/shop03-01.jpg"
+  },
+  {
+   "id": "shop04",
+   "cat": "차·식품",
+   "emoji": "🍪",
+   "name": "双莓味厚切空气夹心曲奇",
+   "nameKr": "더블베리 샌드 쿠키",
+   "where": "허마(盒马) 매장·허마 앱 배달",
+   "desc": "#허마 #盒马 #샌드쿠키 #딸기 #블루베리 #티타임 #재구매템 #강추",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224475863612",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 3,
+   "note": "두리안 버전도 있어요: 猫山王榴莲味厚切空气夹心曲奇",
+   "photos": [
+    {
+     "src": "img/shop04-01.jpg",
+     "cap": "더블베리 상자"
+    },
+    {
+     "src": "img/shop04-02.jpg",
+     "cap": "개별 포장과 단면"
+    },
+    {
+     "src": "img/shop04-03.jpg",
+     "cap": "두리안 버전 상자"
+    }
+   ],
+   "image": "img/shop04-01.jpg"
+  },
+  {
+   "id": "shop05",
+   "cat": "차·식품",
+   "emoji": "🍋",
+   "name": "人间清醒酸柠 2700",
+   "nameKr": "레몬 드링크 (무설탕)",
+   "where": "허마(盒马) 매장·허마 앱 배달",
+   "desc": "#허마 #盒马 #레몬음료 #피로회복 #무쿠니 #편의점음료",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224475863612",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 4,
+   "note": "카페인이 들어 있어요 · 일본 편의점 무쿠니와 비슷한 맛",
+   "photos": [
+    {
+     "src": "img/shop05-01.jpg",
+     "cap": "레몬 드링크(오른쪽)와 GABA 음료(왼쪽)"
+    }
+   ],
+   "image": "img/shop05-01.jpg"
+  },
+  {
+   "id": "shop06",
+   "cat": "차·식품",
+   "emoji": "🧀",
+   "name": "芝心巴旦木叠叠一口脆",
+   "nameKr": "치즈 아몬드 한입 과자",
+   "where": "허마(盒马) 매장·허마 앱 배달",
+   "desc": "#허마 #盒马 #치즈과자 #아몬드 #맥주안주 #봉지과자 #가성비",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224475863612",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 5,
+   "price": "9.9 RMB",
+   "photos": [
+    {
+     "src": "img/shop06-01.jpg",
+     "cap": "봉지 포장"
+    },
+    {
+     "src": "img/shop06-02.jpg",
+     "cap": "개별 포장"
+    }
+   ],
+   "image": "img/shop06-01.jpg"
+  },
+  {
+   "id": "shop07",
+   "cat": "차·식품",
+   "emoji": "🫙",
+   "name": "盒马 广西肉桂粉 · 姜黄粉",
+   "nameKr": "허마 시나몬 가루 · 강황 가루",
+   "where": "허마(盒马) 매장·허마 앱 배달",
+   "desc": "#허마 #盒马 #시나몬가루 #강황가루 #식자재 #어르신선물",
+   "link": {
+    "url": "https://blog.naver.com/margot365/224475863612",
+    "label": "블로그 후기 보기 (Margot K)"
+   },
+   "ord": 6,
+   "note": "시나몬 가루 肉桂粉 / 강황 가루 姜黄粉로 찾으세요",
+   "photos": [
+    {
+     "src": "img/shop07-01.jpg",
+     "cap": "광시 시나몬 가루 (广西肉桂粉)"
+    }
+   ],
+   "image": "img/shop07-01.jpg"
+  }
+ ]
 }
