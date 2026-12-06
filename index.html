@@ -81,6 +81,7 @@
     .call { margin-left: 8px; background: #34c759; color: white; padding: 4px 12px; border-radius: 20px; text-decoration: none; font-size: 12px; }
     .book-btn { background: #1B2D5B; color: white; border: none; padding: 12px; border-radius: 12px; width: 100%; margin-top: 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 14px; }
     .book-btn:disabled { background: #d9dce3; color: #7b8190; cursor: default; }
+    .floor-kr { display: inline-block; background: #1B2D5B; color: #fff; font-size: 12px; border-radius: 8px; padding: 1px 7px; margin-left: 2px; white-space: nowrap; }
     .book-btn.blog-btn { display: block; text-align: center; text-decoration: none; background: #03C75A; color: #fff; margin-top: 8px; box-sizing: border-box; }
     .blog-hint { font-size: 11.5px; color: #888; text-align: center; margin-top: 5px; }
     .book-btn.secondary { background: #F5EDD4; color: #1B2D5B; margin-top: 8px; }
@@ -375,7 +376,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '3'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '4'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -510,6 +511,16 @@
     });
   }
 
+  // 시트로 추가한 장소에 이름으로 블로그 후기를 붙여요 (이름에 아래 말이 들어 있으면)
+  var SHEET_BLOGS = [
+    { keys: ['bvlgari', 'bulgari', '불가리', '宝格丽'], url: 'https://blog.naver.com/margot365/224446766360' },
+    { keys: ['人和馆', '人和館', '런허관', '런허'], url: 'https://blog.naver.com/margot365/224440320627' }
+  ];
+  function sheetBlog(p) {
+    var hay = (p.name + ' ' + p.nameKr).toLowerCase(), hit = null;
+    SHEET_BLOGS.some(function (b) { if (b.keys.some(function (k) { return hay.indexOf(k.toLowerCase()) > -1; })) { hit = b.url; return true; } return false; });
+    return hit;
+  }
   function applySheetPlaces(list) {
     if (!Array.isArray(list)) return;
     var added = { rest: [], sight: [], hotel: [], shop: [] };
@@ -523,6 +534,7 @@
       };
       if (typeof r.lat === 'number' && typeof r.lng === 'number') { p.lat = r.lat; p.lng = r.lng; }
       if (!p.name) return;
+      var bl = sheetBlog(p); if (bl) p.link = { url: bl, label: '블로그 후기 보기 (Margot K)' };
       added[r.type].push(p);
       if (r.type === 'shop' && p.cat && !state.shopCats.some(function (c) { return c.name === p.cat; })) state.shopCats.push({ name: p.cat, emoji: p.emoji || '🛍️' });
       if (r.type === 'rest' && p.cat && !state.categories.some(function (c) { return c.name === p.cat; })) state.categories.push({ name: p.cat, emoji: p.emoji || '🍜' });
@@ -579,6 +591,8 @@
     rest12: ['판로우', '판러우', '팬로우', '蘩楼'],
     rest13: ['칭녠싱추', '칭니엔싱추', '청년성주'],
     rest14: ['페이따추', '페이다추', '비대주', '费大厨'],
+    rest15: ['불가리', '불가리바', '불가리 바', 'bvlgari', 'bulgari', '宝格丽'],
+    rest16: ['런허관', '런허', '인화관', '人和馆', 'renheguan', '미쉐린'],
     hotel01: ['w호텔', '더블유', 'w hotel'],
     hotel02: ['리츠칼튼', '리츠', 'ritz']
   };
@@ -652,9 +666,18 @@
   function renderAll() { renderSearch(); renderType('rest', 'restaurantList'); renderType('sight', 'sightsList'); renderType('hotel', 'hotelsList'); renderShopChips(); renderType('shop', 'shopList'); if ($('infoModal').classList.contains('show') && state.openItem) renderModalReviews(); }
 
   // ===== 상세 모달 =====
-  function mapLinks(addr) {
-    var q = encodeURIComponent(addr);
-    return '<div class="map-buttons"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Google</a><a class="map-btn" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=' + q + '&callnative=1">高德地图</a></div>';
+  // 지도 3종 연결: 정확한 좌표(geo, 중국 지도 좌표계)가 있으면 그 자리에 핀을 꽂고, 없으면 중국어 가게 이름으로 검색해요
+  function mapName(p) {
+    if (p.mapQ) return p.mapQ;
+    var n = String(p.name || ''), m = /[(（]([^)）]*[\u4e00-\u9fff][^)）]*)[)）]/.exec(n);
+    return /[가-힣]/.test(n) && m ? m[1] : n;   // '예원(豫园)'처럼 한글 이름이면 괄호 속 중국어로 찾아요
+  }
+  function mapLinks(p) {
+    var name = mapName(p), en = encodeURIComponent(name), g = p.geo && typeof p.geo.lat === 'number' ? p.geo : null;
+    var google = g ? 'https://www.google.com/maps/search/?api=1&query=' + g.lat + ',' + g.lng : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' 上海');
+    var amap = g ? 'https://uri.amap.com/marker?position=' + g.lng + ',' + g.lat + '&name=' + en + '&coordinate=gaode&callnative=1' : 'https://uri.amap.com/search?keyword=' + en + '&city=310000&callnative=1';
+    var apple = g && typeof p.lat === 'number' ? 'https://maps.apple.com/?ll=' + p.lat + ',' + p.lng + '&q=' + en : 'https://maps.apple.com/?q=' + en + '&sll=31.2304,121.4737';   // Apple은 세계 좌표를 받아 스스로 중국 지도에 맞춰요
+    return '<div class="map-buttons"><a class="map-btn" target="_blank" rel="noopener" href="' + esc(amap) + '">高德地图</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(google) + '">Google 지도</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(apple) + '">Apple 지도</a></div>';
   }
 
   function openDetail(type, id) {
@@ -670,7 +693,7 @@
       : (p.image ? '<img class="modal-photo" id="modalPhoto" src="' + esc(safeUrl(p.image)) + '" alt="">' : '<div class="modal-emoji">' + esc(p.emoji || defEmoji(type, p)) + '</div>');
     var rows = '';
     if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + '성급 호텔' : '호텔') + '</div>';
-    if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + '<br>' + mapLinks(p.address) : '주소 없음') + '</span></div>';
+    if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
     if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
     if (p.price) rows += '<div class="modal-info-row"><span class="icon">💰</span> ' + esc(p.price) + '</div>';
     if (p.hours) rows += '<div class="modal-info-row"><span class="icon">🕒</span> ' + esc(p.hours) + '</div>';
