@@ -55,6 +55,19 @@
     .price { font-size: 11px; color: #888; margin-top: 4px; }
     .category-tag { background: #F5EDD4; padding: 2px 8px; border-radius: 12px; font-size: 10px; color: #8B6914; display: inline-block; margin-bottom: 6px; }
     .distance { font-size: 10px; color: #666; margin-top: 4px; }
+    .chain-badge { background: #1B2D5B; color: #fff; padding: 2px 7px; border-radius: 12px; font-size: 10px; font-weight: 700; display: inline-block; margin: 0 0 6px 4px; }
+    .chain-row { display: flex; align-items: center; gap: 8px; background: #EEF2FA; border: 1px solid #D5DDEE; border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; font-size: 14px; }
+    .chain-row b { color: #1B2D5B; }
+    .chain-row button { margin-left: auto; border: none; background: #1B2D5B; color: #fff; border-radius: 16px; padding: 7px 12px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+    .br-tools { display: flex; gap: 6px; margin: 4px 0 10px; }
+    .br-tools button { flex: 1; border: 1px solid #1B2D5B; background: #fff; color: #1B2D5B; border-radius: 10px; padding: 9px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .br-item { border: 1px solid #e6e8ef; border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; background: #fff; }
+    .br-item.near { border-color: #1B2D5B; box-shadow: 0 0 0 1px #1B2D5B inset; }
+    .br-name { font-weight: 700; font-size: 14px; line-height: 1.4; }
+    .br-addr { font-size: 12.5px; color: #555; margin: 3px 0 6px; line-height: 1.45; word-break: break-word; }
+    .br-dist { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: #E8590C; border-radius: 10px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
+    .br-item .map-buttons { margin-top: 0; }
+    .br-q { width: 100%; margin-top: 8px; border: none; background: #FFF4E5; color: #B45309; border-radius: 10px; padding: 9px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; overflow-y: auto; }
     .modal.show { display: flex; }
     .modal-content { background: white; max-width: 430px; width: 90%; border-radius: 20px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
@@ -376,7 +389,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '5'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '6'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -625,6 +638,7 @@
     if (state.nearby) {
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') return false;
       p._d = distanceKm(state.nearby.lat, state.nearby.lng, p.lat, p.lng);
+      if (p.branches) p.branches.forEach(function (b) { var w = brWgs(b), d = distanceKm(state.nearby.lat, state.nearby.lng, w.lat, w.lng); if (d < p._d) p._d = d; });   // 체인점은 가장 가까운 지점 거리
       if (p._d > state.nearby.radius) return false;
     } else { delete p._d; }
     return true;
@@ -638,7 +652,7 @@
     var thumb = p.image ? '<img src="' + esc(safeUrl(p.image)) + '" alt="" loading="lazy">' : esc(p.emoji || defEmoji(type, p));
     var sub = (type === 'rest' || type === 'shop') ? '<div class="rest-name-sub">' + esc(p.nameKr || '') + '</div>' : '';
     var line = type === 'sight' ? (p.address ? esc(p.address.slice(0, 30)) + '...' : '') : esc(p.price || '');
-    return '<div class="rest-card" data-type="' + type + '" data-id="' + esc(p.id) + '"><div class="rest-img">' + thumb + '</div><div class="rest-info"><div class="category-tag">' + tag + '</div><div class="rest-name">' + esc(p.name) + '</div>' + sub + (avg ? '<div class="stars">★ ' + avg + '</div>' : '') + '<div class="price">' + line + '</div>' + (p._d !== undefined ? '<div class="distance">📍 ' + p._d.toFixed(1) + 'km</div>' : '') + '</div>' + (type !== 'shop' ? addBtn(type, p) : '') + '</div>';
+    return '<div class="rest-card" data-type="' + type + '" data-id="' + esc(p.id) + '"><div class="rest-img">' + thumb + '</div><div class="rest-info"><div class="category-tag">' + tag + '</div>' + (p.branches && p.branches.length > 1 ? '<span class="chain-badge">🔗 체인 ' + p.branches.length + '곳</span>' : '') + '<div class="rest-name">' + esc(p.name) + '</div>' + sub + (avg ? '<div class="stars">★ ' + avg + '</div>' : '') + '<div class="price">' + line + '</div>' + (p._d !== undefined ? '<div class="distance">📍 ' + (p.branches && p.branches.length > 1 ? '가까운 지점 ' : '') + p._d.toFixed(1) + 'km</div>' : '') + '</div>' + (type !== 'shop' ? addBtn(type, p) : '') + '</div>';
   }
 
   function renderType(type, containerId) {
@@ -682,6 +696,54 @@
     return '<div class="map-buttons"><a class="map-btn" target="_blank" rel="noopener" href="' + esc(amap) + '">高德地图</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(google) + '">Google 지도</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(apple) + '">Apple 지도</a></div>';
   }
 
+  // ===== 체인점: 상하이 지점 목록 (고덕지도 좌표) · 내 위치에서 가까운 순 =====
+  // 지점 좌표는 중국 지도 좌표(GCJ-02)라서, 휴대폰 GPS(세계 좌표)와 거리를 잴 때는 세계 좌표로 바꿔요
+  function gcjOff(lat, lng) {
+    var a = 6378245, ee = 0.00669342162296594323, x = lng - 105, y = lat - 35;
+    var dLat = -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x)), dLng = 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+    var t = (20 * Math.sin(6 * x * Math.PI) + 20 * Math.sin(2 * x * Math.PI)) * 2 / 3;
+    dLat += t + (20 * Math.sin(y * Math.PI) + 40 * Math.sin(y / 3 * Math.PI)) * 2 / 3 + (160 * Math.sin(y / 12 * Math.PI) + 320 * Math.sin(y * Math.PI / 30)) * 2 / 3;
+    dLng += t + (20 * Math.sin(x * Math.PI) + 40 * Math.sin(x / 3 * Math.PI)) * 2 / 3 + (150 * Math.sin(x / 12 * Math.PI) + 300 * Math.sin(x / 30 * Math.PI)) * 2 / 3;
+    var r = lat / 180 * Math.PI, m = 1 - ee * Math.sin(r) * Math.sin(r), sm = Math.sqrt(m);
+    return { lat: dLat * 180 / ((a * (1 - ee)) / (m * sm) * Math.PI), lng: dLng * 180 / (a / sm * Math.cos(r) * Math.PI) };
+  }
+  function brWgs(b) { if (!b._w) { var o = gcjOff(b[2], b[3]); b._w = { lat: b[2] - o.lat, lng: b[3] - o.lng }; } return b._w; }
+  function brLabel(b) { var m = /[(（]([^)）]+)[)）]\s*$/.exec(b[0]); return m ? m[1] : b[0]; }
+  function brPlace(p, b) { var w = brWgs(b); return { name: b[0], mapQ: b[0], address: b[1], geo: { lat: b[2], lng: b[3] }, lat: w.lat, lng: w.lng }; }
+  function chainKr(p) { return String(p.nameKr || p.name || '').replace(/\s*[(（][^)）]*[)）]\s*$/, ''); }   // '헌지우이치엔(난징동루)' → '헌지우이치엔'
+  function canQueue(p) { return !!(QUEUE_SHOPS[p.id] || (p.branches && p.branches.length > 1)); }
+  var bv = { me: null };   // 지점 목록에서 쓰는 내 위치(세계 좌표)
+  function sortedBranches(p) {
+    var list = p.branches.map(function (b, i) { var w = brWgs(b); return { b: b, i: i, d: bv.me ? distanceKm(bv.me.lat, bv.me.lng, w.lat, w.lng) : null }; });
+    if (bv.me) list.sort(function (x, y) { return x.d - y.d; });
+    return list;
+  }
+  function openBranches(o) {
+    var p = rFind(o.type, o.id); if (!p || !p.branches) return;
+    state.openItem = o; $('modalTitle').textContent = '🔗 상하이 체인점';
+    var list = sortedBranches(p);
+    $('modalBody').innerHTML = '<div class="modal-name" style="font-size:17px">' + esc(chainKr(p)) + ' <span style="font-size:13px;color:#888;font-weight:600">· ' + p.branches.length + '곳</span></div>' +
+      '<div class="br-tools"><button type="button" data-act="bnear">📍 ' + (bv.me ? '내 위치 다시 잡기' : '내 근처 순으로 보기') + '</button></div>' +
+      (bv.me ? '<div class="blog-hint" style="margin:-4px 0 10px">내 위치에서 가까운 순이에요 · 직선거리라 실제 길은 조금 더 멀 수 있어요</div>' : '<div class="blog-hint" style="margin:-4px 0 10px">버튼을 누르면 내 위치에서 가까운 지점부터 보여드려요</div>') +
+      list.map(function (x, k) {
+        return '<div class="br-item' + (bv.me && k === 0 ? ' near' : '') + '"><div class="br-name">' + (bv.me && k === 0 ? '⭐ ' : '') + esc(brLabel(x.b)) + (x.d != null ? '<span class="br-dist">' + (x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
+          '<div class="br-addr">' + esc(x.b[1]) + '</div>' + mapLinks(brPlace(p, x.b)) +
+          '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>';
+      }).join('') +
+      '<div class="blog-hint">지점 정보는 고덕지도 기준이에요. 문을 닫았거나 옮긴 곳이 있을 수 있어요.</div>' +
+      '<button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
+    var mb = $('modalBody').closest('.modal-content'); if (mb) mb.scrollTop = 0;
+  }
+  function locateForBranches(o) {
+    if (!navigator.geolocation) { toast('위치 서비스를 지원하지 않아요'); return; }
+    toast('위치 가져오는 중...');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (distanceKm(31.23, 121.47, me.lat, me.lng) > 80) { toast('상하이에 도착하면 가까운 지점을 찾아드려요'); return; }
+      bv.me = me; openBranches(o);
+    }, function () { toast('위치 권한이 필요해요'); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }
+
   function openDetail(type, id) {
     var p = state.places[type].find(function (x) { return x.id === id; });
     if (!p) return;
@@ -697,6 +759,7 @@
     if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + '성급 호텔' : '호텔') + '</div>';
     if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
     if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phoneNote ? ' <span style="font-size:12px;color:#888">(' + esc(p.phoneNote) + ')</span>' : '') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
+    if (type === 'rest' && p.branches && p.branches.length > 1) rows += '<div class="chain-row">🔗 <span><b>체인점</b> · 상하이에 <b>' + p.branches.length + '곳</b></span><button type="button" data-act="branches">내 근처 지점 보기</button></div>';
     if (p.price) rows += '<div class="modal-info-row"><span class="icon">💰</span> ' + esc(p.price) + '</div>';
     if (p.hours) rows += '<div class="modal-info-row"><span class="icon">🕒</span> ' + esc(p.hours) + '</div>';
     if (p.note) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">💡</span><span style="flex:1;min-width:0">' + esc(p.note) + '</span></div>';
@@ -705,7 +768,7 @@
     var buttons = '';
     if (type !== 'shop' && hasXY(p)) buttons += '<button class="book-btn" data-act="route">' + (isPicked(type, p.id) ? '✓ 동선에 담겼어요 (누르면 빼기)' : (type === 'hotel' ? '🏨 이 호텔에서 출발하기 (동선)' : '🗺️ 동선에 담기')) + '</button>';
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
-    else if (type === 'rest' && QUEUE_SHOPS[p.id]) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
+    else if (type === 'rest' && canQueue(p)) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight') buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
     var blogUrl = (p.link && p.link.url) || p.blog || '';
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
@@ -1138,7 +1201,7 @@
     if (route.opt.from === 'me' && route.me) return route.me;
     return null;
   }
-  function amapLink(p) { return 'https://uri.amap.com/search?keyword=' + encodeURIComponent(p.address || p.name) + '&city=上海&callnative=1'; }
+  function amapLink(p) { var g = p.geo && typeof p.geo.lat === 'number' ? p.geo : null; return g ? 'https://uri.amap.com/marker?position=' + g.lng + ',' + g.lat + '&name=' + encodeURIComponent(mapName(p)) + '&coordinate=gaode&callnative=1' : 'https://uri.amap.com/search?keyword=' + encodeURIComponent(p.address || p.name) + '&city=上海&callnative=1'; }
   function shortName(p) { return p.nameKr || p.name; }
   function renderRoute() {
     var v = $('routeView'), stops = pickedStops(), h = pickedHotel(), base = routeBase(), o = route.opt;
@@ -1272,23 +1335,27 @@
 
   // ===== 줄서기 (시범): 손님 요청 → 채우가 점평에서 번호표 → 손님은 '내 줄서기' 링크로 예상 순서를 봐요 =====
   var QUEUE_SHOPS = { rest05: { min: 5 } };   // 줄서기 받는 가게와 한 팀이 빠지는 평균 시간(분)
-  var qf = { day: 0, time: 'now', people: 2, name: '' };
+  var qf = { day: 0, time: 'now', people: 2, name: '', branch: -1, bfor: '' };
   function openQueueForm(o) {
     var p = rFind(o.type, o.id); if (!p) return;
     state.openItem = o; $('modalTitle').textContent = '🕒 줄서기 요청 (시범 운영)';
+    if (qf.bfor !== p.id) { qf.bfor = p.id; qf.branch = -1; }
+    var hasBr = p.branches && p.branches.length > 1;
+    if (hasBr && qf.branch < 0) qf.branch = bv.me ? sortedBranches(p)[0].i : p.branches.findIndex(function (b) { return p.geo && Math.abs(b[2] - p.geo.lat) < 0.002 && Math.abs(b[3] - p.geo.lng) < 0.002; });
+    var brSel = hasBr ? '<div class="qf-row"><b>어느 지점?</b><select id="qfBranch" style="width:100%;padding:10px;border:1px solid #d4d8e4;border-radius:10px;font-size:15px;font-family:inherit"><option value="-1">지점을 골라주세요</option>' + sortedBranches(p).map(function (x) { return '<option value="' + x.i + '"' + (x.i === qf.branch ? ' selected' : '') + '>' + esc(brLabel(x.b)) + (x.d != null ? ' · ' + x.d.toFixed(1) + 'km' : '') + '</option>'; }).join('') + '</select></div>' : '';
     var times = ['now']; for (var h = 11; h <= 22; h++) { times.push(h + ':00'); times.push(h + ':30'); }
     function chip(k, v, label) { return '<button type="button" class="rv-chip' + (String(qf[k]) === String(v) ? ' on' : '') + '" data-qk="' + k + '" data-qv="' + esc(v) + '">' + label + '</button>'; }
-    $('modalBody').innerHTML = '<div class="modal-name" style="font-size:17px">' + esc(shortName(p)) + '</div>' +
+    $('modalBody').innerHTML = '<div class="modal-name" style="font-size:17px">' + esc(hasBr ? chainKr(p) : shortName(p)) + '</div>' + brSel +
       '<div class="qf-row"><b>언제 가세요?</b><div class="chips">' + chip('day', 0, '오늘') + chip('day', 1, '내일') + '</div></div>' +
       '<div class="qf-row"><b>도착 예정 시간</b><select id="qfTime" style="width:100%;padding:10px;border:1px solid #d4d8e4;border-radius:10px;font-size:15px;font-family:inherit">' + times.map(function (t) { return '<option value="' + t + '"' + (qf.time === t ? ' selected' : '') + '>' + (t === 'now' ? '지금 바로 (1시간 안)' : t + '쯤') + '</option>'; }).join('') + '</select></div>' +
       '<div class="qf-row"><b>인원</b><div class="chips">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return chip('people', n, n + (n === 8 ? '명+' : '명')); }).join('') + '</div></div>' +
       '<div class="qf-row"><b>이름 (카톡 닉네임)</b><input id="qfName" maxlength="20" placeholder="예: 김플랜" value="' + esc(qf.name) + '"></div>' +
-      '<div class="qf-note">카톡으로 요청을 보내주시면, 운영자가 대중점평(大众点评)에서 <b>대신 번호표</b>를 뽑아 드려요.<br>번호표를 뽑으면 <b>실제 남은 팀 수를 보여주는 링크</b>를 보내 드려요.<br>· <b>줄서기 대행료(예약금) ' + CONFIG.QUEUE_FEE.toLocaleString() + '원</b> — 송금 확인 후 번호표를 뽑아요<br>· 번호표를 못 뽑으면 전액 돌려드려요. 호명 때 자리에 없어 순서가 넘어간 경우는 환불이 안 돼요<br>· 지금은 칠리스만 시범 운영 중이에요</div>' +
+      '<div class="qf-note">카톡으로 요청을 보내주시면, 운영자가 대중점평(大众点评)에서 <b>대신 번호표</b>를 뽑아 드려요.<br>번호표를 뽑으면 <b>실제 남은 팀 수를 보여주는 링크</b>를 보내 드려요.<br>· <b>줄서기 대행료(예약금) ' + CONFIG.QUEUE_FEE.toLocaleString() + '원</b> — 송금 확인 후 번호표를 뽑아요<br>· 번호표를 못 뽑으면 전액 돌려드려요. 호명 때 자리에 없어 순서가 넘어간 경우는 환불이 안 돼요<br>· 시범 운영 중이라 가게·시간에 따라 못 도와드릴 수도 있어요 (그때는 바로 알려드려요)</div>' +
       '<button class="book-btn" data-act="qsend">💬 카톡으로 줄서기 요청 보내기</button><button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
   }
   function queueRequestText(p) {
     var d = new Date(Date.now() + qf.day * 864e5), wd = '일월화수목금토'[d.getDay()];
-    return ['[플랜메이트 줄서기 요청]', '가게: ' + shortName(p) + ' / ' + p.name, '날짜: ' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + wd + ')' + (qf.day ? ' 내일' : ' 오늘'), '도착 예정: ' + (qf.time === 'now' ? '지금 바로 (1시간 안)' : qf.time + '쯤'), '인원: ' + qf.people + (qf.people === 8 ? '명 이상' : '명'), '이름: ' + (qf.name || '(카톡 닉네임)'), '', '※ 대행료 ' + CONFIG.QUEUE_FEE.toLocaleString() + '원 송금 안내를 받은 뒤 진행돼요', '※ 번호표를 뽑으면 줄서기 링크를 보내드려요'].join('\n');
+    return ['[플랜메이트 줄서기 요청]', '가게: ' + (p.branches && p.branches[qf.branch] ? chainKr(p) : shortName(p) + ' / ' + p.name)].concat(p.branches && p.branches[qf.branch] ? ['지점: ' + p.branches[qf.branch][0], '지점 주소: ' + p.branches[qf.branch][1]] : []).concat(['날짜: ' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + wd + ')' + (qf.day ? ' 내일' : ' 오늘'), '도착 예정: ' + (qf.time === 'now' ? '지금 바로 (1시간 안)' : qf.time + '쯤'), '인원: ' + qf.people + (qf.people === 8 ? '명 이상' : '명'), '이름: ' + (qf.name || '(카톡 닉네임)'), '', '※ 대행료 ' + CONFIG.QUEUE_FEE.toLocaleString() + '원 송금 안내를 받은 뒤 진행돼요', '※ 번호표를 뽑으면 줄서기 링크를 보내드려요']).join('\n');
   }
 
   // 손님용 '내 줄서기' 화면: 링크(#q=가게~번호~앞팀수~확인시각~팀당분)를 열면 보여요
@@ -1338,7 +1405,8 @@
     var q = qv.data; if (!q) return;
     var top = '<div class="gv-in"><div class="gv-top"><button type="button" data-qv="close">‹ 앱으로</button><span class="gv-t">🕒 내 줄서기</span><span></span></div>';
     if (!q.loaded) { $('queueView').innerHTML = top + '<div class="qv-card">' + (q.err ? esc(q.err) : (CONFIG.SUPABASE_URL ? '줄서기 정보를 불러오는 중...' : '줄서기 서버가 아직 준비되지 않았어요. 카톡으로 문의해 주세요.')) + '</div></div>'; return; }
-    var p = rFind('rest', q.shop) || { name: '', nameKr: '식당', id: q.shop };
+    var sp = String(q.shop || '').split('@'), p = rFind('rest', sp[0]) || { name: '', nameKr: '식당', id: q.shop }, qb = p.branches && p.branches[+sp[1]];
+    if (qb) p = Object.assign({}, p, { nameKr: chainKr(p), name: qb[0], mapQ: qb[0], address: qb[1], floor: '', phone: '', geo: { lat: qb[2], lng: qb[3] } });
     var now = Date.now(), ago = Math.max(0, Math.round((now - q.at) / 60000));
     var gone = Math.max(0, Math.floor((now - q.at) / 60000 / q.rate)), guess = Math.max(0, q.ahead - gone);
     var stage = guess <= 3 || q.ahead <= 3 ? 3 : (guess * q.rate <= 15 ? 2 : 1), afterMeal = q.status === 'done' && ago >= 10, ended = q.status === 'done' || q.status === 'cancelled';
@@ -1401,13 +1469,17 @@
     var pc = e.target.closest('.pcar-img'); if (pc) { openGallery(galleryFor(o.type, o.id), Number(pc.dataset.pi) || 0); return; }
     var im = e.target.closest('.review-img');
     if (im) { var list = galleryFor(o.type, o.id), i = list.findIndex(function (g) { return g.src === im.dataset.src; }); openGallery(list, Math.max(0, i)); return; }
-    var qc = e.target.closest('[data-qk]'); if (qc) { qf.name = ($('qfName').value || '').trim(); qf.time = $('qfTime').value; qf[qc.dataset.qk] = Number(qc.dataset.qv); openQueueForm(o); return; }
+    var qc = e.target.closest('[data-qk]'); if (qc) { qf.name = ($('qfName').value || '').trim(); qf.time = $('qfTime').value; if ($('qfBranch')) qf.branch = Number($('qfBranch').value); qf[qc.dataset.qk] = Number(qc.dataset.qv); openQueueForm(o); return; }
     var act = e.target.dataset.act;
+    if (act === 'branches') { openBranches(o); return; }
+    if (act === 'bnear') { locateForBranches(o); return; }
+    if (act === 'qbranch') { var bp = rFind(o.type, o.id); qf.bfor = bp ? bp.id : ''; qf.branch = Number(e.target.dataset.bi); openQueueForm(o); return; }
     if (act === 'queue') { openQueueForm(o); return; }
     if (act === 'qback') { openDetail(o.type, o.id); return; }
     if (act === 'qsend') {
       var qp = rFind(o.type, o.id); if (!qp) return;
       qf.name = ($('qfName').value || '').trim(); qf.time = $('qfTime').value;
+      if ($('qfBranch')) { qf.branch = Number($('qfBranch').value); if (qf.branch < 0) { toast('어느 지점인지 골라주세요'); $('qfBranch').focus(); return; } }
       window.open(CONFIG.KAKAO_URL, '_blank', 'noopener');
       copyText(queueRequestText(qp)).then(function (ok) { toast(ok ? '요청서를 복사했어요. 카톡 채팅창에 붙여넣어 보내주세요' : '복사에 실패했어요. 카톡에 가게·시간·인원을 알려주세요'); });
       return;

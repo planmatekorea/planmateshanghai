@@ -46,6 +46,7 @@
   <div class="card">
     <h2>① 요청 받으면: 송금 안내</h2>
     <div class="row"><select id="shop"></select></div>
+    <div class="row" id="branchRow" style="margin-top:8px;display:none"><select id="branch"></select></div>
     <div class="row" style="margin-top:8px"><input id="cname" placeholder="손님 이름 (예: 김플랜)"></div>
     <pre id="payMsg"></pre>
     <div class="btns"><button data-copy="payMsg">송금 안내 복사</button><button class="sub" id="copyZh">📋 중국어 가게 이름</button></div>
@@ -97,7 +98,18 @@
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, legacyCopy);
     return Promise.resolve(legacyCopy());
   }
-  function shopById(id) { return shops.find(function (s) { return s.id === id; }) || { id: id, name: id, nameKr: id }; }
+  function brLabel(b) { var m = /[(（]([^)）]+)[)）]\s*$/.exec(b[0]); return m ? m[1] : b[0]; }
+  // 체인점 지점은 'rest07@3'처럼 가게 id 뒤에 @지점번호를 붙여 저장해요
+  function shopById(id) {
+    var sp = String(id).split('@'), s = shops.find(function (x) { return x.id === sp[0]; }) || { id: id, name: id, nameKr: id }, b = s.branches && s.branches[+sp[1]];
+    return b ? { id: id, name: b[0], nameKr: kr(s).replace(/\s*[(（][^)）]*[)）]\s*$/, '') + ' ' + brLabel(b), address: b[1] } : s;
+  }
+  function curShop() { var b = $('branchRow').style.display !== 'none' ? parseInt($('branch').value, 10) : -1; return $('shop').value + (b >= 0 ? '@' + b : ''); }
+  function fillBranches() {
+    var s = shops.find(function (x) { return x.id === $('shop').value; }), list = s && s.branches && s.branches.length > 1 ? s.branches : null;
+    $('branchRow').style.display = list ? '' : 'none';
+    if (list) $('branch').innerHTML = '<option value="-1">🔗 지점 선택 (체인 ' + list.length + '곳)</option>' + list.map(function (b, i) { return '<option value="' + i + '">' + esc(brLabel(b)) + ' — ' + esc(b[1].slice(0, 24)) + '</option>'; }).join('');
+  }
   function kr(s) { return (s.nameKr || s.name || '').replace(/^[A-Za-z&'’\s]+(?=[가-힣])/, ''); }
   function hm(ms) { return new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' }); }
   function pin() { return localStorage.getItem('pm_qpin') || ''; }
@@ -125,7 +137,7 @@
 
   // ----- 문구 -----
   function payMsg() {
-    var s = shopById($('shop').value), n = $('cname').value.trim() || '고객';
+    var s = shopById(curShop()), n = $('cname').value.trim() || '고객';
     return '[플랜메이트] ' + n + '님, ' + kr(s) + ' 줄서기 대행 가능해요! 🙌\n\n대행료(예약금) ' + FEE.toLocaleString() + '원을 송금해 주시면 바로 대중점평에서 번호표를 뽑아 드릴게요.\n' + (PAY_URL ? '송금 👉 ' + PAY_URL + '\n' : '(송금 계좌는 이어서 보내드릴게요)\n') + '\n· 번호표를 못 뽑으면 전액 돌려드려요\n· 호명 때 자리에 없어 순서가 넘어가면 환불이 어려워요';
   }
   function msgIssued(t) {
@@ -201,7 +213,8 @@
   $('create').addEventListener('click', function () {
     var no = $('no').value.trim().toUpperCase(), ahead = parseInt($('ahead').value, 10);
     if (!no || isNaN(ahead)) { toast('번호표와 앞 팀 수를 넣어 주세요'); return; }
-    var t = { id: newId(), shop: $('shop').value, no: no, ahead: ahead, rate: parseFloat($('rate').value) || 5, status: 'waiting' };
+    if ($('branchRow').style.display !== 'none' && parseInt($('branch').value, 10) < 0) { toast('어느 지점인지 골라 주세요'); $('branch').focus(); return; }
+    var t = { id: newId(), shop: curShop(), no: no, ahead: ahead, rate: parseFloat($('rate').value) || 5, status: 'waiting' };
     names[t.id] = $('cname').value.trim(); save('pm_qnames', names);
     $('create').disabled = true;
     rpcSave(t).then(function (r) {
@@ -221,19 +234,20 @@
     else { var txt = d === 'c-issued' ? msgIssued(t) : d === 'c-near' ? msgNear(t) : d === 'c-update' ? msgUpdate(t) : link(t); copy(txt).then(function (ok) { toast(ok ? '복사했어요. 카톡에 붙여넣으세요' : '복사 실패'); }); }
   });
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) copy($(b.dataset.copy).textContent).then(function (ok) { toast(ok ? '복사했어요' : '복사 실패'); }); });
-  $('copyZh').addEventListener('click', function () { var n = shopById($('shop').value).name; copy(n).then(function (ok) { toast(ok ? '복사했어요: ' + n : '복사 실패'); }); });
+  $('copyZh').addEventListener('click', function () { var n = shopById(curShop()).name; copy(n).then(function (ok) { toast(ok ? '복사했어요: ' + n : '복사 실패'); }); });
   $('savePin').addEventListener('click', function () { localStorage.setItem('pm_qpin', $('pin').value); toast('비밀번호를 이 폰에 저장했어요'); refresh(); });
   $('reload').addEventListener('click', refresh);
-  ['shop', 'cname'].forEach(function (k) { $(k).addEventListener('input', function () { $('payMsg').textContent = payMsg(); }); });
-  $('shop').addEventListener('change', function () { $('rate').value = RATE[$('shop').value] || 5; });
+  ['shop', 'branch', 'cname'].forEach(function (k) { $(k).addEventListener('input', function () { $('payMsg').textContent = payMsg(); }); });
+  $('shop').addEventListener('change', function () { $('rate').value = RATE[$('shop').value] || 5; fillBranches(); $('payMsg').textContent = payMsg(); });
+  $('branch').addEventListener('change', function () { $('payMsg').textContent = payMsg(); });
   $('pin').value = pin();
   if (!LIVE) { $('setupWarn').style.display = 'block'; $('setupWarn').innerHTML = '⚠️ 아직 Supabase가 연결되지 않아 <b>임시 방식</b>으로 동작해요. 숫자를 바꿀 때마다 <b>새 링크 문구</b>를 손님에게 보내야 해요.'; }
   setInterval(function () { if (rows.length) draw(); }, 60000);
 
   fetch('places.json?v=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return fetch('data/places.json?v=' + Date.now()).then(function (r) { return r.json(); }); }).then(function (d) {
     shops = (d.restaurants || []).filter(function (s) { return s.address; });
-    $('shop').innerHTML = shops.map(function (s) { return '<option value="' + esc(s.id) + '">' + (RATE[s.id] ? '★ ' : '') + esc(kr(s)) + ' — ' + esc(s.name) + '</option>'; }).join('');
-    $('shop').value = DEFAULT_SHOP; $('rate').value = RATE[DEFAULT_SHOP] || 5; $('payMsg').textContent = payMsg(); refresh();
+    $('shop').innerHTML = shops.map(function (s) { return '<option value="' + esc(s.id) + '">' + (RATE[s.id] ? '★ ' : '') + (s.branches && s.branches.length > 1 ? '🔗 ' : '') + esc(kr(s)) + ' — ' + esc(s.name) + '</option>'; }).join('');
+    $('shop').value = DEFAULT_SHOP; fillBranches(); $('rate').value = RATE[DEFAULT_SHOP] || 5; $('payMsg').textContent = payMsg(); refresh();
   }).catch(function () { toast('가게 목록을 못 불러왔어요'); });
 })();
 </script>
