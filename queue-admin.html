@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>플랜메이트 줄서기 관리</title>
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f6f7fb; color: #222; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 14px 60px; }
+  header { background: #1B2D5B; color: #fff; padding: 14px 16px; font-weight: 800; font-size: 17px; position: sticky; top: 0; z-index: 2; }
+  header small { display: block; font-weight: 500; font-size: 12px; color: #C9A84C; margin-top: 2px; }
+  .card { background: #fff; border-radius: 14px; padding: 14px; margin-top: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card h2 { font-size: 15px; margin: 0 0 10px; color: #1B2D5B; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #1B2D5B; margin: 10px 0 5px; }
+  input, select { width: 100%; box-sizing: border-box; border: 1px solid #d4d8e4; border-radius: 10px; padding: 10px; font-size: 16px; font-family: inherit; background: #fff; }
+  .row { display: flex; gap: 8px; align-items: flex-end; } .row > * { flex: 1; }
+  button { border: none; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; background: #1B2D5B; color: #fff; }
+  button.sub { background: #fff; color: #1B2D5B; border: 1px solid #d4d8e4; }
+  button.gold { background: #C9A84C; color: #1B2D5B; }
+  button.red { background: #fff; color: #B0301A; border: 1px solid #f0c4bb; }
+  button:disabled { opacity: .5; }
+  .hint { font-size: 12px; color: #888; margin-top: 6px; line-height: 1.5; }
+  .warn { background: #FFF4DC; color: #8A5A00; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.6; margin-top: 12px; }
+  pre { white-space: pre-wrap; word-break: break-all; font-family: inherit; font-size: 13.5px; line-height: 1.55; margin: 8px 0; background: #F6F7FB; border-radius: 8px; padding: 9px; }
+  .tk { border: 1px solid #e3e6ee; border-radius: 14px; padding: 12px; margin-top: 10px; }
+  .tk-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .tk-no { font-size: 22px; font-weight: 900; color: #1B2D5B; }
+  .tk-ahead { font-size: 30px; font-weight: 900; text-align: center; margin: 6px 0 2px; }
+  .tk-meta { font-size: 12px; color: #888; text-align: center; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; } .btns button { flex: 1; min-width: 64px; padding: 9px 6px; font-size: 13px; }
+  .big button { font-size: 20px; padding: 12px 6px; }
+  .shot { display: block; text-align: center; margin-top: 6px; background: #1F8A5B; color: #fff; border-radius: 10px; padding: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .shot small { font-weight: 500; opacity: .85; }
+  .st { font-size: 12px; border-radius: 8px; padding: 2px 8px; background: #EEF3FF; color: #1B2D5B; }
+  details summary { cursor: pointer; font-size: 13px; color: #1B2D5B; font-weight: 700; margin-top: 10px; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1B2D5B; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
+  #toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<header>🕒 줄서기 관리 (운영자용)<small>점평에서 확인한 실제 숫자를 입력하면 손님 화면이 20초 안에 바뀌어요</small></header>
+<div class="wrap">
+  <div id="setupWarn" class="warn" style="display:none"></div>
+
+  <div class="card">
+    <h2>① 요청 받으면: 송금 안내</h2>
+    <div class="row"><select id="shop"></select></div>
+    <div class="row" style="margin-top:8px"><input id="cname" placeholder="손님 이름 (예: 김플랜)"></div>
+    <pre id="payMsg"></pre>
+    <div class="btns"><button data-copy="payMsg">송금 안내 복사</button><button class="sub" id="copyZh">📋 중국어 가게 이름</button></div>
+    <div class="hint">송금이 확인되면 → 중국어 이름을 점평 검색창에 붙여넣고 排队(줄서기)로 번호표를 뽑으세요.<br>📷 캡처는 <b>번호표·남은 팀 부분만</b> 보이게 잘라서 올리세요 (전화번호·계정 이름이 보이지 않게).</div>
+  </div>
+
+  <div class="card">
+    <h2>② 번호표 등록</h2>
+    <div class="row">
+      <div><label>번호표</label><input id="no" placeholder="A057" autocapitalize="characters"></div>
+      <div><label>앞에 남은 팀</label><input id="ahead" type="number" inputmode="numeric" min="0" placeholder="12"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="create">등록하고 손님 링크 만들기</button></div>
+    <div class="hint">한 팀 평균 시간(참고 예상용): <input id="rate" type="number" inputmode="decimal" min="1" step="0.5" style="width:70px;padding:4px 6px;font-size:14px;display:inline-block"> 분</div>
+  </div>
+
+  <div class="card">
+    <h2>③ 진행 중인 줄서기 <button class="sub" id="reload" style="float:right;padding:4px 10px;font-size:12px">새로고침</button></h2>
+    <div id="list"><div class="hint">불러오는 중...</div></div>
+  </div>
+
+  <details class="card"><summary>⚙️ 운영자 비밀번호</summary>
+    <label>Supabase에 정해둔 비밀번호 (이 폰에만 저장돼요)</label>
+    <div class="row"><input id="pin" type="password" autocomplete="off"><button class="sub" id="savePin" style="flex:none">저장</button></div>
+  </details>
+</div>
+<div id="toast"></div>
+<script>
+(function () {
+  'use strict';
+  // ===== 설정: index.html의 CONFIG와 같은 값으로 채우세요 =====
+  var SUPABASE_URL = '';          // https://xxxx.supabase.co
+  var SUPABASE_KEY = '';          // publishable(anon) 키
+  var FEE = 5000;                 // 줄서기 대행료(원)
+  var PAY_URL = '';               // 카카오페이·토스 송금 링크(선택)
+  var APP = 'https://planmatekorea.github.io/planmateshanghai/';
+  var RATE = { rest05: 5 };       // 가게별 한 팀 평균 시간(분)
+  var DEFAULT_SHOP = 'rest05';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var LIVE = !!(SUPABASE_URL && SUPABASE_KEY);
+  var shops = [], rows = [], names = load('pm_qnames', {}), legacy = load('pm_qlegacy', []);
+  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1800); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function copy(text) {
+    function legacyCopy() { var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); return ok; }
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, legacyCopy);
+    return Promise.resolve(legacyCopy());
+  }
+  function shopById(id) { return shops.find(function (s) { return s.id === id; }) || { id: id, name: id, nameKr: id }; }
+  function kr(s) { return (s.nameKr || s.name || '').replace(/^[A-Za-z&'’\s]+(?=[가-힣])/, ''); }
+  function hm(ms) { return new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' }); }
+  function pin() { return localStorage.getItem('pm_qpin') || ''; }
+  function headers(json) { var h = { apikey: SUPABASE_KEY }; if (!/^sb_/.test(SUPABASE_KEY)) h.Authorization = 'Bearer ' + SUPABASE_KEY; if (json) h['Content-Type'] = 'application/json'; return h; }
+  function newId() { var a = 'abcdefghijkmnpqrstuvwxyz23456789', s = '', r = new Uint8Array(10); (window.crypto || window.msCrypto).getRandomValues(r); for (var i = 0; i < 10; i++) s += a[r[i] % a.length]; return s; }
+
+  // ----- 서버 -----
+  function rpcSave(t) {
+    if (!LIVE) { var i = legacy.findIndex(function (x) { return x.id === t.id; }); t.checked_at = new Date().toISOString(); if (i > -1) legacy[i] = t; else legacy.unshift(t); legacy = legacy.slice(0, 20); save('pm_qlegacy', legacy); return Promise.resolve(t); }
+    if (!pin()) { $('pin').focus(); document.querySelector('details').open = true; return Promise.reject(new Error('운영자 비밀번호를 먼저 저장해 주세요')); }
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/pm_queue_save', { method: 'POST', headers: headers(true), body: JSON.stringify({ p_pin: pin(), p_id: t.id, p_shop: t.shop, p_no: t.no, p_ahead: t.ahead, p_rate: t.rate, p_status: t.status }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(/bad pin/.test(JSON.stringify(j)) ? '비밀번호가 틀려요' : '저장 실패 (' + r.status + ')'); return j; }); });
+  }
+  function refresh() {
+    if (!LIVE) { rows = legacy.filter(function (x) { return x.status === 'waiting' || x.status === 'called'; }); draw(); return; }
+    fetch(SUPABASE_URL + '/rest/v1/pm_queue?select=*&status=in.(waiting,called)&order=created_at.desc&limit=30', { headers: headers(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { rows = j; draw(); })
+      .catch(function () { $('list').innerHTML = '<div class="hint">목록을 불러오지 못했어요. 인터넷이나 Supabase 설정을 확인해 주세요.</div>'; });
+  }
+  function link(t) {
+    if (LIVE) return APP + '#q=' + t.id;
+    return APP + '#q=' + encodeURIComponent(t.shop) + '~' + encodeURIComponent(t.no) + '~' + t.ahead + '~' + Math.floor(Date.parse(t.checked_at) / 1000) + '~' + t.rate;
+  }
+
+  // ----- 문구 -----
+  function payMsg() {
+    var s = shopById($('shop').value), n = $('cname').value.trim() || '고객';
+    return '[플랜메이트] ' + n + '님, ' + kr(s) + ' 줄서기 대행 가능해요! 🙌\n\n대행료(예약금) ' + FEE.toLocaleString() + '원을 송금해 주시면 바로 대중점평에서 번호표를 뽑아 드릴게요.\n' + (PAY_URL ? '송금 👉 ' + PAY_URL + '\n' : '(송금 계좌는 이어서 보내드릴게요)\n') + '\n· 번호표를 못 뽑으면 전액 돌려드려요\n· 호명 때 자리에 없어 순서가 넘어가면 환불이 어려워요';
+  }
+  function msgIssued(t) {
+    var n = names[t.id] || '고객';
+    return '[플랜메이트] ' + n + '님, ' + kr(shopById(t.shop)) + ' 번호표 뽑았어요! 🎫\n\n번호: ' + t.no + '\n지금 앞에 ' + t.ahead + '팀 (점평 실제 확인)\n\n남은 팀 수는 이 링크에서 계속 업데이트돼요 👇\n' + link(t) + (LIVE ? '\n(링크는 그대로 열어두시면 저절로 바뀌어요)' : '') + '\n\n⚠️ 3팀 남았을 때는 꼭 식당 앞에 계셔야 해요. 부를 때 없으면 순서가 넘어가요.';
+  }
+  function msgNear(t) {
+    var n = names[t.id] || '고객';
+    return '[플랜메이트] ' + n + '님, 이제 ' + t.ahead + '테이블 남았어요! 📍\n지금 ' + kr(shopById(t.shop)) + ' 문 앞에서 기다리세요.\n직원이 ' + t.no + '번을 부르면 바로 들어가시면 돼요.\n\n직원에게 보여줄 화면 👇\n' + link(t);
+  }
+  function msgUpdate(t) { return '[플랜메이트] ' + (names[t.id] || '고객') + '님, 방금 점평에서 다시 확인했어요 🔄\n지금 앞에 ' + t.ahead + '팀 남았어요.\n👇 새 현황\n' + link(t); }
+
+  // ----- 화면 -----
+  function draw() {
+    if (!rows.length) { $('list').innerHTML = '<div class="hint">진행 중인 줄서기가 없어요.</div>'; return; }
+    $('list').innerHTML = rows.map(function (t) {
+      var ago = Math.max(0, Math.round((Date.now() - Date.parse(t.checked_at)) / 60000));
+      return '<div class="tk" data-id="' + esc(t.id) + '"><div class="tk-top"><span class="tk-no">' + esc(t.no) + '</span><span>' + esc(names[t.id] || '') + ' · ' + esc(kr(shopById(t.shop))) + ' <span class="st">' + (t.status === 'called' ? '호명됨' : '대기 중') + '</span></span></div>' +
+        '<div class="tk-ahead">앞에 ' + t.ahead + '팀</div><div class="tk-meta">' + hm(Date.parse(t.checked_at)) + ' 확인 · ' + (ago ? ago + '분 전' : '방금') + (ago >= 5 && t.status === 'waiting' ? ' · <b style="color:#B0301A">다시 확인할 때예요</b>' : '') + '</div>' +
+        '<div class="btns big"><button class="gold" data-do="m1">−1</button><button class="gold" data-do="m2">−2</button><button class="sub" data-do="same">✓ 그대로</button></div>' +
+        '<div class="row" style="margin-top:6px"><input type="number" inputmode="numeric" min="0" placeholder="숫자 직접 입력" data-set><button data-do="set" style="flex:none">저장</button></div>' +
+        (LIVE ? '<label class="shot"><input type="file" accept="image/*" data-shot hidden>📷 점평 캡처 올리기' + (t.shot_at ? ' <small>(마지막 ' + hm(Date.parse(t.shot_at)) + ')</small>' : '') + '</label>' : '<div class="hint">캡처 사진은 지금은 카톡으로 직접 보내 주세요 (Supabase 연결 후 앱으로 전송돼요)</div>') +
+        '<div class="btns"><button class="sub" data-do="c-issued">🎫 발급 문구</button><button class="sub" data-do="c-near">📍 3팀 문구</button>' + (LIVE ? '' : '<button class="sub" data-do="c-update">🔄 새 링크 문구</button>') + '<button class="sub" data-do="c-link">🔗 링크</button></div>' +
+        '<div class="btns"><button data-do="called">🔔 호명됨</button><button class="sub" data-do="done">🍽️ 입장 완료</button><button class="red" data-do="cancelled">취소</button></div></div>';
+    }).join('');
+  }
+  function update(t, patch, okMsg) {
+    var next = Object.assign({}, t, patch);
+    rpcSave(next).then(function (r) { Object.assign(t, r || next); if (!LIVE) t.checked_at = next.checked_at; refresh(); toast(okMsg); if (!LIVE && patch.ahead !== undefined) toast(okMsg + ' · 새 링크 문구를 보내세요'); })
+      .catch(function (e) { toast(e.message); });
+  }
+
+  // 캡처 사진을 작게 줄여서(가로 720px, JPEG) 올려요 — 위에 '숫자 직접 입력' 칸을 채웠으면 그 숫자도 함께 저장
+  function shrink(file) {
+    return new Promise(function (ok, fail) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var w = Math.min(720, im.width), h = Math.round(im.height * w / im.width), c = document.createElement('canvas');
+          if (h > 1800) { w = Math.round(w * 1800 / h); h = 1800; }
+          c.width = w; c.height = h; var cx = c.getContext('2d'); cx.drawImage(im, 0, 0, w, h);
+          // 위·아래 빈 공간(같은 색으로 비어 있는 줄)을 잘라내요
+          var px = cx.getImageData(0, 0, w, h).data;
+          function blank(y) { var i0 = y * w * 4, r = px[i0], g = px[i0 + 1], b = px[i0 + 2]; for (var x = 0; x < w; x += 2) { var i = i0 + x * 4; if (Math.abs(px[i] - r) > 14 || Math.abs(px[i + 1] - g) > 14 || Math.abs(px[i + 2] - b) > 14) return false; } return true; }
+          var top = 0, bot = h - 1; while (top < h - 1 && blank(top)) top++; while (bot > top && blank(bot)) bot--;
+          var pad = 20; top = Math.max(0, top - pad); bot = Math.min(h - 1, bot + pad);
+          if (bot - top + 1 < h - 4) { var c2 = document.createElement('canvas'); c2.width = w; c2.height = bot - top + 1; c2.getContext('2d').drawImage(c, 0, top, w, c2.height, 0, 0, w, c2.height); c = c2; }
+          var q = 0.72, url = c.toDataURL('image/jpeg', q);
+          while (url.length > 380000 && q > 0.35) { q -= 0.12; url = c.toDataURL('image/jpeg', q); }
+          url.length > 390000 ? fail(new Error('사진이 너무 커요. 번호표 부분만 잘라서 올려 주세요')) : ok(url);
+        };
+        im.onerror = function () { fail(new Error('사진을 읽지 못했어요')); };
+        im.src = fr.result;
+      };
+      fr.onerror = function () { fail(new Error('사진을 읽지 못했어요')); };
+      fr.readAsDataURL(file);
+    });
+  }
+  $('list').addEventListener('change', function (e) {
+    var inp = e.target.closest('[data-shot]'); if (!inp || !inp.files[0]) return;
+    var box = inp.closest('.tk'), t = rows.find(function (x) { return x.id === box.dataset.id; }); if (!t) return;
+    if (!pin()) { toast('운영자 비밀번호를 먼저 저장해 주세요'); document.querySelector('details').open = true; return; }
+    var v = parseInt(box.querySelector('[data-set]').value, 10);
+    toast('사진 올리는 중...');
+    shrink(inp.files[0]).then(function (img) {
+      return fetch(SUPABASE_URL + '/rest/v1/rpc/pm_queue_shot_save', { method: 'POST', headers: headers(true), body: JSON.stringify({ p_pin: pin(), p_id: t.id, p_img: img, p_ahead: isNaN(v) ? null : v }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(/bad pin/.test(JSON.stringify(j)) ? '비밀번호가 틀려요' : '사진 저장 실패 (' + r.status + ')'); return j; }); });
+    }).then(function () { toast('캡처를 보냈어요' + (isNaN(v) ? '' : ' · 앞 ' + v + '팀으로 저장')); refresh(); })
+      .catch(function (er) { toast(er.message); })
+      .then(function () { inp.value = ''; });
+  });
+  $('create').addEventListener('click', function () {
+    var no = $('no').value.trim().toUpperCase(), ahead = parseInt($('ahead').value, 10);
+    if (!no || isNaN(ahead)) { toast('번호표와 앞 팀 수를 넣어 주세요'); return; }
+    var t = { id: newId(), shop: $('shop').value, no: no, ahead: ahead, rate: parseFloat($('rate').value) || 5, status: 'waiting' };
+    names[t.id] = $('cname').value.trim(); save('pm_qnames', names);
+    $('create').disabled = true;
+    rpcSave(t).then(function (r) {
+      t = Object.assign(t, r || {}); if (!t.checked_at) t.checked_at = new Date().toISOString();
+      copy(msgIssued(t)).then(function () { toast('등록했어요. 발급 문구를 복사했으니 카톡에 붙여넣으세요'); });
+      $('no').value = ''; $('ahead').value = ''; refresh();
+    }).catch(function (e) { toast(e.message); }).then(function () { $('create').disabled = false; });
+  });
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-do]'); if (!b) return;
+    var box = b.closest('.tk'), t = rows.find(function (x) { return x.id === box.dataset.id; }); if (!t) return;
+    var d = b.dataset.do;
+    if (d === 'm1' || d === 'm2') update(t, { ahead: Math.max(0, t.ahead - (d === 'm1' ? 1 : 2)) }, '앞 ' + Math.max(0, t.ahead - (d === 'm1' ? 1 : 2)) + '팀으로 저장');
+    else if (d === 'same') update(t, {}, '확인 시각만 새로 저장했어요');
+    else if (d === 'set') { var v = parseInt(box.querySelector('[data-set]').value, 10); if (isNaN(v)) { toast('숫자를 넣어 주세요'); return; } update(t, { ahead: v }, '앞 ' + v + '팀으로 저장'); }
+    else if (d === 'called' || d === 'done' || d === 'cancelled') { if (d === 'cancelled' && !confirm(t.no + ' 줄서기를 취소할까요?')) return; update(t, { status: d }, d === 'called' ? '호명됨으로 바꿨어요' : d === 'done' ? '입장 완료!' : '취소했어요'); }
+    else { var txt = d === 'c-issued' ? msgIssued(t) : d === 'c-near' ? msgNear(t) : d === 'c-update' ? msgUpdate(t) : link(t); copy(txt).then(function (ok) { toast(ok ? '복사했어요. 카톡에 붙여넣으세요' : '복사 실패'); }); }
+  });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) copy($(b.dataset.copy).textContent).then(function (ok) { toast(ok ? '복사했어요' : '복사 실패'); }); });
+  $('copyZh').addEventListener('click', function () { var n = shopById($('shop').value).name; copy(n).then(function (ok) { toast(ok ? '복사했어요: ' + n : '복사 실패'); }); });
+  $('savePin').addEventListener('click', function () { localStorage.setItem('pm_qpin', $('pin').value); toast('비밀번호를 이 폰에 저장했어요'); refresh(); });
+  $('reload').addEventListener('click', refresh);
+  ['shop', 'cname'].forEach(function (k) { $(k).addEventListener('input', function () { $('payMsg').textContent = payMsg(); }); });
+  $('shop').addEventListener('change', function () { $('rate').value = RATE[$('shop').value] || 5; });
+  $('pin').value = pin();
+  if (!LIVE) { $('setupWarn').style.display = 'block'; $('setupWarn').innerHTML = '⚠️ 아직 Supabase가 연결되지 않아 <b>임시 방식</b>으로 동작해요. 숫자를 바꿀 때마다 <b>새 링크 문구</b>를 손님에게 보내야 해요.'; }
+  setInterval(function () { if (rows.length) draw(); }, 60000);
+
+  fetch('data/places.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    shops = (d.restaurants || []).filter(function (s) { return s.address; });
+    $('shop').innerHTML = shops.map(function (s) { return '<option value="' + esc(s.id) + '">' + (RATE[s.id] ? '★ ' : '') + esc(kr(s)) + ' — ' + esc(s.name) + '</option>'; }).join('');
+    $('shop').value = DEFAULT_SHOP; $('rate').value = RATE[DEFAULT_SHOP] || 5; $('payMsg').textContent = payMsg(); refresh();
+  }).catch(function () { toast('가게 목록을 못 불러왔어요'); });
+})();
+</script>
+</body>
+</html>

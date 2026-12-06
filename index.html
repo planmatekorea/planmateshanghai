@@ -62,6 +62,14 @@
     .modal-header h3 { margin: 0; font-size: 18px; }
     .modal-close { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
     .modal-body { padding: 20px; }
+    .pcar { position: relative; margin: -4px 0 14px; }
+    .pcar-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; border-radius: 14px; scrollbar-width: none; }
+    .pcar-track::-webkit-scrollbar { display: none; }
+    .pcar-img { flex: 0 0 100%; width: 100%; height: 230px; object-fit: cover; scroll-snap-align: center; cursor: zoom-in; background: #f0f0f0; }
+    .pcar-n { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; font-weight: 700; border-radius: 12px; padding: 3px 9px; pointer-events: none; }
+    .pcar-dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+    .pcar-dots i { width: 6px; height: 6px; border-radius: 50%; background: #d4d8e4; }
+    .pcar-dots i.on { background: #1B2D5B; width: 16px; border-radius: 4px; }
     .modal-photo { display: block; margin: 0 auto 12px; width: 96px; height: 96px; object-fit: cover; border-radius: 50%; cursor: pointer; border: 2px solid #F5EDD4; }
     .modal-emoji { font-size: 48px; text-align: center; margin-bottom: 12px; }
     .modal-name { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 8px; word-break: break-word; }
@@ -237,6 +245,42 @@
     .rv-mapbar { display: flex; gap: 6px; padding: 8px 10px; flex-wrap: wrap; align-items: center; font-size: 12px; color: #777; }
     .rv-mapbar .rv-chip { padding: 4px 10px; font-size: 12px; }
     .rv-mapbar .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    /* ===== 줄서기 (칠리스 시범) ===== */
+    .qf-row { margin: 10px 0; font-size: 14px; }
+    .qf-row > b { display: block; color: #1B2D5B; margin-bottom: 6px; font-size: 13.5px; }
+    .qf-row .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .qf-row input { width: 100%; box-sizing: border-box; border: 1px solid #d4d8e4; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; }
+    .qf-note { font-size: 12px; color: #777; line-height: 1.6; background: #F6F7FB; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+    #queueView { display: none; position: fixed; inset: 0; z-index: 1050; background: #f6f7fb; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    #queueView.show { display: block; }
+    .qv-card { background: #fff; margin: 12px 14px 0; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); text-align: center; }
+    .qv-shop { font-size: 15px; font-weight: 700; color: #1B2D5B; }
+    .qv-shop small { display: block; font-size: 12px; color: #888; font-weight: 500; margin-top: 2px; }
+    .qv-ticket { font-size: 46px; font-weight: 900; color: #1B2D5B; letter-spacing: 2px; margin: 8px 0 0; }
+    .qv-left { font-size: 30px; font-weight: 800; margin-top: 6px; }
+    .qv-eta { font-size: 14px; color: #555; margin-top: 4px; }
+    .qv-bar { height: 10px; background: #E7EAF2; border-radius: 6px; margin: 14px 0 6px; overflow: hidden; }
+    .qv-bar i { display: block; height: 100%; background: linear-gradient(90deg, #C9A84C, #1B2D5B); border-radius: 6px; transition: width .6s; }
+    .qv-stage { margin: 12px 14px 0; border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .qv-stage small { display: block; font-weight: 500; font-size: 12.5px; margin-top: 4px; }
+    .qv-sok { background: #EAF7F0; color: #1F5F43; }
+    .qv-review { display: block; margin-top: 12px; background: #03C75A; color: #fff; text-align: center; text-decoration: none; border-radius: 12px; padding: 13px; font-size: 16px; font-weight: 800; }
+    .qv-s1 { background: #EEF3FF; color: #1B2D5B; } .qv-s2 { background: #FFF4DC; color: #8A5A00; } .qv-s3 { background: #FFE5E0; color: #B0301A; }
+    .qv-zh { font-size: 20px; line-height: 1.6; color: #111; font-weight: 700; }
+    .qv-py { font-size: 13px; color: #8A6D1E; margin-top: 6px; line-height: 1.5; }
+    .qv-ko { font-size: 17px; color: #1B2D5B; font-weight: 700; margin-top: 6px; line-height: 1.6; }
+    .qv-ko b { color: #B0301A; }
+    .qv-short { border-top: 1px dashed #e3e6ee; margin-top: 12px; padding-top: 10px; }
+    .qv-real { display: inline-block; margin-top: 10px; background: #1F8A5B; color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 10px; padding: 2px 9px; }
+    .qv-guess { margin-top: 10px; font-size: 13px; color: #8A5A00; background: #FFF4DC; border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+    .qv-shot { padding: 10px; }
+    .qv-shot-t { font-size: 12.5px; color: #1F8A5B; font-weight: 700; margin-bottom: 8px; text-align: left; }
+    .qv-shot img { display: block; width: 100%; border-radius: 10px; border: 1px solid #eee; }
+    .qv-sum { margin-top: 8px; background: #EAF7F0; color: #1F5F43; border-radius: 12px; padding: 14px 12px; font-size: 22px; text-align: center; }
+    .qv-sum b { font-size: 30px; font-weight: 900; color: #1F8A5B; }
+    .qv-src { font-size: 12px; color: #888; margin: 12px 18px 0; line-height: 1.6; }
+    .qv-acts { display: flex; gap: 8px; margin: 14px 14px 0; }
+    .qv-acts a { flex: 1; text-align: center; text-decoration: none; background: #fff; border: 1px solid #d4d8e4; color: #1B2D5B; border-radius: 12px; padding: 11px 6px; font-size: 13.5px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -294,6 +338,7 @@
   </div>
 
   <div id="guideView" role="dialog" aria-label="필수정보 가이드"></div>
+  <div id="queueView" role="dialog" aria-label="내 줄서기"></div>
   <div id="routeView" role="dialog" aria-label="내 동선"></div>
   <button type="button" class="route-fab" id="routeFab">🗺️ 동선 짜기</button>
   <div id="infoModal" class="modal"><div class="modal-content"><div class="modal-header"><h3 id="modalTitle">상세 정보</h3><button class="modal-close" id="modalClose" aria-label="닫기">&times;</button></div><div class="modal-body" id="modalBody"></div></div></div>
@@ -323,6 +368,11 @@
     REVIEW_API_URL: 'https://script.google.com/macros/s/AKfycbyhy2GMAPTP89FjPytS8rUHNFQ8nVyGRjpDXbuhZNxbV6zdcLTLKKdEKlwRLMIKETjb/exec',
     KAKAO_URL: 'https://open.kakao.com/o/sYtvh9pi',  // 예약 문의 오픈채팅
     CAFE_URL: '',                                    // 네이버 카페 주소(선택). 채우면 상세 화면에 "카페에서 더 보기" 버튼이 생깁니다
+    SUPABASE_URL: '',                                // 줄서기 실시간: Supabase 프로젝트 주소 (https://xxxx.supabase.co)
+    SUPABASE_KEY: '',                                // 줄서기 실시간: Supabase publishable(anon) 키 — 공개돼도 되는 키
+    QUEUE_FEE: 5000,
+    CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
+    PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
     DATA_VERSION: '2'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
@@ -393,6 +443,7 @@
       recomputeReviews();
       purgePaid();   // 전체 무료 공개: 예전 이용권 캐시를 지워요
       renderAll();
+      queueFromHash();
       refreshWriteSelect();
       loadSheetPlaces();
       loadSheetReviews();
@@ -505,6 +556,38 @@
     ['꿔바로우', '궈바오로우', '동북탕수육', '锅包肉'],
     ['상하이', '상해', '上海']
   ];
+  // 장소별 다른 이름·발음 (검색용)
+  var ALIASES = {
+    sight11: ['장위안', '장위엔', '장웬', '장원', '장유안', '장위앤', '장위언', '张园', 'zhangyuan', 'zhang yuan'],
+    sight01: ['예원', '위위안', '유위안', '위원', '예위안', '위위엔', '성황묘', '城隍庙', 'yuyuan', 'yu garden'],
+    sight02: ['우캉', '우캉맨션', '우캉따로우', '우캉대루', '우캉루', '무강대루', '武康路', 'wukang'],
+    sight04: ['주가각', '주자자오', '주지아지아오', '주자지아오', '수향마을', 'zhujiajiao'],
+    sight05: ['임시정부', '임정', '임시정부청사', '大韩民国临时政府'],
+    sight06: ['루이비통', '루이뷔통', '엘브이', 'lv', 'louis vuitton', '巨轮'],
+    sight07: ['치엔고정', '천고정', '첸구칭', '치엔구칭', '千古情', '송성'],
+    sight08: ['와이탄', '외탄', '번드', 'bund', 'the bund'],
+    sight09: ['루자주이', '루쟈주이', '루지아주이', '육가취', '동방명주', '상하이타워', '상해타워', 'lujiazui'],
+    sight10: ['빈장따따오', '빈장다다오', '빈장대도', '빈강대도', 'binjiang'],
+    rest01: ['하이디라오', '해저로', '하이디라우', 'haidilao'],
+    rest04: ['산추산', '산추샨', '구이저우', '귀주'],
+    rest07: ['헌지우이치엔', '헌지우이첸', '헌지우이치앤', '很久以前', '양꼬치'],
+    rest08: ['스타벅스', '스벅', '리저브', '로스터리'],
+    rest10: ['관동소마', '관동샤오모', '동북요리'],
+    rest11: ['사계민복', '쓰지민푸', '스지민푸', '四季民福'],
+    rest12: ['판로우', '판러우', '팬로우', '蘩楼'],
+    rest13: ['칭녠싱추', '칭니엔싱추', '청년성주'],
+    rest14: ['페이따추', '페이다추', '비대주', '费大厨'],
+    hotel01: ['w호텔', '더블유', 'w hotel'],
+    hotel02: ['리츠칼튼', '리츠', 'ritz']
+  };
+  // 된소리를 예사소리로 맞춰서 비교해요 (짱웬 = 장웬, 따 = 다)
+  var TENSE = { 1: 0, 4: 3, 8: 7, 10: 9, 13: 12 };   // ㄲ→ㄱ ㄸ→ㄷ ㅃ→ㅂ ㅆ→ㅅ ㅉ→ㅈ
+  function normKo(str) {
+    return String(str || '').toLowerCase().replace(/[가-힣]/g, function (ch) {
+      var c = ch.charCodeAt(0) - 0xAC00, ini = Math.floor(c / 588), rest = c % 588;
+      return TENSE[ini] !== undefined ? String.fromCharCode(0xAC00 + TENSE[ini] * 588 + rest) : ch;
+    }).replace(/\s+/g, '');
+  }
   function kwTerms(kw) {
     var out = [kw];
     if (kw.length < 2) return out;
@@ -518,8 +601,8 @@
   function matches(type, p) {
     if (isLocked(p) && (state.keyword || state.nearby)) return false;
     if (state.keyword) {
-      var hay = [p.name, p.nameKr, p.address, p.cat, p.desc, type === 'hotel' ? (p.stars + '성급') : ''].join(' ').toLowerCase();
-      if (!kwTerms(state.keyword).some(function (t) { return hay.indexOf(t) >= 0; })) return false;
+      var hay = normKo([p.name, p.nameKr, p.address, p.cat, p.desc, type === 'hotel' ? (p.stars + '성급') : '', (ALIASES[p.id] || []).join(' '), (p.aliases || []).join(' ')].join(' '));
+      if (!kwTerms(state.keyword).some(function (t) { t = normKo(t); return t && hay.indexOf(t) >= 0; })) return false;
     }
     if (state.nearby) {
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') return false;
@@ -577,7 +660,12 @@
     if (!p) return;
     state.openItem = { type: type, id: id };
     var cat = (type === 'shop' ? state.shopCats : state.categories).find(function (c) { return c.name === p.cat; });
-    var head = p.image ? '<img class="modal-photo" id="modalPhoto" src="' + esc(safeUrl(p.image)) + '" alt="">' : '<div class="modal-emoji">' + esc(p.emoji || defEmoji(type, p)) + '</div>';
+    var pics = [];
+    if (p.image && safeUrl(p.image)) pics.push({ src: p.image, cap: '대표 사진' });
+    (p.photos || []).forEach(function (ph) { if (safeUrl(ph.src)) pics.push({ src: ph.src, cap: ph.cap || '' }); });
+    var head = pics.length > 1
+      ? '<div class="pcar"><div class="pcar-track" id="pcarTrack">' + pics.map(function (ph, i) { return '<img class="pcar-img" data-pi="' + i + '" ' + (i > 1 ? 'loading="lazy" ' : '') + 'src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진 ' + (i + 1)) + '">'; }).join('') + '</div><div class="pcar-n" id="pcarN">1 / ' + pics.length + '</div><div class="pcar-dots" id="pcarDots">' + pics.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></div>'
+      : (p.image ? '<img class="modal-photo" id="modalPhoto" src="' + esc(safeUrl(p.image)) + '" alt="">' : '<div class="modal-emoji">' + esc(p.emoji || defEmoji(type, p)) + '</div>');
     var rows = '';
     if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + '성급 호텔' : '호텔') + '</div>';
     if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + '<br>' + mapLinks(p.address) : '주소 없음') + '</span></div>';
@@ -588,14 +676,21 @@
     var buttons = '';
     if (type !== 'shop' && hasXY(p)) buttons += '<button class="book-btn" data-act="route">' + (isPicked(type, p.id) ? '✓ 동선에 담겼어요 (누르면 빼기)' : (type === 'hotel' ? '🏨 이 호텔에서 출발하기 (동선)' : '🗺️ 동선에 담기')) + '</button>';
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
+    else if (type === 'rest' && QUEUE_SHOPS[p.id]) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight') buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
     if (p.link && /^https:\/\//.test(p.link.url || '')) buttons += '<a class="book-btn secondary" style="display:block;text-align:center;text-decoration:none" href="' + esc(p.link.url) + '" target="_blank" rel="noopener">📝 ' + esc(p.link.label || '원문 보기') + '</a>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
     $('modalTitle').textContent = TYPE_LABEL[type] + ' 상세';
-    $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
+    $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length && pics.length < 2) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
       '<hr style="margin:16px 0;border:none;border-top:1px solid #eee"><div style="font-weight:700;margin-bottom:8px;">💬 리뷰</div><div id="modalReviews"></div><button class="book-btn secondary" data-act="write">✍️ 이 장소 리뷰 쓰기</button>';
     renderModalReviews();
     $('infoModal').classList.add('show');
+    var tr = $('pcarTrack');
+    if (tr) tr.addEventListener('scroll', function () {
+      var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)), n = tr.children.length;
+      $('pcarN').textContent = (i + 1) + ' / ' + n;
+      Array.prototype.forEach.call($('pcarDots').children, function (d, k) { d.className = k === i ? 'on' : ''; });
+    }, { passive: true });
   }
 
   function galleryFor(type, id) {
@@ -1145,6 +1240,113 @@
   });
   updateFab();
 
+  // ===== 줄서기 (시범): 손님 요청 → 채우가 점평에서 번호표 → 손님은 '내 줄서기' 링크로 예상 순서를 봐요 =====
+  var QUEUE_SHOPS = { rest05: { min: 5 } };   // 줄서기 받는 가게와 한 팀이 빠지는 평균 시간(분)
+  var qf = { day: 0, time: 'now', people: 2, name: '' };
+  function openQueueForm(o) {
+    var p = rFind(o.type, o.id); if (!p) return;
+    state.openItem = o; $('modalTitle').textContent = '🕒 줄서기 요청 (시범 운영)';
+    var times = ['now']; for (var h = 11; h <= 22; h++) { times.push(h + ':00'); times.push(h + ':30'); }
+    function chip(k, v, label) { return '<button type="button" class="rv-chip' + (String(qf[k]) === String(v) ? ' on' : '') + '" data-qk="' + k + '" data-qv="' + esc(v) + '">' + label + '</button>'; }
+    $('modalBody').innerHTML = '<div class="modal-name" style="font-size:17px">' + esc(shortName(p)) + '</div>' +
+      '<div class="qf-row"><b>언제 가세요?</b><div class="chips">' + chip('day', 0, '오늘') + chip('day', 1, '내일') + '</div></div>' +
+      '<div class="qf-row"><b>도착 예정 시간</b><select id="qfTime" style="width:100%;padding:10px;border:1px solid #d4d8e4;border-radius:10px;font-size:15px;font-family:inherit">' + times.map(function (t) { return '<option value="' + t + '"' + (qf.time === t ? ' selected' : '') + '>' + (t === 'now' ? '지금 바로 (1시간 안)' : t + '쯤') + '</option>'; }).join('') + '</select></div>' +
+      '<div class="qf-row"><b>인원</b><div class="chips">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return chip('people', n, n + (n === 8 ? '명+' : '명')); }).join('') + '</div></div>' +
+      '<div class="qf-row"><b>이름 (카톡 닉네임)</b><input id="qfName" maxlength="20" placeholder="예: 김플랜" value="' + esc(qf.name) + '"></div>' +
+      '<div class="qf-note">카톡으로 요청을 보내주시면, 운영자가 대중점평(大众点评)에서 <b>대신 번호표</b>를 뽑아 드려요.<br>번호표를 뽑으면 <b>실제 남은 팀 수를 보여주는 링크</b>를 보내 드려요.<br>· <b>줄서기 대행료(예약금) ' + CONFIG.QUEUE_FEE.toLocaleString() + '원</b> — 송금 확인 후 번호표를 뽑아요<br>· 번호표를 못 뽑으면 전액 돌려드려요. 호명 때 자리에 없어 순서가 넘어간 경우는 환불이 안 돼요<br>· 지금은 칠리스만 시범 운영 중이에요</div>' +
+      '<button class="book-btn" data-act="qsend">💬 카톡으로 줄서기 요청 보내기</button><button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
+  }
+  function queueRequestText(p) {
+    var d = new Date(Date.now() + qf.day * 864e5), wd = '일월화수목금토'[d.getDay()];
+    return ['[플랜메이트 줄서기 요청]', '가게: ' + shortName(p) + ' / ' + p.name, '날짜: ' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + wd + ')' + (qf.day ? ' 내일' : ' 오늘'), '도착 예정: ' + (qf.time === 'now' ? '지금 바로 (1시간 안)' : qf.time + '쯤'), '인원: ' + qf.people + (qf.people === 8 ? '명 이상' : '명'), '이름: ' + (qf.name || '(카톡 닉네임)'), '', '※ 대행료 ' + CONFIG.QUEUE_FEE.toLocaleString() + '원 송금 안내를 받은 뒤 진행돼요', '※ 번호표를 뽑으면 줄서기 링크를 보내드려요'].join('\n');
+  }
+
+  // 손님용 '내 줄서기' 화면: 링크(#q=가게~번호~앞팀수~확인시각~팀당분)를 열면 보여요
+  var qv = { data: null, timer: null };
+  function shTime(ms) { try { return new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' }); } catch (e) { return hm(new Date(ms).getHours() * 60 + new Date(ms).getMinutes()); } }
+  function sbHeaders() { var h = { apikey: CONFIG.SUPABASE_KEY }; if (!/^sb_/.test(CONFIG.SUPABASE_KEY)) h.Authorization = 'Bearer ' + CONFIG.SUPABASE_KEY; return h; }
+  function fetchQueueLive() {
+    var q = qv.data; if (!q || !q.live || !CONFIG.SUPABASE_URL) return;
+    fetch(CONFIG.SUPABASE_URL + '/rest/v1/pm_queue?select=*&id=eq.' + encodeURIComponent(q.id), { headers: sbHeaders(), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) {
+        var r = rows && rows[0]; if (!r) { q.err = '줄서기 정보를 찾지 못했어요. 카톡으로 문의해 주세요.'; renderQueue(); return; }
+        if (r.shot_at && r.shot_at !== q.shotAt) { q.shotAt = r.shot_at; fetchQueueShot(); }
+        q.shop = r.shop; q.no = r.no; q.ahead = r.ahead; q.at = Date.parse(r.checked_at); q.rate = Math.max(1, +r.rate || 5); q.status = r.status; q.err = ''; q.loaded = true; q.fetchedAt = Date.now(); renderQueue();
+      })
+      .catch(function () { q.err = '인터넷이 불안정해서 최신 정보를 못 받았어요. 잠시 뒤 다시 시도해요.'; renderQueue(); });
+  }
+  function fetchQueueShot() {
+    var q = qv.data;
+    fetch(CONFIG.SUPABASE_URL + '/rest/v1/rpc/pm_queue_shot_latest', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, sbHeaders()), body: JSON.stringify({ p_id: q.id }), cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (img) { if (typeof img === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(img)) { q.shot = img; renderQueue(); } })
+      .catch(function () { q.shotAt = null; });
+  }
+  function queueFromHash() {
+    var h = location.hash || '', m = /^#q=([^~]+)~([^~]+)~(\d+)~(\d+)~(\d+(?:\.\d+)?)/.exec(h), l = /^#q=([A-Za-z0-9]{6,})$/.exec(h);
+    if (m) qv.data = { shop: decodeURIComponent(m[1]), no: decodeURIComponent(m[2]), ahead: +m[3], at: +m[4] * 1000, rate: Math.max(1, +m[5]), status: 'waiting', loaded: true };
+    else if (l) qv.data = { live: true, id: l[1], loaded: false };
+    else return false;
+    renderQueue(); fetchQueueLive(); $('queueView').classList.add('show'); document.body.style.overflow = 'hidden';
+    clearInterval(qv.timer); qv.timer = setInterval(function () { if (qv.data.live) fetchQueueLive(); else renderQueue(); }, 20000);
+    return true;
+  }
+  // 번호표를 중국어로 읽는 법 (숫자는 중국어, 알파벳은 영어식)
+  function zhNumber(no) {
+    var PY = { 0: 'líng', 1: 'yāo', 2: 'èr', 3: 'sān', 4: 'sì', 5: 'wǔ', 6: 'liù', 7: 'qī', 8: 'bā', 9: 'jiǔ' };
+    var KO = { 0: '링', 1: '야오', 2: '얼', 3: '싼', 4: '쓰', 5: '우', 6: '리우', 7: '치', 8: '빠', 9: '지우' };
+    var AB = { A: '에이', B: '비', C: '씨', D: '디', E: '이', F: '에프', G: '쥐', H: '에이치', I: '아이', J: '제이', K: '케이', L: '엘', M: '엠', N: '엔', O: '오', P: '피', Q: '큐', R: '알', S: '에스', T: '티', U: '유', V: '브이', W: '더블유', X: '엑스', Y: '와이', Z: '지' };
+    var py = [], ko = [];
+    String(no).toUpperCase().split('').forEach(function (ch) {
+      if (PY[ch] !== undefined) { py.push(PY[ch]); ko.push(KO[ch]); }
+      else if (AB[ch]) { py.push(ch); ko.push(AB[ch]); }
+    });
+    return { py: py.join(' '), ko: ko.join(' ') };
+  }
+  function renderQueue() {
+    var q = qv.data; if (!q) return;
+    var top = '<div class="gv-in"><div class="gv-top"><button type="button" data-qv="close">‹ 앱으로</button><span class="gv-t">🕒 내 줄서기</span><span></span></div>';
+    if (!q.loaded) { $('queueView').innerHTML = top + '<div class="qv-card">' + (q.err ? esc(q.err) : (CONFIG.SUPABASE_URL ? '줄서기 정보를 불러오는 중...' : '줄서기 서버가 아직 준비되지 않았어요. 카톡으로 문의해 주세요.')) + '</div></div>'; return; }
+    var p = rFind('rest', q.shop) || { name: '', nameKr: '식당', id: q.shop };
+    var now = Date.now(), ago = Math.max(0, Math.round((now - q.at) / 60000));
+    var gone = Math.max(0, Math.floor((now - q.at) / 60000 / q.rate)), guess = Math.max(0, q.ahead - gone);
+    var stage = guess <= 3 || q.ahead <= 3 ? 3 : (guess * q.rate <= 15 ? 2 : 1), afterMeal = q.status === 'done' && ago >= 10, ended = q.status === 'done' || q.status === 'cancelled';
+    var msg = q.status === 'called' ? ['🔔 지금 번호를 불렀어요!', '바로 직원에게 번호표 화면을 보여주고 입장하세요.']
+      : q.status === 'done' && !afterMeal ? ['🍽️ 맛있게 드세요!', '플랜메이트 줄서기를 이용해 주셔서 감사해요.']
+      : q.status === 'done' ? ['😋 맛있게 드셨어요?', '카페에 후기를 작성해 주세요. 다음 여행자에게 큰 도움이 돼요!']
+      : q.status === 'cancelled' ? ['줄서기가 종료됐어요', '자세한 내용은 카톡을 확인해 주세요.']
+      : stage === 3 ? [q.ahead <= 3 ? '📍 ' + (q.ahead ? q.ahead + '테이블 남았어요. ' : '') + '문 앞에서 기다리세요' : '📍 곧 3테이블 이내예요. 문 앞에서 기다리세요', '번호를 부를 때 자리에 없으면 순서가 넘어가요(过号).']
+      : stage === 2 ? ['🚶 이제 식당으로 출발하세요', '곧 순서가 올 수 있어요.']
+      : ['☕ 편하게 구경하고 계세요', '운영자가 점평에서 직접 확인해서 숫자를 업데이트해 드려요.'];
+    var st = q.status === 'called' ? 3 : (q.status === 'waiting' ? stage : (q.status === 'done' ? 'ok' : 1));
+    var big = q.status === 'called' ? '지금 입장하세요' : q.status === 'done' ? '입장 완료' : q.status === 'cancelled' ? '종료' : (q.ahead ? '앞에 ' + q.ahead + '팀' : '곧 내 차례');
+    var html = top + '<div class="qv-card"><div class="qv-shop">' + esc(shortName(p)) + '<small>' + esc(p.name) + '</small></div><div class="qv-ticket">' + esc(q.no) + '</div>' +
+      '<div class="qv-real">실제 확인</div><div class="qv-left">' + big + '</div>' +
+      '<div class="qv-eta">' + (q.status === 'done' ? shTime(q.at) + ' 입장' : shTime(q.at) + ' 점평에서 확인 · ' + (ago ? ago + '분 전' : '방금')) + '</div>' +
+      (q.status === 'waiting' && ago >= q.rate && guess < q.ahead ? '<div class="qv-guess">참고 예상: 지금쯤 약 ' + guess + '팀<br><b>⚠️ 실제보다 빨리 빠질 수 있으니 주의하세요</b></div>' : '') + '</div>' +
+      '<div class="qv-stage qv-s' + st + '">' + msg[0] + '<small>' + msg[1] + '</small>' + (afterMeal && CONFIG.CAFE_REVIEW_URL ? '<a class="qv-review" href="' + esc(CONFIG.CAFE_REVIEW_URL) + '" target="_blank" rel="noopener">✍️ 카페에 후기 쓰러 가기</a>' : '') + '</div>' +
+      (q.shot && !ended ? '<div class="qv-card qv-shot"><div class="qv-shot-t">📷 ' + shTime(Date.parse(q.shotAt)) + ' 점평 화면 (운영자 캡처)</div><img src="' + q.shot + '" alt="대중점평 줄서기 화면 캡처">' +
+        '<div class="qv-sum">' + (q.ahead ? '<b>' + q.ahead + ' 테이블</b> 남았어요' : '<b>곧 내 차례</b>예요') + '</div></div>' : '') +
+      (q.err ? '<div class="qv-src" style="color:#B45309">' + esc(q.err) + '</div>' : '');
+    var zh = '您好，我在大众点评排了号，号码是 ' + q.no + '。请问还要等多久？', zn = zhNumber(q.no);
+    $('queueView').innerHTML = html + (ended ? '' :
+      '<div class="qv-card" style="text-align:left"><div style="font-size:12px;color:#888;margin-bottom:6px">직원에게 이 화면을 보여주거나 따라 읽어 보세요</div><div class="qv-zh">' + esc(zh) + '</div>' +
+      '<div class="qv-py">Nín hǎo, wǒ zài Dàzhòng Diǎnpíng pái le hào, hàomǎ shì ' + esc(zn.py) + '. Qǐngwèn hái yào děng duō jiǔ?</div>' +
+      '<div class="qv-ko">닌 하오, 워 짜이 따중 디엔핑 파이 러 하오,<br>하오마 스 <b>' + esc(zn.ko) + '</b>.<br>칭원 하이 야오 덩 뚜어 지우?</div>' +
+      '<div style="font-size:12px;color:#666;margin-top:6px">뜻: 안녕하세요, 대중점평으로 줄을 섰어요. 번호는 ' + esc(q.no) + '이에요. 얼마나 더 기다려야 하나요?</div>' +
+      '<div class="qv-short"><div style="font-size:12px;color:#888">짧게 말할 때</div><div class="qv-zh" style="font-size:18px">我的号是 ' + esc(q.no) + '，还要等多久？</div><div class="qv-py">Wǒ de hào shì ' + esc(zn.py) + ', hái yào děng duō jiǔ?</div><div class="qv-ko">워 더 하오 스 <b>' + esc(zn.ko) + '</b>, 하이 야오 덩 뚜어 지우?</div><div style="font-size:12px;color:#666;margin-top:4px">뜻: 제 번호는 ' + esc(q.no) + '인데, 얼마나 더 기다려야 해요?</div></div>' +
+      '<div class="qv-short"><div style="font-size:12px;color:#888">직원이 이렇게 물어보면</div><div class="qv-zh" style="font-size:16px">几位？ <span style="font-weight:500;font-size:13px;color:#444">지 웨이? (몇 분이세요?)</span></div><div style="font-size:14px;margin-top:4px">→ 손가락으로 인원수를 보여주시면 돼요</div></div></div>') +
+      '<div class="qv-acts">' + (p.address ? '<a href="' + esc(amapLink(p)) + '" target="_blank" rel="noopener">🗺️ 高德 길찾기</a>' : '') + (p.phone ? '<a href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">📞 식당 전화</a>' : '') + '<a href="' + esc(CONFIG.KAKAO_URL) + '" target="_blank" rel="noopener">💬 카톡 문의</a></div>' +
+      '<div class="qv-src">· 큰 숫자는 운영자가 대중점평에서 <b>직접 확인한 실제 숫자</b>예요 (시간은 중국 시간).<br>· ' + (q.live ? '이 화면은 20초마다 저절로 새로 고쳐져요. 링크는 그대로 두고 열어만 두세요.' : '운영자가 다시 확인하면 새 링크를 보내드려요.') + '<br>· 3테이블 남으면 카톡으로도 알려드려요.</div><div style="height:50px"></div></div>';
+  }
+  $('queueView').addEventListener('click', function (e) {
+    var si = e.target.closest('.qv-shot img'); if (si && qv.data && qv.data.shot) { openGallery([{ src: qv.data.shot, cap: '점평 화면 캡처 · ' + shTime(Date.parse(qv.data.shotAt)) }], 0); return; }
+    if (e.target.closest('[data-qv="close"]')) { $('queueView').classList.remove('show'); document.body.style.overflow = ''; clearInterval(qv.timer); try { history.replaceState(null, '', location.pathname); } catch (er) {} }
+  });
+  window.addEventListener('hashchange', queueFromHash);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && $('queueView').classList.contains('show')) renderQueue(); });
+
   // ===== 이벤트 =====
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () {
@@ -1166,9 +1368,20 @@
     var a0 = e.target.dataset.act; if (a0 === 'redeem') { redeem(); return; } if (a0 === 'passAsk') { window.open(CONFIG.KAKAO_URL, '_blank', 'noopener'); return; }
     var o = state.openItem; if (!o) return;
     if (e.target.id === 'modalPhoto') { openGallery(galleryFor(o.type, o.id), 0); return; }
+    var pc = e.target.closest('.pcar-img'); if (pc) { openGallery(galleryFor(o.type, o.id), Number(pc.dataset.pi) || 0); return; }
     var im = e.target.closest('.review-img');
     if (im) { var list = galleryFor(o.type, o.id), i = list.findIndex(function (g) { return g.src === im.dataset.src; }); openGallery(list, Math.max(0, i)); return; }
+    var qc = e.target.closest('[data-qk]'); if (qc) { qf.name = ($('qfName').value || '').trim(); qf.time = $('qfTime').value; qf[qc.dataset.qk] = Number(qc.dataset.qv); openQueueForm(o); return; }
     var act = e.target.dataset.act;
+    if (act === 'queue') { openQueueForm(o); return; }
+    if (act === 'qback') { openDetail(o.type, o.id); return; }
+    if (act === 'qsend') {
+      var qp = rFind(o.type, o.id); if (!qp) return;
+      qf.name = ($('qfName').value || '').trim(); qf.time = $('qfTime').value;
+      window.open(CONFIG.KAKAO_URL, '_blank', 'noopener');
+      copyText(queueRequestText(qp)).then(function (ok) { toast(ok ? '요청서를 복사했어요. 카톡 채팅창에 붙여넣어 보내주세요' : '복사에 실패했어요. 카톡에 가게·시간·인원을 알려주세요'); });
+      return;
+    }
     if (act === 'route') { togglePick(o.type, o.id); openDetail(o.type, o.id); if ($('routeView').classList.contains('show')) renderRoute(); return; }
     if (act === 'kakao') requestBooking(o);
     else if (act === 'cafe') window.open(CONFIG.CAFE_URL, '_blank', 'noopener');
@@ -1179,6 +1392,15 @@
   });
   $('gClose').addEventListener('click', function () { $('gallery').classList.remove('show'); });
   $('gPrev').addEventListener('click', function () { stepGallery(-1); });
+  (function () {   // 갤러리 사진을 손가락으로 옆으로 밀어서 넘겨요
+    var g = document.querySelector('#gallery .g-main'), x0 = null, y0 = 0, dx = 0;
+    g.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; }, { passive: true });
+    g.addEventListener('touchmove', function (e) { if (x0 === null) return; dx = e.touches[0].clientX - x0; if (Math.abs(dx) > Math.abs(e.touches[0].clientY - y0) && state.gallery.length > 1) $('gImg').style.transform = 'translateX(' + dx + 'px)'; }, { passive: true });
+    g.addEventListener('touchend', function () {
+      if (x0 === null) return; x0 = null; $('gImg').style.transform = '';
+      if (state.gallery.length > 1 && Math.abs(dx) > 50) stepGallery(dx < 0 ? 1 : -1);
+    });
+  })();
   $('gNext').addEventListener('click', function () { stepGallery(1); });
   document.querySelectorAll('.write-tab-btn').forEach(function (b) { b.addEventListener('click', function () { state.writeType = b.dataset.write; refreshWriteSelect(); }); });
   $('writePhotoInput').addEventListener('change', function (e) {
