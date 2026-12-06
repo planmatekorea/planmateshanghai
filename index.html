@@ -81,6 +81,8 @@
     .call { margin-left: 8px; background: #34c759; color: white; padding: 4px 12px; border-radius: 20px; text-decoration: none; font-size: 12px; }
     .book-btn { background: #1B2D5B; color: white; border: none; padding: 12px; border-radius: 12px; width: 100%; margin-top: 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 14px; }
     .book-btn:disabled { background: #d9dce3; color: #7b8190; cursor: default; }
+    .book-btn.blog-btn { display: block; text-align: center; text-decoration: none; background: #03C75A; color: #fff; margin-top: 8px; box-sizing: border-box; }
+    .blog-hint { font-size: 11.5px; color: #888; text-align: center; margin-top: 5px; }
     .book-btn.secondary { background: #F5EDD4; color: #1B2D5B; margin-top: 8px; }
     .review-card { background: #f9f9f9; padding: 12px; border-radius: 12px; margin-bottom: 12px; }
     .review-stars { color: #C9A84C; font-size: 12px; margin-bottom: 4px; }
@@ -373,7 +375,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '2'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '3'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -678,7 +680,8 @@
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
     else if (type === 'rest' && QUEUE_SHOPS[p.id]) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight') buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
-    if (p.link && /^https:\/\//.test(p.link.url || '')) buttons += '<a class="book-btn secondary" style="display:block;text-align:center;text-decoration:none" href="' + esc(p.link.url) + '" target="_blank" rel="noopener">📝 ' + esc(p.link.label || '원문 보기') + '</a>';
+    var blogUrl = (p.link && p.link.url) || p.blog || '';
+    if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
     $('modalTitle').textContent = TYPE_LABEL[type] + ' 상세';
     $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length && pics.length < 2) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
