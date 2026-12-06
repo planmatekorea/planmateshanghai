@@ -1,6 +1,6 @@
 // 플랜메이트 서비스 워커: 한 번 열어 본 화면과 데이터를 저장해 두어 인터넷이 약해도 볼 수 있게 합니다.
 // 리뷰 서버(Apps Script)와 구글 폰트 등 다른 사이트 요청은 건드리지 않습니다.
-var CACHE = 'planmate-v22';
+var CACHE = 'planmate-v23';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'img/logo.png', 'data/guides.json', 'subway.html'];
 
 self.addEventListener('install', function (e) {
@@ -14,7 +14,9 @@ self.addEventListener('activate', function (e) {
 });
 
 function networkFirst(req) {
-  return fetch(req).then(function (res) {
+  // 브라우저에 저장된 옛 화면(최대 10분)을 쓰지 않고, 서버에 바뀐 게 있는지 꼭 확인해요
+  var fresh = new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+  return fetch(fresh).then(function (res) {
     if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
     return res;
   }).catch(function () { return caches.match(req, { ignoreSearch: true }); });
