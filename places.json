@@ -588,42 +588,42 @@
    "ord": 14,
    "floor": "47층",
    "phoneNote": "호텔 대표번호",
-   "image": "rest15-01.jpg",
+   "image": "img/rest15-01.jpg",
    "photos": [
     {
-     "src": "rest15-01.jpg",
+     "src": "img/rest15-01.jpg",
      "cap": "테라스 야경 (와이탄·루자주이 뷰)"
     },
     {
-     "src": "rest15-02.jpg",
+     "src": "img/rest15-02.jpg",
      "cap": "BVLGARI 사인과 야경"
     },
     {
-     "src": "rest15-03.jpg",
+     "src": "img/rest15-03.jpg",
      "cap": "창가 자리 동방명주 뷰"
     },
     {
-     "src": "rest15-04.jpg",
+     "src": "img/rest15-04.jpg",
      "cap": "낮 애프터눈 티"
     },
     {
-     "src": "rest15-05.jpg",
+     "src": "img/rest15-05.jpg",
      "cap": "칵테일과 아페리티보 안주"
     },
     {
-     "src": "rest15-06.jpg",
+     "src": "img/rest15-06.jpg",
      "cap": "칵테일"
     },
     {
-     "src": "rest15-07.jpg",
+     "src": "img/rest15-07.jpg",
      "cap": "디저트 진열대"
     },
     {
-     "src": "rest15-08.jpg",
+     "src": "img/rest15-08.jpg",
      "cap": "라운지"
     },
     {
-     "src": "rest15-09.jpg",
+     "src": "img/rest15-09.jpg",
      "cap": "라운지 복도"
     }
    ]
@@ -651,34 +651,34 @@
    },
    "lat": 31.20361,
    "lng": 121.45345,
-   "image": "rest16-01.jpg",
+   "image": "img/rest16-01.jpg",
    "photos": [
     {
-     "src": "rest16-01.jpg",
+     "src": "img/rest16-01.jpg",
      "cap": "런허관 쉬후이점 입구"
     },
     {
-     "src": "rest16-02.jpg",
+     "src": "img/rest16-02.jpg",
      "cap": "매장 안 (미쉐린 표시)"
     },
     {
-     "src": "rest16-03.jpg",
+     "src": "img/rest16-03.jpg",
      "cap": "게살 요리(蟹粉)와 밥"
     },
     {
-     "src": "rest16-04.jpg",
+     "src": "img/rest16-04.jpg",
      "cap": "홍샤오러우 (红烧肉)"
     },
     {
-     "src": "rest16-05.jpg",
+     "src": "img/rest16-05.jpg",
      "cap": "셩젠바오 (生煎包)"
     },
     {
-     "src": "rest16-06.jpg",
+     "src": "img/rest16-06.jpg",
      "cap": "다람쥐 쏘가리 (松鼠桂鱼)"
     },
     {
-     "src": "rest16-07.jpg",
+     "src": "img/rest16-07.jpg",
      "cap": "제철 채소볶음"
     }
    ]

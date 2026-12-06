@@ -421,7 +421,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
   function stars(n) { n = Math.max(0, Math.min(5, Math.round(n))); return '★'.repeat(n) + '☆'.repeat(5 - n); }
-  function safeUrl(u) { return /^(https:\/\/|img\/|subway\.html$)/.test(u || '') ? u : ''; }
+  function safeUrl(u) { return /^(https:\/\/|img\/|subway\.html$|[a-z0-9_-]+\.(jpe?g|png|webp)$)/i.test(u || '') ? u : ''; }   // 맨 위 폴더에 올린 사진(rest15-01.jpg 등)도 허용
   function distanceKm(a, b, c, d) { var R = 6371, r = Math.PI / 180, dLat = (c - a) * r, dLon = (d - b) * r; var x = Math.sin(dLat / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLon / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
   function hotelStars(n) { return n > 0 ? '⭐'.repeat(n) : '🏨'; }
 
@@ -431,7 +431,7 @@
 
   function load() {
     var v = '?v=' + encodeURIComponent(CONFIG.DATA_VERSION);
-    return Promise.all([fetchJson('data/places.json' + v), fetchJson('data/legacy-reviews.json' + v).catch(function () { return []; })]).then(function (res) {
+    return Promise.all([fetchJson('places.json' + v).catch(function () { return fetchJson('data/places.json' + v); })   /* 맨 위 폴더의 places.json을 먼저, 없으면 data 폴더 */, fetchJson('data/legacy-reviews.json' + v).catch(function () { return []; })]).then(function (res) {
       var p = res[0];
       state.categories = p.categories || [];
       state.places.rest = p.restaurants || [];
@@ -694,7 +694,7 @@
     var rows = '';
     if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + '성급 호텔' : '호텔') + '</div>';
     if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
-    if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
+    if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phoneNote ? ' <span style="font-size:12px;color:#888">(' + esc(p.phoneNote) + ')</span>' : '') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
     if (p.price) rows += '<div class="modal-info-row"><span class="icon">💰</span> ' + esc(p.price) + '</div>';
     if (p.hours) rows += '<div class="modal-info-row"><span class="icon">🕒</span> ' + esc(p.hours) + '</div>';
     if (type === 'rest' || (type === 'shop' && p.cat)) rows += '<div class="modal-info-row"><span class="icon">🏷️</span> ' + ((cat && cat.emoji) || (type === 'shop' ? '🛍️' : '🍜')) + ' ' + esc(p.cat || '') + '</div>';

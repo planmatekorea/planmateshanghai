@@ -230,7 +230,7 @@
   if (!LIVE) { $('setupWarn').style.display = 'block'; $('setupWarn').innerHTML = '⚠️ 아직 Supabase가 연결되지 않아 <b>임시 방식</b>으로 동작해요. 숫자를 바꿀 때마다 <b>새 링크 문구</b>를 손님에게 보내야 해요.'; }
   setInterval(function () { if (rows.length) draw(); }, 60000);
 
-  fetch('data/places.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('places.json?v=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return fetch('data/places.json?v=' + Date.now()).then(function (r) { return r.json(); }); }).then(function (d) {
     shops = (d.restaurants || []).filter(function (s) { return s.address; });
     $('shop').innerHTML = shops.map(function (s) { return '<option value="' + esc(s.id) + '">' + (RATE[s.id] ? '★ ' : '') + esc(kr(s)) + ' — ' + esc(s.name) + '</option>'; }).join('');
     $('shop').value = DEFAULT_SHOP; $('rate').value = RATE[DEFAULT_SHOP] || 5; $('payMsg').textContent = payMsg(); refresh();
