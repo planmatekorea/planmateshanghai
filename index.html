@@ -90,6 +90,7 @@
     .modal-info-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; flex-wrap: wrap; }
     .modal-info-row .icon { width: 28px; font-size: 18px; }
     .map-buttons { display: inline-flex; gap: 8px; margin-top: 6px; }
+    .map-hint { display: block; font-size: 11.5px; color: #6B7A99; margin-top: 5px; text-decoration: underline; text-underline-offset: 2px; }
     .map-btn { background: #f0f0f0; padding: 4px 10px; border-radius: 20px; font-size: 12px; text-decoration: none; color: #1B2D5B; cursor: pointer; }
     .call { margin-left: 8px; background: #34c759; color: white; padding: 4px 12px; border-radius: 20px; text-decoration: none; font-size: 12px; }
     .book-btn { background: #1B2D5B; color: white; border: none; padding: 12px; border-radius: 12px; width: 100%; margin-top: 16px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 14px; }
@@ -389,7 +390,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '6'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '7'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -693,7 +694,7 @@
     var google = g ? 'https://www.google.com/maps/search/?api=1&query=' + g.lat + ',' + g.lng : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' 上海');
     var amap = g ? 'https://uri.amap.com/marker?position=' + g.lng + ',' + g.lat + '&name=' + en + '&coordinate=gaode&callnative=1' : 'https://uri.amap.com/search?keyword=' + en + '&city=310000&callnative=1';
     var apple = g && typeof p.lat === 'number' ? 'https://maps.apple.com/?ll=' + p.lat + ',' + p.lng + '&q=' + en : 'https://maps.apple.com/?q=' + en + '&sll=31.2304,121.4737';   // Apple은 세계 좌표를 받아 스스로 중국 지도에 맞춰요
-    return '<div class="map-buttons"><a class="map-btn" target="_blank" rel="noopener" href="' + esc(amap) + '">高德地图</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(google) + '">Google 지도</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(apple) + '">Apple 지도</a></div>';
+    return '<div class="map-buttons"><a class="map-btn" target="_blank" rel="noopener" href="' + esc(amap) + '">고덕지도(高德)</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(google) + '">Google 지도</a><a class="map-btn" target="_blank" rel="noopener" href="' + esc(apple) + '">Apple 지도</a></div><a class="map-hint" href="#guide/maps">고덕지도를 한국어로 보려면? ›</a>';
   }
 
   // ===== 체인점: 상하이 지점 목록 (고덕지도 좌표) · 내 위치에서 가까운 순 =====
