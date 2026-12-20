@@ -1574,6 +1574,10 @@
    "geo": {
     "lat": 31.186476,
     "lng": 121.484157
+   },
+   "klook": {
+    "url": "https://www.klook.com/ko/activity/59639-song-cheng-worldland-ticket-shanghai/?aid=149333",
+    "label": "천고정 공연"
    }
   },
   {
@@ -1595,7 +1599,11 @@
     "lat": 31.233516,
     "lng": 121.492127
    },
-   "floor": "야외"
+   "floor": "야외",
+   "klook": {
+    "url": "https://www.klook.com/ko/activity/3973/?aid=149333",
+    "label": "황푸강 크루즈"
+   }
   },
   {
    "emoji": "🏛️",
@@ -1616,7 +1624,11 @@
     "lat": 31.237015,
     "lng": 121.5025
    },
-   "floor": "야외"
+   "floor": "야외",
+   "klook": {
+    "url": "https://www.klook.com/ko/activity/4333-shanghai-tower-observation-deck-shanghai/?aid=149333",
+    "label": "상하이타워 전망대"
+   }
   },
   {
    "emoji": "🏛️",

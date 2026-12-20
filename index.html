@@ -98,6 +98,8 @@
     .floor-kr { display: inline-block; background: #1B2D5B; color: #fff; font-size: 12px; border-radius: 8px; padding: 1px 7px; margin-left: 2px; white-space: nowrap; }
     .book-btn.blog-btn { display: block; text-align: center; text-decoration: none; background: #03C75A; color: #fff; margin-top: 8px; box-sizing: border-box; }
     .blog-hint { font-size: 11.5px; color: #888; text-align: center; margin-top: 5px; }
+    .book-btn.klook-btn { display: block; text-align: center; text-decoration: none; background: #FF5B00; color: #fff; margin-top: 8px; box-sizing: border-box; }
+    .ad-note { font-size: 11px; color: #8a8f9c; text-align: center; margin-top: 4px; }
     .book-btn.secondary { background: #F5EDD4; color: #1B2D5B; margin-top: 8px; }
     .review-card { background: #f9f9f9; padding: 12px; border-radius: 12px; margin-bottom: 12px; }
     .review-stars { color: #C9A84C; font-size: 12px; margin-bottom: 4px; }
@@ -390,7 +392,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '7'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '8'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -771,6 +773,7 @@
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
     else if (type === 'rest' && canQueue(p)) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight') buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
+    if (p.klook && safeUrl(p.klook.url)) buttons += '<a class="book-btn klook-btn" href="' + esc(p.klook.url) + '" target="_blank" rel="noopener sponsored">🎟️ 클룩 예약 · ' + esc(p.klook.label || '입장권') + '</a><div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>';
     var blogUrl = (p.link && p.link.url) || p.blog || '';
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
@@ -1009,7 +1012,7 @@
       if (!noHash) { try { history.replaceState(null, '', '#guide/' + id); } catch (e) { location.hash = 'guide/' + id; } }
       return;
     }
-    if ((g.links || []).length) h += '<div class="gv-foot" style="margin-top:12px">' + g.links.map(function (l) { var u = safeUrl(l.url); return u ? '<a class="btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(u) + '" target="_blank" rel="noopener">🔗 ' + esc(l.label) + '</a>' : ''; }).join('') + '</div>';
+    if ((g.links || []).length) h += '<div class="gv-foot" style="margin-top:12px">' + g.links.map(function (l) { var u = safeUrl(l.url); return u ? '<a class="btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(u) + '" target="_blank" rel="noopener' + (g.ad ? ' sponsored' : '') + '">🔗 ' + esc(l.label) + '</a>' : ''; }).join('') + (g.ad ? '<div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>' : '') + '</div>';
     h += dlBox(g);
     if ((g.prep || []).length) h += '<div class="gv-box gv-prep"><h4>📋 먼저 준비하세요</h4><ul>' + g.prep.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     var n = 0;
