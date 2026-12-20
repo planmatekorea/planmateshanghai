@@ -86,6 +86,8 @@
     .modal-photo { display: block; margin: 0 auto 12px; width: 96px; height: 96px; object-fit: cover; border-radius: 50%; cursor: pointer; border: 2px solid #F5EDD4; }
     .modal-emoji { font-size: 48px; text-align: center; margin-bottom: 12px; }
     .modal-name { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 8px; word-break: break-word; }
+    .modal-name .name-zh { display: block; font-size: 0.78em; font-weight: 600; color: #555; margin-top: 2px; white-space: nowrap; overflow-wrap: normal; }
+    @media (max-width: 340px) { .modal-name .name-zh { white-space: normal; word-break: keep-all; } }
     .modal-desc { color: #666; text-align: center; margin-bottom: 16px; white-space: pre-line; font-size: 14px; }
     .modal-info-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; flex-wrap: wrap; }
     .modal-info-row .icon { width: 28px; font-size: 18px; }
@@ -748,6 +750,13 @@
     }, function () { toast('위치 권한이 필요해요'); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   }
 
+  // '상하이와이탄W호텔(上海外滩W酒店)' → 한국어 이름 아래 줄에 (중국어) 통째로 — 중국어가 중간에 끊기지 않게
+  function nameHtml(n) {
+    var m = /^(.*?\S)\s*([(（][^()（）]*[\u4e00-\u9fff][^()（）]*[)）])\s*(.*)$/.exec(String(n || ''));
+    if (!m) return esc(n);
+    return esc(m[1] + (m[3] ? ' ' + m[3] : '')) + '<span class="name-zh">' + esc(m[2]) + '</span>';
+  }
+
   function openDetail(type, id) {
     var p = state.places[type].find(function (x) { return x.id === id; });
     if (!p) return;
@@ -779,7 +788,7 @@
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
     $('modalTitle').textContent = TYPE_LABEL[type] + ' 상세';
-    $('modalBody').innerHTML = head + '<div class="modal-name">' + esc(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length && pics.length < 2) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
+    $('modalBody').innerHTML = head + '<div class="modal-name">' + nameHtml(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length && pics.length < 2) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
       '<hr style="margin:16px 0;border:none;border-top:1px solid #eee"><div style="font-weight:700;margin-bottom:8px;">💬 리뷰</div><div id="modalReviews"></div><button class="book-btn secondary" data-act="write">✍️ 이 장소 리뷰 쓰기</button>';
     renderModalReviews();
     $('infoModal').classList.add('show');
