@@ -821,7 +821,7 @@
     return Promise.resolve(legacy());
   }
   // ===== 로고를 누르면 공유 QR: 친구가 카메라로 찍으면 같은 앱이 열려요 =====
-  var APP_URL = 'https://planmatekorea.github.io/planmateshanghai/';
+  var APP_URL = 'https://planmate.net/';
   function openShare() {
     state.openItem = null; $('modalTitle').textContent = '📲 친구에게 앱 공유';
     $('modalBody').innerHTML = '<div class="share-box"><img src="img/qr.png" alt="플랜메이트 QR코드"><div style="font-size:14px;line-height:1.6;margin-top:10px">카메라로 이 QR을 찍으면<br><b>플랜메이트</b>가 열려요</div><div class="url">' + esc(APP_URL) + '</div><div class="row"><button type="button" id="shareLink">🔗 링크 공유</button><button type="button" class="sub" id="shareCopy">복사</button></div><div style="font-size:12px;color:#667;margin-top:12px;line-height:1.5">열린 화면에서 <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요</div></div>';
@@ -1525,12 +1525,14 @@
     if (!bar) return;
     var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     if (standalone) return;
-    try { if (localStorage.getItem('pm_install_hidden') === '1') return; } catch (e) {}
     var ua = navigator.userAgent || '';
+    if (/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua)) return;   // 앱 안 브라우저에선 설치가 안 돼요 (카톡 안내가 먼저)
+    // 닫기를 누르면 3일 동안만 숨겨요 (예전엔 한 번 닫으면 영영 안 떴어요)
+    try { var hid = localStorage.getItem('pm_install_hidden'); if (hid === '1') { localStorage.removeItem('pm_install_hidden'); hid = null; } if (hid && Date.now() - Number(hid) < 3 * 864e5) return; } catch (e) {}
     var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var deferred = null;
     function show() { bar.classList.add('show'); document.body.classList.add('has-install'); }
-    function hide(remember) { bar.classList.remove('show'); document.body.classList.remove('has-install'); if (remember) { try { localStorage.setItem('pm_install_hidden', '1'); } catch (e) {} } }
+    function hide(remember) { bar.classList.remove('show'); document.body.classList.remove('has-install'); if (remember) { try { localStorage.setItem('pm_install_hidden', String(Date.now())); } catch (e) {} } }
     close.addEventListener('click', function () { hide(true); });
     go.addEventListener('click', function () {
       if (!deferred) return;
@@ -1542,10 +1544,19 @@
       text.innerHTML = '<b>플랜메이트</b>를 앱처럼 설치하면 홈 화면에서 바로 열 수 있어요.';
       go.style.display = ''; show();
     });
-    window.addEventListener('appinstalled', function () { hide(true); });
+    window.addEventListener('appinstalled', function () { hide(false); try { localStorage.setItem('pm_installed', '1'); } catch (e) {} });
     if (isIOS) {
       text.innerHTML = '홈 화면에 추가하면 앱처럼 쓸 수 있어요.<br>Safari 아래 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>';
       setTimeout(show, 2500);
+    } else if (/android/i.test(ua)) {
+      // 크롬이 설치 버튼을 안 주는 경우(삼성 인터넷, 이미 한 번 거절 등)에도 방법을 알려줘요
+      setTimeout(function () {
+        if (deferred || bar.classList.contains('show')) return;
+        try { if (localStorage.getItem('pm_installed') === '1') return; } catch (e) {}
+        var samsung = /SamsungBrowser/i.test(ua);
+        text.innerHTML = '홈 화면에 추가하면 앱처럼 쓸 수 있어요.<br>' + (samsung ? '아래 <b>메뉴(≡)</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>' : '오른쪽 위 <b>메뉴(⋮)</b> → <b>홈 화면에 추가</b>');
+        go.style.display = 'none'; show();
+      }, 3500);
     }
   }
 
