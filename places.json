@@ -1745,6 +1745,11 @@
    "geo": {
     "lat": 31.248984,
     "lng": 121.496369
+   },
+   "tier": "lux5",
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/377081-w-shanghai--the-bund/?aid=149333",
+    "label": "가격 보기"
    }
   },
   {
@@ -1765,7 +1770,135 @@
     "lat": 31.236585,
     "lng": 121.501258
    },
-   "floor": "로비 52층"
+   "floor": "로비 52층",
+   "tier": "lux5",
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/619008-the-ritzcarlton-shanghai-pudong/?aid=149333",
+    "label": "가격 보기"
+   }
+  },
+  {
+   "id": "hotel03",
+   "name": "르네상스 상하이 예원 호텔(上海外滩豫园万丽酒店)",
+   "mapQ": "上海外滩豫园万丽酒店",
+   "address": "上海市黄浦区河南南路159号",
+   "phone": "021-2321-8888",
+   "stars": 5,
+   "tier": "value5",
+   "floor": "로비 4층",
+   "desc": "#예원 #와이탄도보권 #야경뷰 #실내수영장\n예원역(10·14호선) 바로 앞이라 이동이 편해요. 와이탄까지 걸어서 10분대, 일부 객실에서 와이탄·루자주이 야경이 보여요.",
+   "price": "1박 약 35만 원~ (시기별 변동)",
+   "lat": 31.2289,
+   "lng": 121.4864,
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/264962-renaissance-shanghai-yu-garden-hotel-on-the-bund/?aid=149333",
+    "label": "가격 보기"
+   },
+   "ord": 2,
+   "image": "",
+   "emoji": "🏨"
+  },
+  {
+   "id": "hotel04",
+   "name": "그랜드 하얏트 상하이(上海金茂君悦大酒店)",
+   "mapQ": "上海金茂君悦大酒店",
+   "address": "上海市浦东新区世纪大道88号 金茂大厦",
+   "phone": "021-5049-1234",
+   "stars": 5,
+   "tier": "value5",
+   "floor": "체크인 54층 · 객실 58~85층",
+   "desc": "#루자주이 #진마오타워 #고층뷰 #동방명주뷰\n진마오타워 안에 있는 호텔이라 창밖으로 동방명주·와이탄이 펼쳐져요. 루자주이역 걸어서 10분 정도.",
+   "price": "1박 약 29만 원~ (시기별 변동)",
+   "lat": 31.235,
+   "lng": 121.5008,
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/619015-grand-hyatt-shanghai/?aid=149333",
+    "label": "가격 보기"
+   },
+   "ord": 3,
+   "image": "",
+   "emoji": "🏨"
+  },
+  {
+   "id": "hotel05",
+   "name": "JW 메리어트 투모로우 스퀘어(上海明天广场JW万豪酒店)",
+   "mapQ": "上海明天广场JW万豪酒店",
+   "address": "上海市黄浦区南京西路399号",
+   "phone": "021-5359-4969",
+   "stars": 5,
+   "tier": "value5",
+   "floor": "체크인 38층",
+   "desc": "#인민광장 #난징루 #시티뷰 #수영장\n60층 빌딩 투모로우 스퀘어 고층에 있어요. 인민광장역 걸어서 10분 정도라 어디든 가기 편해요.",
+   "price": "1박 약 32만 원~ (시기별 변동)",
+   "lat": 31.235,
+   "lng": 121.4678,
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/265717-jw-marriott-hotel-shanghai-tomorrow-square/?aid=149333",
+    "label": "가격 보기"
+   },
+   "ord": 4,
+   "image": "",
+   "emoji": "🏨"
+  },
+  {
+   "id": "hotel06",
+   "name": "웨스틴 번드 센터 상하이(上海威斯汀大饭店)",
+   "mapQ": "上海威斯汀大饭店",
+   "address": "上海市黄浦区河南中路88号",
+   "phone": "021-6335-1888",
+   "stars": 5,
+   "tier": "value5",
+   "desc": "#난징동루 #와이탄도보권 #조식맛집 #스파\n난징동루 보행가 걸어서 3분, 와이탄까지 걸어서 15분 정도. 조식과 스파 평이 좋아요.",
+   "price": "1박 약 25만 원~ (시기별 변동)",
+   "lat": 31.2339,
+   "lng": 121.4836,
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/255043-the-westin-bund-center-shanghai/?aid=149333",
+    "label": "가격 보기"
+   },
+   "ord": 5,
+   "image": "",
+   "emoji": "🏨"
+  },
+  {
+   "id": "hotel07",
+   "name": "그랜드 센트럴 호텔 상하이(上海大酒店)",
+   "mapQ": "上海大酒店 九江路505号",
+   "address": "上海市黄浦区九江路505号",
+   "phone": "021-5353-8888",
+   "stars": 5,
+   "tier": "value5",
+   "desc": "#난징동루 #가성비5성급 #실내수영장\n난징동루 보행가 바로 옆, 난징동루역 걸어서 5분대. 시내 한가운데 5성급인데 가격이 착한 편이에요.",
+   "price": "1박 약 17만 원~ (시기별 변동)",
+   "lat": 31.2357,
+   "lng": 121.4795,
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/620382-grand-central-hotel-shanghai/?aid=149333",
+    "label": "가격 보기"
+   },
+   "ord": 6,
+   "image": "",
+   "emoji": "🏨"
+  },
+  {
+   "id": "hotel08",
+   "name": "센트럴 호텔 상하이(上海王宝和大酒店)",
+   "mapQ": "上海王宝和大酒店",
+   "address": "上海市黄浦区九江路555号",
+   "phone": "021-5396-5000",
+   "stars": 4,
+   "tier": "value",
+   "desc": "#난징동루 #가성비 #4성급 #게요리\n그랜드 센트럴 바로 옆이에요. 난징동루역 걸어서 10분 이내, 와이탄도 걸어서 가요. 2층 상하이 레스토랑은 게 요리로 유명해요.",
+   "price": "1박 약 15만 원~ (시기별 변동)",
+   "lat": 31.2357,
+   "lng": 121.4783,
+   "klook": {
+    "url": "https://www.klook.com/ko/hotels/detail/620381-central-hotel-shanghai/?aid=149333",
+    "label": "가격 보기"
+   },
+   "ord": 7,
+   "image": "",
+   "emoji": "🏨"
   }
  ],
  "shops": [
