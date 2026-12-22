@@ -36,6 +36,7 @@
   details summary { cursor: pointer; font-size: 13px; color: #1B2D5B; font-weight: 700; margin-top: 10px; }
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1B2D5B; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
   #toast.on { opacity: 1; }
+  textarea { width: 100%; box-sizing: border-box; border: 1px solid #d4d8e4; border-radius: 10px; padding: 9px; font-size: 15px; font-family: inherit; }
 </style>
 </head>
 <body>
@@ -66,6 +67,14 @@
   <div class="card">
     <h2>③ 진행 중인 줄서기 <button class="sub" id="reload" style="float:right;padding:4px 10px;font-size:12px">새로고침</button></h2>
     <div id="list"><div class="hint">불러오는 중...</div></div>
+  </div>
+
+  <div class="card">
+    <h2>④ 💬 톡톡 관리 <button class="sub" id="tkReload" style="float:right;padding:4px 10px;font-size:12px">새로고침</button></h2>
+    <label>운영자 글 (공지·소식)</label>
+    <textarea id="tkAdminBody" rows="3" placeholder="예) 상하이 디즈니랜드가 추가됐어요!"></textarea>
+    <div class="row" style="margin-top:6px"><label style="margin:0;display:flex;align-items:center;gap:4px"><input type="checkbox" id="tkAdminPin" style="width:auto"> 📌 맨 위 고정</label><button id="tkAdminSend" style="flex:none">올리기</button></div>
+    <div id="tkList" style="margin-top:12px"><div class="hint">불러오는 중...</div></div>
   </div>
 
   <details class="card"><summary>⚙️ 운영자 비밀번호</summary>
@@ -235,7 +244,47 @@
   });
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) copy($(b.dataset.copy).textContent).then(function (ok) { toast(ok ? '복사했어요' : '복사 실패'); }); });
   $('copyZh').addEventListener('click', function () { var n = shopById(curShop()).name; copy(n).then(function (ok) { toast(ok ? '복사했어요: ' + n : '복사 실패'); }); });
-  $('savePin').addEventListener('click', function () { localStorage.setItem('pm_qpin', $('pin').value); toast('비밀번호를 이 폰에 저장했어요'); refresh(); });
+  // ===== 💬 톡톡 관리: 답글 · 숨기기 · 고정 · 삭제 · 운영자 글 =====
+  var TK = { cheer: '💛 응원', request: '🙏 요청', tip: '💡 팁·후기', question: '❓ 질문' };
+  function tkCall(fn, body) {
+    if (!LIVE) return Promise.reject(new Error('Supabase 연결 후 쓸 수 있어요'));
+    if (!pin()) { document.querySelector('details').open = true; return Promise.reject(new Error('운영자 비밀번호를 먼저 저장해 주세요')); }
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: headers(true), body: JSON.stringify(Object.assign({ p_pin: pin() }, body)), cache: 'no-store' })
+      .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} if (!r.ok) throw new Error(/bad pin/.test(t) ? '비밀번호가 틀려요' : '실패 (' + r.status + ')'); return j; }); });
+  }
+  var tkRows = [];
+  function tkDraw() {
+    $('tkList').innerHTML = tkRows.length ? tkRows.map(function (x) {
+      var d = new Date(x.created_at);
+      return '<div class="item" data-tid="' + x.id + '" style="' + (x.hidden ? 'opacity:.5;' : '') + '"><div style="font-size:12px;color:#666">#' + x.id + ' · ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + (x.is_admin ? '✔ 운영자' : esc(TK[x.tag] || '') + ' · ' + esc(x.nick || '여행자')) +
+        (x.private ? ' · <b style="color:#B0301A">🔒 비공개</b>' : '') + (x.pinned ? ' · 📌 고정' : '') + (x.hidden ? ' · 🙈 숨김' : '') + (x.reports ? ' · 🚩 신고 ' + x.reports : '') + '</div>' +
+        '<div style="white-space:pre-wrap;margin:6px 0;font-size:15px">' + esc(x.body) + '</div>' +
+        '<textarea data-reply rows="2" placeholder="운영자 답글 (비우고 저장하면 답글 삭제)">' + esc(x.reply || '') + '</textarea>' +
+        '<div class="btns" style="margin-top:6px"><button class="sub" data-tdo="reply">💬 답글 저장</button><button class="sub" data-tdo="hide">' + (x.hidden ? '👁 다시 보이기' : '🙈 숨기기') + '</button><button class="sub" data-tdo="pin">' + (x.pinned ? '📌 고정 해제' : '📌 고정') + '</button><button class="sub" data-tdo="del" style="color:#B0301A">🗑 삭제</button></div></div>';
+    }).join('') : '<div class="hint">아직 글이 없어요</div>';
+  }
+  function tkRefresh() {
+    if (!LIVE) { $('tkList').innerHTML = '<div class="hint">Supabase가 연결되면 여기서 톡톡 글을 관리할 수 있어요</div>'; return; }
+    if (!pin()) { $('tkList').innerHTML = '<div class="hint">아래 ⚙️ 운영자 비밀번호를 저장하면 글이 보여요</div>'; return; }
+    tkCall('pm_talk_admin_list', { p_limit: 100 }).then(function (r) { tkRows = r || []; tkDraw(); }).catch(function (e) { $('tkList').innerHTML = '<div class="hint">' + esc(e.message) + '</div>'; });
+  }
+  $('tkReload').addEventListener('click', tkRefresh);
+  $('tkAdminSend').addEventListener('click', function () {
+    var b = $('tkAdminBody').value.trim(); if (b.length < 2) { toast('내용을 써 주세요'); return; }
+    tkCall('pm_talk_admin_post', { p_body: b, p_pinned: $('tkAdminPin').checked }).then(function () { $('tkAdminBody').value = ''; $('tkAdminPin').checked = false; toast('올렸어요'); tkRefresh(); }).catch(function (e) { toast(e.message); });
+  });
+  $('tkList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tdo]'); if (!b) return; var it = b.closest('[data-tid]'), id = +it.dataset.tid, x = tkRows.find(function (r) { return r.id === id; }); if (!x) return;
+    var p;
+    if (b.dataset.tdo === 'reply') p = tkCall('pm_talk_admin_update', { p_id: id, p_reply: it.querySelector('[data-reply]').value, p_hidden: null, p_pinned: null });
+    if (b.dataset.tdo === 'hide') p = tkCall('pm_talk_admin_update', { p_id: id, p_reply: null, p_hidden: !x.hidden, p_pinned: null });
+    if (b.dataset.tdo === 'pin') p = tkCall('pm_talk_admin_update', { p_id: id, p_reply: null, p_hidden: null, p_pinned: !x.pinned });
+    if (b.dataset.tdo === 'del') { if (!confirm('#' + id + ' 글을 완전히 지울까요? 되돌릴 수 없어요.')) return; p = tkCall('pm_talk_admin_delete', { p_id: id }); }
+    if (p) p.then(function () { toast('저장했어요'); tkRefresh(); }).catch(function (er) { toast(er.message); });
+  });
+  tkRefresh();
+
+  $('savePin').addEventListener('click', function () { localStorage.setItem('pm_qpin', $('pin').value); toast('비밀번호를 이 폰에 저장했어요'); refresh(); tkRefresh(); });
   $('reload').addEventListener('click', refresh);
   ['shop', 'branch', 'cname'].forEach(function (k) { $(k).addEventListener('input', function () { $('payMsg').textContent = payMsg(); }); });
   $('shop').addEventListener('change', function () { $('rate').value = RATE[$('shop').value] || 5; fillBranches(); $('payMsg').textContent = payMsg(); });

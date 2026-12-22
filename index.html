@@ -72,6 +72,27 @@
     #talkAsk { border-color: #FEE500; background: #FFFCE0; } #talkCheer { border-color: #BFE6C8; background: #F1FBF3; }
     .talk-soon { font-size: 12px; color: #8a8f9c; text-align: center; margin: 4px 0 16px; }
     .talk-review { border-top: 1px solid #eee; padding-top: 12px; }
+    .tk-compose { background: #F6F8FC; border: 1px solid #E3E8F2; border-radius: 14px; padding: 12px; margin: 8px 0 14px; }
+    .tk-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tk-tags button { border: 1px solid #d4d9e6; background: #fff; border-radius: 14px; padding: 5px 10px; font-size: 13px; font-family: inherit; cursor: pointer; color: #444; }
+    .tk-tags button.on { background: #1B2D5B; color: #fff; border-color: #1B2D5B; }
+    #tkBody { width: 100%; box-sizing: border-box; border: 1px solid #d4d9e6; border-radius: 10px; padding: 10px; font-size: 15px; font-family: inherit; resize: vertical; }
+    .tk-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+    #tkNick { flex: 1; min-width: 0; border: 1px solid #d4d9e6; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-family: inherit; }
+    .tk-priv { font-size: 13px; color: #444; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+    .tk-hint { font-size: 11.5px; color: #8a8f9c; margin-top: 6px; line-height: 1.5; }
+    .tk-card { border: 1px solid #ECEFF5; border-radius: 14px; padding: 11px 13px; margin-bottom: 8px; background: #fff; }
+    .tk-card.pin { border-color: #F3DFA8; background: #FFFBEF; } .tk-card.adm .tk-meta b { color: #1B2D5B; }
+    .tk-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: #555; }
+    .tk-meta b { font-size: 13.5px; color: #222; } .tk-time { color: #9aa0ad; margin-left: auto; font-size: 12px; }
+    .tk-tag { font-size: 12px; background: #F1F3F8; border-radius: 8px; padding: 1px 7px; }
+    .tk-badge { font-size: 11.5px; border-radius: 8px; padding: 1px 7px; font-weight: 700; }
+    .tk-badge.pin { background: #FFE9A8; color: #8A5A00; } .tk-badge.adm { background: #1B2D5B; color: #fff; } .tk-badge.priv { background: #EEF2FA; color: #1B2D5B; }
+    .tk-body { font-size: 14.5px; line-height: 1.6; margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
+    .tk-reply { margin-top: 8px; background: #EEF2FA; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+    .tk-reply b { color: #1B2D5B; font-size: 12.5px; }
+    .tk-acts { text-align: right; } .tk-acts button { background: none; border: none; color: #a0a6b2; font-size: 12px; cursor: pointer; font-family: inherit; padding: 2px 4px; }
+    .tk-more { width: 100%; margin-top: 4px; }
     .talk-review > summary { font-size: 16px; font-weight: 700; color: #1B2D5B; cursor: pointer; padding: 6px 0 10px; list-style-position: inside; }
     .talk-review > summary small { font-size: 12px; color: #8a8f9c; font-weight: 500; }
     .chain-badge { background: #1B2D5B; color: #fff; padding: 2px 7px; border-radius: 12px; font-size: 10px; font-weight: 700; display: inline-block; margin: 0 0 6px 4px; }
@@ -358,11 +379,14 @@
   <div class="panel" id="panel-write">
     <div class="talk-head">💬 톡톡 <small>플랜메이트에 한마디 남겨주세요</small></div>
     <div id="talkNotices"></div>
-    <div class="talk-acts">
-      <a class="talk-btn" id="talkAsk" target="_blank" rel="noopener"><b>🙋 문의·요청하기</b><span>예약·줄서기 문의, 추가해줬으면 하는 장소·기능<br>카카오톡 오픈채팅으로 운영자에게 연결돼요</span></a>
-      <a class="talk-btn" id="talkCheer" target="_blank" rel="noopener"><b>💛 응원·후기 보내기</b><span>다녀온 곳 후기, 응원 한마디, 여행 팁<br>지금은 카카오톡으로 받아요 · 곧 앱 안 게시판에서 모두가 볼 수 있어요</span></a>
+    <div class="tk-compose" id="tkCompose">
+      <div class="tk-tags" id="tkTags"><button type="button" data-t="cheer" class="on">💛 응원</button><button type="button" data-t="request">🙏 요청</button><button type="button" data-t="tip">💡 팁·후기</button><button type="button" data-t="question">❓ 질문</button></div>
+      <textarea id="tkBody" rows="3" maxlength="1000" placeholder="응원, 다녀온 곳 후기, 추가해 줬으면 하는 장소, 궁금한 점… 무엇이든 남겨 주세요"></textarea>
+      <div class="tk-row"><input id="tkNick" maxlength="20" placeholder="닉네임 (선택)"><label class="tk-priv"><input type="checkbox" id="tkPriv"> 🔒 운영자만 보기</label></div>
+      <button type="button" class="btn" id="tkSend">남기기</button>
+      <div class="tk-hint" id="tkHint">개인정보(전화번호·예약번호 등)는 공개 글에 쓰지 마세요. 예약·결제 문의는 🔒 운영자만 보기로 남겨 주세요.</div>
     </div>
-    <div class="talk-soon">앱 안에서 바로 글을 쓰고 읽는 톡톡 게시판을 준비하고 있어요 🛠️</div>
+    <div id="tkFeed"></div>
     <details class="talk-review" id="reviewBox"><summary>✍️ 장소 리뷰 쓰기 <small>맛집·관광지·호텔·쇼핑</small></summary>
     <div class="notice" id="writeNotice"></div>
     <div class="write-tabs">
@@ -710,12 +734,69 @@
   }
   // 톡톡: 운영자 공지(data/talk.json) + 문의·응원 바로가기
   function setupTalk() {
-    $('talkAsk').href = CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi';
-    $('talkCheer').href = CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi';   // 네이버는 중국에서 VPN이 필요해서, 앱 안 게시판이 생기기 전까지 카톡으로
     fetchJson('data/talk.json?v=' + CONFIG.DATA_VERSION).then(function (t) {
       var n = (t && t.notices) || [];
       $('talkNotices').innerHTML = n.slice(0, 5).map(function (x) { return '<div class="talk-notice"><b>📌 ' + esc(x.title || '공지') + '</b><br>' + esc(x.text || '') + (x.date ? '<time>' + esc(x.date) + '</time>' : '') + '</div>'; }).join('');
     }).catch(function () {});
+  }
+  // ===== 💬 톡톡 게시판 (Supabase, 앱 안에서만) =====
+  var TK_TAG = { cheer: '💛 응원', request: '🙏 요청', tip: '💡 팁·후기', question: '❓ 질문' };
+  var tk = { tag: 'cheer', items: [], more: false, loading: false, sending: false };
+  function tkOn() { return !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY); }
+  function tkRpc(fn, body) {
+    var to = withTimeout(15000);
+    return fetch(CONFIG.SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, sbHeaders()), body: JSON.stringify(body), signal: to.signal, cache: 'no-store' })
+      .then(function (r) { to.done(); return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} if (!r.ok) { var m = (j && (j.message || j.hint)) || ''; throw new Error(/too many/.test(m) ? '잠시 후 다시 남겨 주세요 (10분에 3개까지)' : '전송하지 못했어요 (' + r.status + ')'); } return j; }); },
+        function (e) { to.done(); throw new Error('인터넷 연결을 확인해 주세요'); });
+  }
+  function tkAgo(iso) {
+    var d = new Date(iso), s = (Date.now() - d) / 1000;
+    if (s < 60) return '방금'; if (s < 3600) return Math.floor(s / 60) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+    if (s < 86400 * 7) return Math.floor(s / 86400) + '일 전'; return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
+  }
+  function tkCard(x) {
+    return '<div class="tk-card' + (x.pinned ? ' pin' : '') + (x.is_admin ? ' adm' : '') + '" data-id="' + x.id + '">' +
+      '<div class="tk-meta">' + (x.pinned ? '<span class="tk-badge pin">📌 공지</span>' : '') + (x.is_admin ? '<span class="tk-badge adm">✔ 운영자</span>' : '<span class="tk-tag">' + (TK_TAG[x.tag] || '') + '</span>') +
+      (x.private ? '<span class="tk-badge priv">🔒 운영자만</span>' : '') + '<b>' + esc(x.is_admin ? '플랜메이트' : (x.nick || '여행자')) + '</b><span class="tk-time">' + tkAgo(x.created_at) + '</span></div>' +
+      '<div class="tk-body">' + esc(x.body) + '</div>' +
+      (x.reply ? '<div class="tk-reply"><b>✔ 플랜메이트</b> ' + esc(x.reply) + '</div>' : '') +
+      '<div class="tk-acts">' + (x.mine ? '<button type="button" data-tk="del">삭제</button>' : (x.is_admin ? '' : '<button type="button" data-tk="report">신고</button>')) + '</div></div>';
+  }
+  function tkRender() {
+    if (!tkOn()) { $('tkFeed').innerHTML = '<div class="empty">게시판을 여는 중이에요. 곧 이곳에서 글을 남기고 볼 수 있어요 🛠️</div>'; $('tkSend').disabled = true; return; }
+    $('tkSend').disabled = tk.sending;
+    $('tkFeed').innerHTML = (tk.items.length ? tk.items.map(tkCard).join('') : (tk.loading ? '<div class="empty">불러오는 중…</div>' : '<div class="empty">첫 글을 남겨 주세요 💛</div>')) +
+      (tk.more ? '<button type="button" class="btn secondary tk-more" id="tkMore">더 보기</button>' : '');
+  }
+  function tkLoad(more) {
+    if (!tkOn() || tk.loading) return; tk.loading = true; tkRender();
+    var before = more && tk.items.length ? tk.items.filter(function (x) { return !x.pinned; }).reduce(function (m, x) { return Math.min(m, x.id); }, Infinity) : null;
+    tkRpc('pm_talk_list', { p_device: deviceId(), p_before: isFinite(before) ? before : null, p_limit: 30 }).then(function (list) {
+      list = list || []; tk.items = more ? tk.items.concat(list.filter(function (x) { return !x.pinned; })) : list; tk.more = list.length >= 30;
+    }).catch(function (e) { if (!tk.items.length) $('tkFeed').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; })
+      .then(function () { tk.loading = false; if (tk.items.length || !$('tkFeed').querySelector('.empty')) tkRender(); });
+  }
+  function tkSend() {
+    var body = $('tkBody').value.trim();
+    if (body.length < 2) { toast('두 글자 이상 써 주세요'); $('tkBody').focus(); return; }
+    if (tk.sending) return; tk.sending = true; $('tkSend').textContent = '보내는 중…'; tkRender();
+    tkRpc('pm_talk_post', { p_tag: tk.tag, p_nick: $('tkNick').value.trim(), p_body: body, p_private: $('tkPriv').checked, p_device: deviceId() })
+      .then(function () { $('tkBody').value = ''; try { localStorage.setItem('pm_tk_nick', $('tkNick').value.trim()); } catch (e) {} toast($('tkPriv').checked ? '🔒 운영자에게 보냈어요. 답글은 여기서 볼 수 있어요' : '💛 남겼어요!'); $('tkPriv').checked = false; tkLoad(false); })
+      .catch(function (e) { toast(e.message); })
+      .then(function () { tk.sending = false; $('tkSend').textContent = '남기기'; tkRender(); });
+  }
+  function setupTalkBoard() {
+    try { $('tkNick').value = localStorage.getItem('pm_tk_nick') || ''; } catch (e) {}
+    $('tkTags').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; tk.tag = b.dataset.t; [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); });
+    $('tkSend').addEventListener('click', tkSend);
+    $('tkFeed').addEventListener('click', function (e) {
+      if (e.target.id === 'tkMore') { tkLoad(true); return; }
+      var b = e.target.closest('[data-tk]'); if (!b) return; var id = +b.closest('.tk-card').dataset.id;
+      if (b.dataset.tk === 'del') { if (!confirm('이 글을 지울까요?')) return; tkRpc('pm_talk_delete_mine', { p_id: id, p_device: deviceId() }).then(function () { tk.items = tk.items.filter(function (x) { return x.id !== id; }); tkRender(); toast('지웠어요'); }).catch(function (er) { toast(er.message); }); }
+      if (b.dataset.tk === 'report') { if (!confirm('부적절한 글로 신고할까요? 여러 명이 신고하면 자동으로 가려져요.')) return; tkRpc('pm_talk_report_post', { p_id: id, p_device: deviceId() }).then(function () { b.disabled = true; b.textContent = '신고됨'; toast('신고했어요. 운영자가 확인할게요'); }).catch(function (er) { toast(er.message); }); }
+    });
+    document.querySelector('.tab[data-tab="write"]').addEventListener('click', function () { tkLoad(false); });
+    tkRender();
   }
   function renderShopChips() {
     var all = [{ name: '', emoji: '🛍️', label: '전체' }].concat(state.shopCats.map(function (c) { return { name: c.name, emoji: c.emoji, label: c.name }; }));
@@ -1492,7 +1573,7 @@
     var stage = guess <= 3 || q.ahead <= 3 ? 3 : (guess * q.rate <= 15 ? 2 : 1), afterMeal = q.status === 'done' && ago >= 10, ended = q.status === 'done' || q.status === 'cancelled';
     var msg = q.status === 'called' ? ['🔔 지금 번호를 불렀어요!', '바로 직원에게 번호표 화면을 보여주고 입장하세요.']
       : q.status === 'done' && !afterMeal ? ['🍽️ 맛있게 드세요!', '플랜메이트 줄서기를 이용해 주셔서 감사해요.']
-      : q.status === 'done' ? ['😋 맛있게 드셨어요?', '카페에 후기를 작성해 주세요. 다음 여행자에게 큰 도움이 돼요!']
+      : q.status === 'done' ? ['😋 맛있게 드셨어요?', '톡톡에 짧은 후기를 남겨 주세요. 다음 여행자에게 큰 도움이 돼요!']
       : q.status === 'cancelled' ? ['줄서기가 종료됐어요', '자세한 내용은 카톡을 확인해 주세요.']
       : stage === 3 ? [q.ahead <= 3 ? '📍 ' + (q.ahead ? q.ahead + '테이블 남았어요. ' : '') + '문 앞에서 기다리세요' : '📍 곧 3테이블 이내예요. 문 앞에서 기다리세요', '번호를 부를 때 자리에 없으면 순서가 넘어가요(过号).']
       : stage === 2 ? ['🚶 이제 식당으로 출발하세요', '곧 순서가 올 수 있어요.']
@@ -1503,7 +1584,7 @@
       '<div class="qv-real">실제 확인</div><div class="qv-left">' + big + '</div>' +
       '<div class="qv-eta">' + (q.status === 'done' ? shTime(q.at) + ' 입장' : shTime(q.at) + ' 점평에서 확인 · ' + (ago ? ago + '분 전' : '방금')) + '</div>' +
       (q.status === 'waiting' && ago >= q.rate && guess < q.ahead ? '<div class="qv-guess">참고 예상: 지금쯤 약 ' + guess + '팀<br><b>⚠️ 실제보다 빨리 빠질 수 있으니 주의하세요</b></div>' : '') + '</div>' +
-      '<div class="qv-stage qv-s' + st + '">' + msg[0] + '<small>' + msg[1] + '</small>' + (afterMeal && CONFIG.CAFE_REVIEW_URL ? '<a class="qv-review" href="' + esc(CONFIG.CAFE_REVIEW_URL) + '" target="_blank" rel="noopener">✍️ 카페에 후기 쓰러 가기</a>' : '') + '</div>' +
+      '<div class="qv-stage qv-s' + st + '">' + msg[0] + '<small>' + msg[1] + '</small>' + (afterMeal ? '<button type="button" class="qv-review" data-qv="review" style="width:100%;border:none;font-family:inherit;cursor:pointer">✍️ 톡톡에 후기 남기기</button>' : '') + '</div>' +
       (q.shot && !ended ? '<div class="qv-card qv-shot"><div class="qv-shot-t">📷 ' + shTime(Date.parse(q.shotAt)) + ' 점평 화면 (운영자 캡처)</div><img src="' + q.shot + '" alt="대중점평 줄서기 화면 캡처">' +
         '<div class="qv-sum">' + (q.ahead ? '<b>' + q.ahead + ' 테이블</b> 남았어요' : '<b>곧 내 차례</b>예요') + '</div></div>' : '') +
       (q.err ? '<div class="qv-src" style="color:#B45309">' + esc(q.err) + '</div>' : '');
@@ -1520,6 +1601,14 @@
   }
   $('queueView').addEventListener('click', function (e) {
     var si = e.target.closest('.qv-shot img'); if (si && qv.data && qv.data.shot) { openGallery([{ src: qv.data.shot, cap: '점평 화면 캡처 · ' + shTime(Date.parse(qv.data.shotAt)) }], 0); return; }
+    if (e.target.closest('[data-qv="review"]')) {
+      var sp = String((qv.data && qv.data.shop) || '').split('@'), rp = rFind('rest', sp[0]);
+      $('queueView').classList.remove('show'); document.body.style.overflow = ''; clearInterval(qv.timer); try { history.replaceState(null, '', location.pathname); } catch (er) {}
+      document.querySelector('.tab[data-tab="write"]').click();
+      tk.tag = 'tip'; [].forEach.call($('tkTags').children, function (x) { x.classList.toggle('on', x.dataset.t === 'tip'); });
+      if (!$('tkBody').value) $('tkBody').value = (rp ? shortName(rp) + ' 후기: ' : '');
+      setTimeout(function () { $('tkBody').focus(); }, 100); return;
+    }
     if (e.target.closest('[data-qv="close"]')) { $('queueView').classList.remove('show'); document.body.style.overflow = ''; clearInterval(qv.timer); try { history.replaceState(null, '', location.pathname); } catch (er) {} }
   });
   window.addEventListener('hashchange', queueFromHash);
@@ -1669,7 +1758,7 @@
   })();
   setupKakaoEscape();
   setupInstall();
-  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupTalk();
+  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupTalk(); setupTalkBoard();
 })();
 </script>
 </body>
