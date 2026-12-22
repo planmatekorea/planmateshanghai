@@ -5,9 +5,7 @@
   "**카카오·토스페이**는 새 앱 없이 바로 쓸 수 있어요 (로고 있는 가게만).",
   "**알리페이**는 결제 위주로 쓰고, **위챗페이**는 결제 외에도 메신저로 많이 사용해요."
  ],
- "soon": [
-  "유심·eSIM"
- ],
+ "soon": [],
  "guides": [
   {
    "id": "arrival-card",
@@ -102,7 +100,8 @@
    "source": {
     "name": "참고: 중국 정부·대사관 공고",
     "url": "https://ag.china-embassy.gov.cn/eng/lsfwx/zytz/202512/t20251219_11776296.htm"
-   }
+   },
+   "cat": "entry"
   },
   {
    "id": "kakao-toss",
@@ -176,7 +175,8 @@
    "iconImgs": [
     "img/app/kakao.png",
     "img/app/toss.png"
-   ]
+   ],
+   "cat": "pay"
   },
   {
    "id": "alipay",
@@ -268,7 +268,8 @@
    ],
    "iconImgs": [
     "img/app/alipay.png"
-   ]
+   ],
+   "cat": "pay"
   },
   {
    "id": "wechat",
@@ -376,7 +377,8 @@
    ],
    "iconImgs": [
     "img/app/wechat.png"
-   ]
+   ],
+   "cat": "pay"
   },
   {
    "id": "didi",
@@ -476,7 +478,8 @@
    },
    "iconImgs": [
     "img/app/didi.png"
-   ]
+   ],
+   "cat": "transport"
   },
   {
    "id": "esim",
@@ -547,7 +550,8 @@
      "label": "클룩에서 중국 eSIM 보기"
     }
    ],
-   "ad": true
+   "ad": true,
+   "cat": "telecom"
   },
   {
    "id": "maps",
@@ -648,7 +652,8 @@
    "iconImgs": [
     "img/app/amap.png",
     "img/app/baidu.png"
-   ]
+   ],
+   "cat": "transport"
   },
   {
    "id": "subway",
@@ -715,7 +720,8 @@
    "source": {
     "name": "참고: 역 목록은 Wikipedia(List of Shanghai Metro stations) 기준으로 정리"
    },
-   "free": true
+   "free": true,
+   "cat": "transport"
   },
   {
    "id": "metro-alipay",
@@ -795,7 +801,8 @@
    "source": {
     "name": "참고: Trip.com·Cities Insider 등 웹 자료를 정리 (직접 확인 전)",
     "url": "https://kr.trip.com/guide/info/alipay-subway.html"
-   }
+   },
+   "cat": "transport"
   },
   {
    "id": "hellobike",
@@ -876,7 +883,34 @@
    "source": {
     "name": "참고: Trip.com·상하이시 공식 영문 안내 등 웹 자료를 정리 (직접 확인 전)",
     "url": "https://english.shanghai.gov.cn/en-Living/20240613/f8a43e5449fc403f8722147b80d80e92.html"
-   }
+   },
+   "cat": "transport"
+  }
+ ],
+ "categories": [
+  {
+   "id": "entry",
+   "icon": "🛂",
+   "title": "입국",
+   "desc": "비행기 타기 전에 입국카드 미리 쓰기"
+  },
+  {
+   "id": "pay",
+   "icon": "💳",
+   "title": "결제 (Pay)",
+   "desc": "카카오·토스페이, 알리페이, 위챗페이"
+  },
+  {
+   "id": "transport",
+   "icon": "🚇",
+   "title": "교통",
+   "desc": "택시(디디), 지도 앱, 지하철, 자전거"
+  },
+  {
+   "id": "telecom",
+   "icon": "📶",
+   "title": "통신",
+   "desc": "eSIM으로 카톡·구글·인스타 쓰기"
   }
  ]
 }

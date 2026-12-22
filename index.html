@@ -55,6 +55,13 @@
     .price { font-size: 11px; color: #888; margin-top: 4px; }
     .category-tag { background: #F5EDD4; padding: 2px 8px; border-radius: 12px; font-size: 10px; color: #8B6914; display: inline-block; margin-bottom: 6px; }
     .distance { font-size: 10px; color: #666; margin-top: 4px; }
+    .gc-sec { background: #fff; border: 1px solid #E3E8F2; border-radius: 16px; margin-bottom: 10px; overflow: hidden; }
+    .gc-head { display: flex; align-items: center; gap: 12px; width: 100%; border: none; background: none; padding: 14px; text-align: left; font-family: inherit; cursor: pointer; }
+    .gc-ic { font-size: 28px; width: 40px; text-align: center; flex: none; }
+    .gc-tx { flex: 1; min-width: 0; } .gc-tx b { display: block; font-size: 17px; color: #1B2D5B; } .gc-tx small { display: block; font-size: 12.5px; color: #6B7A99; margin-top: 2px; }
+    .gc-n { flex: none; font-size: 12.5px; font-weight: 700; color: #1B2D5B; background: #EEF2FA; border-radius: 12px; padding: 4px 9px; }
+    .gc-sec.open { border-color: #1B2D5B; } .gc-sec.open .gc-n { background: #1B2D5B; color: #fff; }
+    .gc-list { padding: 0 10px 4px; border-top: 1px solid #EEF1F6; padding-top: 10px; }
     .talk-head { font-size: 20px; font-weight: 800; color: #1B2D5B; margin: 2px 0 10px; }
     .talk-head small { display: block; font-size: 13px; font-weight: 500; color: #6B7A99; margin-top: 2px; }
     .talk-notice { background: #FFF8E6; border: 1px solid #F3DFA8; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; }
@@ -415,7 +422,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '10'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '11'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -513,7 +520,7 @@
   }
   function mergeGuides() {
     if (!guides.pub) return; var pg = (state.paid && state.paid.paid && state.paid.paid.guides) || {};
-    guides.data = Object.assign({}, guides.pub, { guides: guides.pub.guides.map(function (g) { return (g.locked && pg[g.id]) ? Object.assign({}, pg[g.id], { stepCount: g.stepCount }) : g; }) });
+    guides.data = Object.assign({}, guides.pub, { guides: guides.pub.guides.map(function (g) { return (g.locked && pg[g.id]) ? Object.assign({}, pg[g.id], { stepCount: g.stepCount, cat: g.cat }) : g; }) });
   }
   function applyPaid(data) {
     return;   // 전체 무료 공개: 서버 유료 데이터를 합치지 않아요
@@ -1036,16 +1043,32 @@
     var d = guides.data; var box = $('guideList');
     if (!d) { box.innerHTML = '<div class="empty">불러오는 중…</div>'; return; }
     var h = '<div class="gd-hero"><b>' + esc(d.listTitle || '출발 전 준비') + '</b><ul>' + (d.listNote || []).map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul></div>';
-    d.guides.forEach(function (g) {
+    function gcard(g) {
       var c = guideCount(g);
       var prog = c.n === 0 ? '시작 ›' : (c.n >= c.total ? '✓ 완료' : c.n + '/' + c.total);
-      h += '<button type="button" class="gd-card" data-gid="' + esc(g.id) + '">' + icoHtml(g) + '<span class="gd-body"><span class="gd-title">' + esc(g.title) + '</span>' + chips(g) + '<div class="gd-sub">' + esc(g.sub || '') + '</div><div class="gd-meta">⏱ ' + esc(g.time || '') + ' · ' + c.total + '단계</div></span><span class="gd-prog' + (c.n >= c.total ? ' done' : '') + '">' + prog + '</span></button>';
+      return '<button type="button" class="gd-card" data-gid="' + esc(g.id) + '">' + icoHtml(g) + '<span class="gd-body"><span class="gd-title">' + esc(g.title) + '</span>' + chips(g) + '<div class="gd-sub">' + esc(g.sub || '') + '</div><div class="gd-meta">⏱ ' + esc(g.time || '') + ' · ' + c.total + '단계</div></span><span class="gd-prog' + (c.n >= c.total ? ' done' : '') + '">' + prog + '</span></button>';
+    }
+    // 큰 묶음(입국·결제·교통·통신)으로 접었다 펼치기 — 펼친 묶음은 기억해요
+    var cats = (d.categories || []).slice(), open = lsGet('pm_gcat', null);
+    if (d.guides.some(function (g) { return !cats.some(function (c) { return c.id === g.cat; }); })) cats.push({ id: '__etc', icon: '📎', title: '기타', desc: '' });
+    cats.forEach(function (c) {
+      var list = d.guides.filter(function (g) { return c.id === '__etc' ? !(d.categories || []).some(function (x) { return x.id === g.cat; }) : g.cat === c.id; });
+      if (!list.length) return;
+      var done = list.filter(function (g) { var k = guideCount(g); return k.total && k.n >= k.total; }).length;
+      var isOpen = open === c.id;
+      h += '<div class="gc-sec' + (isOpen ? ' open' : '') + '"><button type="button" class="gc-head" data-gcat="' + esc(c.id) + '"><span class="gc-ic">' + esc(c.icon || '') + '</span><span class="gc-tx"><b>' + esc(c.title) + '</b><small>' + esc(c.desc || '') + '</small></span><span class="gc-n">' + (done ? done + '/' : '') + list.length + '개 ' + (isOpen ? '▴' : '▾') + '</span></button>' +
+        (isOpen ? '<div class="gc-list">' + list.map(gcard).join('') + '</div>' : '') + '</div>';
     });
     if ((d.soon || []).length) h += '<div class="gd-soon">곧 추가돼요<br>' + d.soon.map(esc).join(' · ') + '</div>';
     h += '<a class="btn gd-help" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi') + '" target="_blank" rel="noopener">💬 막히면 카톡으로 물어보기</a>';
     h += '<div style="text-align:center;margin-top:10px"><button type="button" id="guideBannerBack" style="background:none;border:none;color:#888;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit;display:none">맛집 화면 안내 다시 보이기</button></div>';
     box.innerHTML = h; applyBanner();
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.gc-head'); if (!b) return;
+    var cur = lsGet('pm_gcat', null); lsSet('pm_gcat', cur === b.dataset.gcat ? '' : b.dataset.gcat); renderGuideList();
+    var sec = document.querySelector('.gc-head[data-gcat="' + b.dataset.gcat + '"]'); if (sec) sec.scrollIntoView({ block: 'nearest' });
+  });
   function loadGuides() {
     return fetchJson('data/guides.json?v=' + encodeURIComponent(CONFIG.DATA_VERSION)).then(function (d) { guides.pub = d; mergeGuides(); renderGuideList(); routeHash(); }).catch(function () { $('guideList').innerHTML = '<div class="empty">가이드를 불러오지 못했어요. 인터넷을 확인해주세요.</div>'; });
   }
