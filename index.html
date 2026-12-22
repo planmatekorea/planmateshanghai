@@ -360,7 +360,7 @@
     <div id="talkNotices"></div>
     <div class="talk-acts">
       <a class="talk-btn" id="talkAsk" target="_blank" rel="noopener"><b>🙋 문의·요청하기</b><span>예약·줄서기 문의, 추가해줬으면 하는 장소·기능<br>카카오톡 오픈채팅으로 운영자에게 연결돼요</span></a>
-      <a class="talk-btn" id="talkCheer" target="_blank" rel="noopener"><b>💛 응원·후기 남기기</b><span>다녀온 곳 후기, 응원 한마디, 여행 팁<br>네이버 카페 게시판에 모두가 볼 수 있게 남겨요</span></a>
+      <a class="talk-btn" id="talkCheer" target="_blank" rel="noopener"><b>💛 응원·후기 보내기</b><span>다녀온 곳 후기, 응원 한마디, 여행 팁<br>지금은 카카오톡으로 받아요 · 곧 앱 안 게시판에서 모두가 볼 수 있어요</span></a>
     </div>
     <div class="talk-soon">앱 안에서 바로 글을 쓰고 읽는 톡톡 게시판을 준비하고 있어요 🛠️</div>
     <details class="talk-review" id="reviewBox"><summary>✍️ 장소 리뷰 쓰기 <small>맛집·관광지·호텔·쇼핑</small></summary>
@@ -711,7 +711,7 @@
   // 톡톡: 운영자 공지(data/talk.json) + 문의·응원 바로가기
   function setupTalk() {
     $('talkAsk').href = CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi';
-    $('talkCheer').href = CONFIG.CAFE_REVIEW_URL || 'https://cafe.naver.com/f-e/cafes/31723689';
+    $('talkCheer').href = CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi';   // 네이버는 중국에서 VPN이 필요해서, 앱 안 게시판이 생기기 전까지 카톡으로
     fetchJson('data/talk.json?v=' + CONFIG.DATA_VERSION).then(function (t) {
       var n = (t && t.notices) || [];
       $('talkNotices').innerHTML = n.slice(0, 5).map(function (x) { return '<div class="talk-notice"><b>📌 ' + esc(x.title || '공지') + '</b><br>' + esc(x.text || '') + (x.date ? '<time>' + esc(x.date) + '</time>' : '') + '</div>'; }).join('');
