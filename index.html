@@ -446,7 +446,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '11'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '12'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -650,6 +650,7 @@
     hotel06: ['웨스틴', '번드센터', '웨스틴번드', 'westin'],
     hotel07: ['그랜드센트럴', '센트럴', '上海大酒店', 'grand central'],
     hotel08: ['센트럴호텔', '센트럴', '왕바오허', '王宝和', 'central hotel'],
+    sight13: ['우쩐', '우전', '우진', '오진', '乌镇', 'wuzhen', '시자', '서책', '둥자', '동책', '수향', '물의마을'],
     sight12: ['디즈니', '디즈니랜드', '상하이디즈니', '디즈니리조트', '迪士尼', 'disney', 'disneyland'],
     sight02: ['우캉', '우캉맨션', '우캉따로우', '우캉대루', '우캉루', '무강대루', '武康路', 'wukang'],
     sight04: ['주가각', '주자자오', '주지아지아오', '주자지아오', '수향마을', 'zhujiajiao'],
@@ -701,6 +702,7 @@
     }
     if (state.nearby) {
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') return false;
+      if (!hasXY(p) && !p.branches) return false;   // 당일치기(우쩐 등)는 '내 주변'에서 빼요
       p._d = distanceKm(state.nearby.lat, state.nearby.lng, p.lat, p.lng);
       if (p.branches) p.branches.forEach(function (b) { var w = brWgs(b), d = distanceKm(state.nearby.lat, state.nearby.lng, w.lat, w.lng); if (d < p._d) p._d = d; });   // 체인점은 가장 가까운 지점 거리
       if (p._d > state.nearby.radius) return false;
@@ -914,7 +916,7 @@
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
     else if (type === 'rest' && canQueue(p)) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight' && !p.klook) buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
-    if (p.klook && safeUrl(p.klook.url)) buttons += '<a class="book-btn klook-btn" href="' + esc(p.klook.url) + '" target="_blank" rel="noopener sponsored">' + (type === 'hotel' ? '🏨 클룩에서 ' + esc(p.klook.label || '가격 보기') : '🎟️ 클룩 예약 · ' + esc(p.klook.label || '입장권')) + '</a><div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>';
+    [].concat(p.klook || []).forEach(function (k, i) { if (!k || !safeUrl(k.url)) return; buttons += ('<a class="book-btn klook-btn" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored">' + (type === 'hotel' ? '🏨 클룩에서 ' + esc(k.label || '가격 보기') : '🎟️ 클룩 예약 · ' + esc(k.label || '입장권')) + '</a><div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>').replace(/<div class="ad-note">[^<]*<\/div>/, function (m) { return i === [].concat(p.klook).length - 1 ? m : ''; }); });
     var blogUrl = (p.link && p.link.url) || p.blog || '';
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
