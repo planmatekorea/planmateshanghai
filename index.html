@@ -55,6 +55,18 @@
     .price { font-size: 11px; color: #888; margin-top: 4px; }
     .category-tag { background: #F5EDD4; padding: 2px 8px; border-radius: 12px; font-size: 10px; color: #8B6914; display: inline-block; margin-bottom: 6px; }
     .distance { font-size: 10px; color: #666; margin-top: 4px; }
+    .talk-head { font-size: 20px; font-weight: 800; color: #1B2D5B; margin: 2px 0 10px; }
+    .talk-head small { display: block; font-size: 13px; font-weight: 500; color: #6B7A99; margin-top: 2px; }
+    .talk-notice { background: #FFF8E6; border: 1px solid #F3DFA8; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5; }
+    .talk-notice b { color: #9A6700; } .talk-notice time { display: block; font-size: 11px; color: #a08a52; margin-top: 3px; }
+    .talk-acts { display: grid; gap: 8px; margin: 12px 0; }
+    .talk-btn { display: block; text-decoration: none; background: #fff; border: 1px solid #DDE3EF; border-radius: 14px; padding: 13px 14px; color: #1B2D5B; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .talk-btn b { display: block; font-size: 16px; margin-bottom: 3px; } .talk-btn span { font-size: 12.5px; color: #66708a; line-height: 1.5; }
+    #talkAsk { border-color: #FEE500; background: #FFFCE0; } #talkCheer { border-color: #BFE6C8; background: #F1FBF3; }
+    .talk-soon { font-size: 12px; color: #8a8f9c; text-align: center; margin: 4px 0 16px; }
+    .talk-review { border-top: 1px solid #eee; padding-top: 12px; }
+    .talk-review > summary { font-size: 16px; font-weight: 700; color: #1B2D5B; cursor: pointer; padding: 6px 0 10px; list-style-position: inside; }
+    .talk-review > summary small { font-size: 12px; color: #8a8f9c; font-weight: 500; }
     .chain-badge { background: #1B2D5B; color: #fff; padding: 2px 7px; border-radius: 12px; font-size: 10px; font-weight: 700; display: inline-block; margin: 0 0 6px 4px; }
     .chain-row { display: flex; align-items: center; gap: 8px; background: #EEF2FA; border: 1px solid #D5DDEE; border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; font-size: 14px; }
     .chain-row b { color: #1B2D5B; }
@@ -324,7 +336,7 @@
     <button class="tab" data-tab="hotels">🏨 호텔</button>
     <button class="tab" data-tab="shop">🛍️ 쇼핑</button>
     <button class="tab" data-tab="guide">📘 필수</button>
-    <button class="tab" data-tab="write">✍️ 리뷰</button>
+    <button class="tab" data-tab="write">💬 톡톡</button>
   </div>
 
   <div class="panel active" id="panel-list"><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div id="restaurantList"></div></div>
@@ -337,6 +349,14 @@
   <div class="panel" id="panel-guide"><div id="guideList"></div></div>
 
   <div class="panel" id="panel-write">
+    <div class="talk-head">💬 톡톡 <small>플랜메이트에 한마디 남겨주세요</small></div>
+    <div id="talkNotices"></div>
+    <div class="talk-acts">
+      <a class="talk-btn" id="talkAsk" target="_blank" rel="noopener"><b>🙋 문의·요청하기</b><span>예약·줄서기 문의, 추가해줬으면 하는 장소·기능<br>카카오톡 오픈채팅으로 운영자에게 연결돼요</span></a>
+      <a class="talk-btn" id="talkCheer" target="_blank" rel="noopener"><b>💛 응원·후기 남기기</b><span>다녀온 곳 후기, 응원 한마디, 여행 팁<br>네이버 카페 게시판에 모두가 볼 수 있게 남겨요</span></a>
+    </div>
+    <div class="talk-soon">앱 안에서 바로 글을 쓰고 읽는 톡톡 게시판을 준비하고 있어요 🛠️</div>
+    <details class="talk-review" id="reviewBox"><summary>✍️ 장소 리뷰 쓰기 <small>맛집·관광지·호텔·쇼핑</small></summary>
     <div class="notice" id="writeNotice"></div>
     <div class="write-tabs">
       <button class="write-tab-btn active" data-write="rest">🍜 맛집</button>
@@ -356,6 +376,7 @@
     <div id="writePhotoPreview" class="photo-preview-area"></div>
     <input type="file" id="writePhotoInput" accept="image/*" multiple style="display:none;">
     <button class="btn" id="submitBtn">리뷰 등록</button>
+    </details>
   </div>
 
   <div id="guideView" role="dialog" aria-label="필수정보 가이드"></div>
@@ -679,6 +700,15 @@
   function renderHotelTiers() {
     $('hotelTiers').innerHTML = HOTEL_TIERS.filter(function (t) { return !t.id || state.places.hotel.some(function (p) { return p.tier === t.id; }); })
       .map(function (t) { return '<button type="button" class="shop-chip' + (state.hotelTier === t.id ? ' on' : '') + '" data-tier="' + t.id + '">' + esc(t.label) + '</button>'; }).join('');
+  }
+  // 톡톡: 운영자 공지(data/talk.json) + 문의·응원 바로가기
+  function setupTalk() {
+    $('talkAsk').href = CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi';
+    $('talkCheer').href = CONFIG.CAFE_REVIEW_URL || 'https://cafe.naver.com/f-e/cafes/31723689';
+    fetchJson('data/talk.json?v=' + CONFIG.DATA_VERSION).then(function (t) {
+      var n = (t && t.notices) || [];
+      $('talkNotices').innerHTML = n.slice(0, 5).map(function (x) { return '<div class="talk-notice"><b>📌 ' + esc(x.title || '공지') + '</b><br>' + esc(x.text || '') + (x.date ? '<time>' + esc(x.date) + '</time>' : '') + '</div>'; }).join('');
+    }).catch(function () {});
   }
   function renderShopChips() {
     var all = [{ name: '', emoji: '🛍️', label: '전체' }].concat(state.shopCats.map(function (c) { return { name: c.name, emoji: c.emoji, label: c.name }; }));
@@ -1517,7 +1547,8 @@
     else if (act === 'cafe') window.open(CONFIG.CAFE_URL, '_blank', 'noopener');
     else if (act === 'write') {
       state.writeType = o.type; refreshWriteSelect(o.id); closeModal();
-      document.querySelector('.tab[data-tab="write"]').click(); window.scrollTo(0, 0);
+      document.querySelector('.tab[data-tab="write"]').click(); $('reviewBox').open = true;
+      setTimeout(function () { $('reviewBox').scrollIntoView({ block: 'start' }); }, 50);
     }
   });
   $('gClose').addEventListener('click', function () { $('gallery').classList.remove('show'); });
@@ -1607,7 +1638,7 @@
   }
   setupKakaoEscape();
   setupInstall();
-  updateWriteNotice(); drawPhotos(); load(); loadGuides();
+  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupTalk();
 })();
 </script>
 </body>
