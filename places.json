@@ -1748,7 +1748,11 @@
     }
    ],
    "free": true,
-   "ord": 12
+   "ord": 12,
+   "link": {
+    "url": "https://blog.naver.com/margot365/224470090365",
+    "label": "블로그 후기 보기 (Margot K)"
+   }
   }
  ],
  "hotels": [
