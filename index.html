@@ -897,7 +897,7 @@
     var cat = (type === 'shop' ? state.shopCats : state.categories).find(function (c) { return c.name === p.cat; });
     var pics = [];
     if (p.image && safeUrl(p.image)) pics.push({ src: p.image, cap: '대표 사진' });
-    (p.photos || []).forEach(function (ph) { if (safeUrl(ph.src)) pics.push({ src: ph.src, cap: ph.cap || '' }); });
+    (p.photos || []).forEach(function (ph) { if (safeUrl(ph.src) && ph.src !== p.image) pics.push({ src: ph.src, cap: ph.cap || '' }); });
     var head = pics.length > 1
       ? '<div class="pcar"><div class="pcar-track" id="pcarTrack">' + pics.map(function (ph, i) { return '<img class="pcar-img" data-pi="' + i + '" ' + (i > 1 ? 'loading="lazy" ' : '') + 'src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진 ' + (i + 1)) + '">'; }).join('') + '</div><div class="pcar-n" id="pcarN">1 / ' + pics.length + '</div><div class="pcar-dots" id="pcarDots">' + pics.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></div>'
       : (p.image ? '<img class="modal-photo" id="modalPhoto" src="' + esc(safeUrl(p.image)) + '" alt="">' : '<div class="modal-emoji">' + esc(p.emoji || defEmoji(type, p)) + '</div>');
