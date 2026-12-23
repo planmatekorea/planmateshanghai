@@ -27,6 +27,9 @@
     .share-box .row button { flex: 1; padding: 12px 8px; border-radius: 12px; border: 0; background: #1B2D5B; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
     .share-box .row button.sub { background: #eef1f8; color: #1B2D5B; }
     .logo-image { height: 42px; border-radius: 12px; object-fit: contain; }
+    .lang-sw { display: inline-flex; background: rgba(255,255,255,0.15); border: 1px solid rgba(226,201,122,.5); border-radius: 20px; padding: 2px; }
+    .lang-sw button { background: none; border: 0; color: #E2C97A; font: inherit; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 16px; cursor: pointer; }
+    .lang-sw button.on { background: #E2C97A; color: #1B2D5B; }
     .lang-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #E2C97A; border: 1px solid rgba(226,201,122,.5); cursor: pointer; font-family: inherit; }
     .search-bar { margin-top: 12px; display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.1); border-radius: 30px; padding: 4px 12px; }
     .search-bar input { flex: 1; min-width: 0; background: none; border: none; padding: 8px 0; color: white; font-size: 14px; outline: none; }
@@ -370,7 +373,7 @@
   <div class="header">
     <div class="logo-area">
       <img class="logo-image" id="headerLogo" alt="플랜메이트 로고 (누르면 공유 QR)" role="button" tabindex="0" style="cursor:pointer">
-      <div style="display:flex;align-items:center;gap:8px"><button type="button" class="share-chip" id="shareBtn" aria-label="친구에게 앱 공유하기 (QR)">📲 QR 공유</button><button type="button" class="lang-badge" id="langBtn" data-notr>🇰🇷 한국어</button></div>
+      <div style="display:flex;align-items:center;gap:8px"><button type="button" class="share-chip" id="shareBtn" aria-label="친구에게 앱 공유하기 (QR)">📲 QR 공유</button><div class="lang-sw" id="langSw" role="group" aria-label="Language" data-notr><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button></div></div>
     </div>
     <div class="search-bar">
       <input type="text" id="searchInput" placeholder="맛집·관광지·호텔 통합 검색 (예: 베이징덕)" autocomplete="off">
@@ -470,7 +473,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '24'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '25'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -526,11 +529,13 @@
     });
   }
   function setupLang() {
-    var b = $('langBtn'); if (!b) return;
-    b.textContent = EN ? '🇬🇧 English' : '🇰🇷 한국어';
-    b.setAttribute('aria-label', EN ? 'Switch to Korean (한국어로 바꾸기)' : '영어로 바꾸기 (Switch to English)');
-    b.addEventListener('click', function () { try { localStorage.setItem('pm_lang', EN ? 'ko' : 'en'); } catch (e) {} location.reload(); });
+    var w = $('langSw'); if (!w) return;
+    [].forEach.call(w.querySelectorAll('button'), function (b) {
+      var on = b.dataset.lang === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', function () { if (b.dataset.lang === LANG) return; try { localStorage.setItem('pm_lang', b.dataset.lang); } catch (e) {} location.reload(); });
+    });
   }
+
 
   var MAX_PHOTOS = 3;
   var state = { places: { rest: [], sight: [], hotel: [], shop: [] }, categories: [], shopCats: [], shopCat: '', hotelTier: '', logo: '', reviews: [], keyword: '', nearby: null, writeType: 'rest', photos: [], gallery: [], gIndex: 0, sending: false };
