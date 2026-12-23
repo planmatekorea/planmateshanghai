@@ -446,7 +446,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '14'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '15'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -848,7 +848,7 @@
   }
   function brWgs(b) { if (!b._w) { var o = gcjOff(b[2], b[3]); b._w = { lat: b[2] - o.lat, lng: b[3] - o.lng }; } return b._w; }
   function brLabel(b) { var m = /[(（]([^)）]+)[)）]\s*$/.exec(b[0]); return m ? m[1] : b[0]; }
-  function brPlace(p, b) { var w = brWgs(b); return { name: b[0], mapQ: b[0], address: b[1], geo: { lat: b[2], lng: b[3] }, lat: w.lat, lng: w.lng }; }
+  function brPlace(p, b) { var w = brWgs(b), o = { name: b[0], mapQ: b[0], address: b[1], lat: w.lat, lng: w.lng }; if (!b[4]) o.geo = { lat: b[2], lng: b[3] }; else o.mapQ = String(b[0]).replace(/[·・].*?(?=[(（])/, ' ') ; return o; }   // b[4]=1: 대략 좌표 → 지도는 이름 검색
   function chainKr(p) { return String(p.nameKr || p.name || '').replace(/\s*[(（][^)）]*[)）]\s*$/, ''); }   // '헌지우이치엔(난징동루)' → '헌지우이치엔'
   function canQueue(p) { return !!(QUEUE_SHOPS[p.id] || (p.branches && p.branches.length > 1)); }
   var bv = { me: null };   // 지점 목록에서 쓰는 내 위치(세계 좌표)
