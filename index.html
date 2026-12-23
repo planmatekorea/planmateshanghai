@@ -27,7 +27,7 @@
     .share-box .row button { flex: 1; padding: 12px 8px; border-radius: 12px; border: 0; background: #1B2D5B; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
     .share-box .row button.sub { background: #eef1f8; color: #1B2D5B; }
     .logo-image { height: 42px; border-radius: 12px; object-fit: contain; }
-    .lang-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #E2C97A; }
+    .lang-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #E2C97A; border: 1px solid rgba(226,201,122,.5); cursor: pointer; font-family: inherit; }
     .search-bar { margin-top: 12px; display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.1); border-radius: 30px; padding: 4px 12px; }
     .search-bar input { flex: 1; min-width: 0; background: none; border: none; padding: 8px 0; color: white; font-size: 14px; outline: none; }
     .search-bar input::placeholder { color: rgba(255,255,255,0.6); }
@@ -370,7 +370,7 @@
   <div class="header">
     <div class="logo-area">
       <img class="logo-image" id="headerLogo" alt="플랜메이트 로고 (누르면 공유 QR)" role="button" tabindex="0" style="cursor:pointer">
-      <div style="display:flex;align-items:center;gap:8px"><button type="button" class="share-chip" id="shareBtn" aria-label="친구에게 앱 공유하기 (QR)">📲 QR 공유</button><div class="lang-badge">🇰🇷 한국어</div></div>
+      <div style="display:flex;align-items:center;gap:8px"><button type="button" class="share-chip" id="shareBtn" aria-label="친구에게 앱 공유하기 (QR)">📲 QR 공유</button><button type="button" class="lang-badge" id="langBtn" data-notr>🇰🇷 한국어</button></div>
     </div>
     <div class="search-bar">
       <input type="text" id="searchInput" placeholder="맛집·관광지·호텔 통합 검색 (예: 베이징덕)" autocomplete="off">
@@ -455,6 +455,7 @@
   <button type="button" class="install-close" id="installClose" aria-label="닫기">✕</button>
 </div>
 
+<script src="i18n-en.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -469,8 +470,67 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '22'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '23'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
+
+  // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
+  var LANG = (function () { try { return localStorage.getItem('pm_lang') === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } })();
+  var EN = LANG === 'en';
+  document.documentElement.lang = LANG;
+  var I18N = window.PM_I18N || { exact: {}, rules: [], parts: [] };
+  function trText(s) {
+    if (!EN || !s || !/[가-힣]/.test(s)) return s;
+    var t = s.trim(), lead = s.slice(0, s.indexOf(t)), tail = s.slice(s.indexOf(t) + t.length);
+    if (I18N.exact[t] != null) return lead + I18N.exact[t] + tail;
+    for (var i = 0; i < I18N.rules.length; i++) { var r = I18N.rules[i]; if (r[0].test(t)) return lead + t.replace(r[0], r[1]) + tail; }
+    var out = s;
+    for (var j = 0; j < I18N.parts.length && /[가-힣]/.test(out); j++) out = out.split(I18N.parts[j][0]).join(I18N.parts[j][1]);
+    if (/[가-힣]/.test(out) && window.PM_I18N_MISS) window.PM_I18N_MISS[t] = 1;
+    return out;
+  }
+  var TR_ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  function trNode(root) {
+    if (!EN || !root) return;
+    if (root.nodeType === 3) { var nv = trText(root.nodeValue); if (nv !== root.nodeValue) root.nodeValue = nv; return; }
+    if (root.nodeType !== 1 || root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || (root.closest && root.closest('[data-notr]'))) return;
+    var els = [root].concat([].slice.call(root.querySelectorAll('*')));
+    els.forEach(function (el) { TR_ATTRS.forEach(function (a) { var v = el.getAttribute && el.getAttribute(a); if (v && /[가-힣]/.test(v)) { var tv = trText(v); if (tv !== v) el.setAttribute(a, tv); } }); });
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; return (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || (p.closest && p.closest('[data-notr]')))) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n, list = [];
+    while ((n = w.nextNode())) if (/[가-힣]/.test(n.nodeValue)) list.push(n);
+    list.forEach(function (x) { var nv = trText(x.nodeValue); if (nv !== x.nodeValue) x.nodeValue = nv; });
+  }
+  if (EN) {
+    document.title = 'PlanMate Shanghai';
+    trNode(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') trNode(m.target); else if (m.type === 'attributes') trNode(m.target); else m.addedNodes.forEach(trNode); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
+    var _cf = window.confirm, _al = window.alert;
+    window.confirm = function (m) { return _cf.call(window, trText(String(m))); };
+    window.alert = function (m) { return _al.call(window, trText(String(m))); };
+  }
+  function enKlook(u) { return EN ? String(u || '').replace('klook.com/ko/', 'klook.com/en-US/') : u; }
+  function applyEn(p, en) {   // places.json(한국어) 위에 영어 문장을 덮어써요
+    if (!en) return;
+    var cats = en.categories || {}, P = en.places || {};
+    (p.categories || []).forEach(function (c) { if (cats[c.name]) c.name = cats[c.name]; });
+    (p.shopCategories || []).forEach(function (c) { if (cats[c.name]) c.name = cats[c.name]; });
+    ['restaurants', 'sights', 'hotels', 'shops'].forEach(function (k) {
+      (p[k] || []).forEach(function (x) {
+        if (x.cat && cats[x.cat]) x.cat = cats[x.cat];
+        var e = P[x.id]; if (!e) return;
+        ['name', 'nameKr', 'desc', 'price', 'hours', 'floor', 'phoneNote', 'address', 'where', 'note'].forEach(function (f) { if (e[f] != null) x[f] = e[f]; });
+        if (e.caps && x.photos) x.photos.forEach(function (ph, i) { if (e.caps[i]) ph.cap = e.caps[i]; });
+        if (e.linkLabel && x.link) x.link.label = e.linkLabel;
+        if (x.klook) { var ks = [].concat(x.klook); ks.forEach(function (k2, i) { k2.url = enKlook(k2.url); if (e.klookLabels && e.klookLabels[i]) k2.label = e.klookLabels[i]; }); }
+      });
+    });
+  }
+  function setupLang() {
+    var b = $('langBtn'); if (!b) return;
+    b.textContent = EN ? '🇬🇧 English' : '🇰🇷 한국어';
+    b.setAttribute('aria-label', EN ? 'Switch to Korean (한국어로 바꾸기)' : '영어로 바꾸기 (Switch to English)');
+    b.addEventListener('click', function () { try { localStorage.setItem('pm_lang', EN ? 'ko' : 'en'); } catch (e) {} location.reload(); });
+  }
 
   var MAX_PHOTOS = 3;
   var state = { places: { rest: [], sight: [], hotel: [], shop: [] }, categories: [], shopCats: [], shopCat: '', hotelTier: '', logo: '', reviews: [], keyword: '', nearby: null, writeType: 'rest', photos: [], gallery: [], gIndex: 0, sending: false };
@@ -524,8 +584,9 @@
 
   function load() {
     var v = '?v=' + encodeURIComponent(CONFIG.DATA_VERSION);
-    return Promise.all([fetchJson('places.json' + v).catch(function () { return fetchJson('data/places.json' + v); })   /* 맨 위 폴더의 places.json을 먼저, 없으면 data 폴더 */, fetchJson('data/legacy-reviews.json' + v).catch(function () { return []; })]).then(function (res) {
+    return Promise.all([fetchJson('places.json' + v).catch(function () { return fetchJson('data/places.json' + v); })   /* 맨 위 폴더의 places.json을 먼저, 없으면 data 폴더 */, fetchJson('data/legacy-reviews.json' + v).catch(function () { return []; }), EN ? fetchJson('data/places_en.json' + v).catch(function () { return null; }) : null]).then(function (res) {
       var p = res[0];
+      if (EN) applyEn(p, res[2]);
       state.categories = p.categories || [];
       state.places.rest = p.restaurants || [];
       state.places.sight = p.sights || [];
@@ -765,11 +826,12 @@
     var URL = 'https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=4';
     var KEY = 'pm_wx';
     function wc(c) {
-      if (c === 0) return ['☀️', '맑음']; if (c === 1) return ['🌤️', '대체로 맑음']; if (c === 2) return ['⛅', '구름 조금']; if (c === 3) return ['☁️', '흐림'];
-      if (c === 45 || c === 48) return ['🌫️', '안개']; if (c >= 51 && c <= 57) return ['🌦️', '이슬비']; if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['🌧️', c >= 65 || c === 82 ? '강한 비' : '비'];
-      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️', '눈']; if (c >= 95) return ['⛈️', '뇌우']; return ['🌡️', ''];
+      if (c === 0) return ['☀️', EN ? 'Clear' : '맑음']; if (c === 1) return ['🌤️', EN ? 'Mostly clear' : '대체로 맑음']; if (c === 2) return ['⛅', EN ? 'Partly cloudy' : '구름 조금']; if (c === 3) return ['☁️', EN ? 'Cloudy' : '흐림'];
+      if (c === 45 || c === 48) return ['🌫️', EN ? 'Fog' : '안개']; if (c >= 51 && c <= 57) return ['🌦️', EN ? 'Drizzle' : '이슬비']; if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['🌧️', c >= 65 || c === 82 ? (EN ? 'Heavy rain' : '강한 비') : (EN ? 'Rain' : '비')];
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️', EN ? 'Snow' : '눈']; if (c >= 95) return ['⛈️', EN ? 'Thunderstorm' : '뇌우']; return ['🌡️', ''];
     }
     function wear(t) {
+      if (EN) { if (t >= 28) return 'Tank tops, T-shirts, shorts. Strong sun — bring a hat and sunscreen'; if (t >= 23) return 'T-shirt, light shirt, chinos. Air-con indoors is strong, so bring a light layer'; if (t >= 20) return 'Long-sleeve top, light cardigan, chinos'; if (t >= 17) return 'Light knit or sweatshirt, cardigan, jeans'; if (t >= 12) return 'Jacket, cardigan or knit. Chilly in the evening'; if (t >= 9) return 'Trench coat or field jacket, knit. Good day for layers'; if (t >= 5) return 'Coat or leather jacket, thermal layer. Shanghai winters are damp and feel colder than the number'; return 'Padded jacket, heavy coat, scarf and gloves. Many places have weak indoor heating'; }
       if (t >= 28) return '민소매·반팔·반바지. 햇볕이 강해서 모자와 선크림을 챙기세요';
       if (t >= 23) return '반팔·얇은 셔츠·면바지. 실내 에어컨이 세니 얇은 겉옷 하나';
       if (t >= 20) return '긴팔 티·얇은 가디건·면바지';
@@ -779,24 +841,25 @@
       if (t >= 5) return '코트·가죽자켓·히트텍. 상하이 겨울은 습해서 숫자보다 더 추워요';
       return '패딩·두꺼운 코트·목도리·장갑. 실내 난방이 약한 곳이 많아요';
     }
-    function dayName(iso, i) { if (i === 0) return '오늘'; if (i === 1) return '내일'; var d = new Date(iso + 'T12:00:00'); return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + '요일'; }
+    function dayName(iso, i) { if (i === 0) return EN ? 'Today' : '오늘'; if (i === 1) return EN ? 'Tomorrow' : '내일'; var d = new Date(iso + 'T12:00:00'); return EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] : ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + '요일'; }
     function draw(j, fetchedAt) {
       try {
         var c = j.current, d = j.daily, w = wc(c.weather_code);
         var hi = Math.round(d.temperature_2m_max[0]), lo = Math.round(d.temperature_2m_min[0]), rain = d.precipitation_probability_max[0];
         $('wxIc').textContent = w[0];
-        $('wxL1').innerHTML = '상하이 지금 <b>' + Math.round(c.temperature_2m) + '°</b> · ' + esc(w[1]);
-        $('wxL2').textContent = '체감 ' + Math.round(c.apparent_temperature) + '° · 오늘 ' + lo + '°~' + hi + '°' + (rain != null ? ' · 비 ' + rain + '%' : '') + ' · 옷차림 보기';
+        $('wxL1').innerHTML = (EN ? 'Shanghai now <b>' : '상하이 지금 <b>') + Math.round(c.temperature_2m) + '°</b> · ' + esc(w[1]);
+        $('wxL2').textContent = EN ? 'Feels like ' + Math.round(c.apparent_temperature) + '° · today ' + lo + '°–' + hi + '°' + (rain != null ? ' · rain ' + rain + '%' : '') + ' · what to wear' : '체감 ' + Math.round(c.apparent_temperature) + '° · 오늘 ' + lo + '°~' + hi + '°' + (rain != null ? ' · 비 ' + rain + '%' : '') + ' · 옷차림 보기';
         var base = Math.round(Math.min((hi + lo) / 2, c.apparent_temperature + 2));
         var tips = '';
+        if (EN) { if (rain >= 50) tips += '<br>☔ ' + rain + '% chance of rain. Take an <b>umbrella</b>.'; else if (rain >= 30) tips += '<br>🌂 Some rain possible (' + rain + '%). A small umbrella helps.'; if (hi - lo >= 8) tips += '<br>🌙 It drops to ' + lo + '° in the morning and evening. Bring an extra layer.'; if (c.wind_speed_10m >= 25) tips += '<br>💨 Strong wind — the Bund riverside feels colder.'; } else {
         if (rain >= 50) tips += '<br>☔ 비 올 확률이 ' + rain + '%예요. <b>우산</b>을 꼭 챙기세요.';
         else if (rain >= 30) tips += '<br>🌂 비 소식이 조금 있어요(' + rain + '%). 작은 우산이 있으면 좋아요.';
         if (hi - lo >= 8) tips += '<br>🌙 아침저녁은 ' + lo + '°까지 내려가요. 걸칠 옷을 하나 더 챙기세요.';
-        if (c.wind_speed_10m >= 25) tips += '<br>💨 바람이 강해요. 와이탄 강변은 더 추워요.';
+        if (c.wind_speed_10m >= 25) tips += '<br>💨 바람이 강해요. 와이탄 강변은 더 추워요.'; }
         var days = '';
-        for (var i = 1; i < d.time.length; i++) { var x = wc(d.weather_code[i]); days += '<div class="wx-day">' + dayName(d.time[i], i) + '<span class="i">' + x[0] + '</span><b>' + Math.round(d.temperature_2m_min[i]) + '°~' + Math.round(d.temperature_2m_max[i]) + '°</b><br>비 ' + d.precipitation_probability_max[i] + '%</div>'; }
+        for (var i = 1; i < d.time.length; i++) { var x = wc(d.weather_code[i]); days += '<div class="wx-day">' + dayName(d.time[i], i) + '<span class="i">' + x[0] + '</span><b>' + Math.round(d.temperature_2m_min[i]) + '°~' + Math.round(d.temperature_2m_max[i]) + '°</b><br>' + (EN ? 'rain ' : '비 ') + d.precipitation_probability_max[i] + '%</div>'; }
         var t = new Date(fetchedAt); var hm = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
-        $('wxMore').innerHTML = '<div class="wx-wear">👕 <b>오늘 옷차림</b> (체감 기준 약 ' + base + '°)<br>' + wear(base) + tips + '</div><div class="wx-days">' + days + '</div><div class="wx-src">' + hm + ' 기준 · Open-Meteo</div>';
+        $('wxMore').innerHTML = '<div class="wx-wear">👕 <b>' + (EN ? 'What to wear today</b> (feels like about ' : '오늘 옷차림</b> (체감 기준 약 ') + base + '°)<br>' + wear(base) + tips + '</div><div class="wx-days">' + days + '</div><div class="wx-src">' + (EN ? 'Updated ' + hm : hm + ' 기준') + ' · Open-Meteo</div>';
         box.hidden = false;
       } catch (e) { }
     }
@@ -812,7 +875,7 @@
 
   function setupTalk() {
     fetchJson('data/talk.json?v=' + CONFIG.DATA_VERSION).then(function (t) {
-      var n = (t && t.notices) || [];
+      var n = ((t && t.notices) || []).filter(function (x) { return !EN || x.textEn; }).map(function (x) { return EN ? { title: x.titleEn, text: x.textEn, date: x.date } : x; });
       $('talkNotices').innerHTML = n.slice(0, 5).map(function (x) { return '<div class="talk-notice"><b>📌 ' + esc(x.title || '공지') + '</b><br>' + esc(x.text || '') + (x.date ? '<time>' + esc(x.date) + '</time>' : '') + '</div>'; }).join('');
     }).catch(function () {});
   }
@@ -930,7 +993,7 @@
   function brLabel(b) { var m = /[(（]([^)）]+)[)）]\s*$/.exec(b[0]); return m ? m[1] : b[0]; }
   function brPlace(p, b) { var w = brWgs(b), o = { name: b[0], mapQ: b[0], address: b[1], lat: w.lat, lng: w.lng }; if (!b[4]) o.geo = { lat: b[2], lng: b[3] }; else o.mapQ = String(b[0]).replace(/[·・].*?(?=[(（])/, ' ') ; return o; }   // b[4]=1: 대략 좌표 → 지도는 이름 검색
   function chainKr(p) { return String(p.nameKr || p.name || '').replace(/\s*[(（][^)）]*[)）]\s*$/, ''); }   // '헌지우이치엔(난징동루)' → '헌지우이치엔'
-  function canQueue(p) { return !!(QUEUE_SHOPS[p.id] || (p.branches && p.branches.length > 1)); }
+  function canQueue(p) { return !EN && !!(QUEUE_SHOPS[p.id] || (p.branches && p.branches.length > 1)); }
   var bv = { me: null };   // 지점 목록에서 쓰는 내 위치(세계 좌표)
   function sortedBranches(p) {
     var list = p.branches.map(function (b, i) { var w = brWgs(b); return { b: b, i: i, d: bv.me ? distanceKm(bv.me.lat, bv.me.lng, w.lat, w.lng) : null }; });
@@ -947,7 +1010,7 @@
       list.map(function (x, k) {
         return '<div class="br-item' + (bv.me && k === 0 ? ' near' : '') + '"><div class="br-name">' + (bv.me && k === 0 ? '⭐ ' : '') + esc(brLabel(x.b)) + (x.d != null ? '<span class="br-dist">' + (x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
           '<div class="br-addr">' + esc(x.b[1]) + '</div>' + mapLinks(brPlace(p, x.b)) +
-          '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>';
+          (EN ? '</div>' : '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>');
       }).join('') +
       '<div class="blog-hint">지점 정보는 고덕지도 기준이에요. 문을 닫았거나 옮긴 곳이 있을 수 있어요.</div>' +
       '<button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
@@ -1223,7 +1286,7 @@
         (isOpen ? '<div class="gc-list">' + list.map(gcard).join('') + '</div>' : '') + '</div>';
     });
     if ((d.soon || []).length) h += '<div class="gd-soon">곧 추가돼요<br>' + d.soon.map(esc).join(' · ') + '</div>';
-    h += '<a class="btn gd-help" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi') + '" target="_blank" rel="noopener">💬 막히면 카톡으로 물어보기</a>';
+    if (!EN) h += '<a class="btn gd-help" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi') + '" target="_blank" rel="noopener">💬 막히면 카톡으로 물어보기</a>';
     h += '<div style="text-align:center;margin-top:10px"><button type="button" id="guideBannerBack" style="background:none;border:none;color:#888;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit;display:none">맛집 화면 안내 다시 보이기</button></div>';
     box.innerHTML = h; applyBanner();
   }
@@ -1233,7 +1296,7 @@
     var sec = document.querySelector('.gc-head[data-gcat="' + b.dataset.gcat + '"]'); if (sec) sec.scrollIntoView({ block: 'nearest' });
   });
   function loadGuides() {
-    return fetchJson('data/guides.json?v=' + encodeURIComponent(CONFIG.DATA_VERSION)).then(function (d) { guides.pub = d; mergeGuides(); renderGuideList(); routeHash(); }).catch(function () { $('guideList').innerHTML = '<div class="empty">가이드를 불러오지 못했어요. 인터넷을 확인해주세요.</div>'; });
+    return fetchJson((EN ? 'data/guides_en.json' : 'data/guides.json') + '?v=' + encodeURIComponent(CONFIG.DATA_VERSION)).then(function (d) { guides.pub = d; mergeGuides(); renderGuideList(); routeHash(); }).catch(function () { $('guideList').innerHTML = '<div class="empty">가이드를 불러오지 못했어요. 인터넷을 확인해주세요.</div>'; });
   }
   function openGuide(id, noHash) {
     if (!guides.data) return;
@@ -1270,7 +1333,7 @@
     });
     if ((g.tips || []).length) h += '<div class="gv-box gv-tips"><h4>⚠️ 꼭 기억하세요</h4><ul>' + g.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     if (g.source) { var su2 = safeUrl(g.source.url); h += '<div class="gv-src"><span style="font-size:11.5px">' + esc(g.source.name) + (su2 ? ' · <a href="' + esc(su2) + '" target="_blank" rel="noopener">원문</a>' : '') + '</span></div>'; }
-    h += '<div class="gv-foot"><a class="btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi') + '" target="_blank" rel="noopener">💬 막히면 카톡으로 물어보기</a><button type="button" class="gv-reset" id="gvReset">체크 표시 모두 지우기</button></div></div>';
+    if (!EN) h += '<div class="gv-foot"><a class="btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box" href="' + esc(CONFIG.KAKAO_URL || 'https://open.kakao.com/o/sYtvh9pi') + '" target="_blank" rel="noopener">💬 막히면 카톡으로 물어보기</a><button type="button" class="gv-reset" id="gvReset">체크 표시 모두 지우기</button></div></div>';
     var v = $('guideView'); v.innerHTML = h; v.dataset.gid = id; v.classList.add('show'); v.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     updateGuideProgress(g);
@@ -1840,7 +1903,7 @@
   })();
   setupKakaoEscape();
   setupInstall();
-  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupTalk(); setupTalkBoard(); setupWeather();
+  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupLang(); setupTalk(); setupTalkBoard(); setupWeather();
 })();
 </script>
 </body>

@@ -1,0 +1,836 @@
+{
+ "listTitle": "Before you go",
+ "listNote": [
+  "Fill in the **arrival card** online before your flight and screenshot the QR.",
+  "**Alipay** is the main way to pay; **WeChat Pay** is a handy backup (WeChat is also China's main messenger).",
+  "Google, Instagram and WhatsApp are blocked on local networks — a **travel eSIM** gets around this."
+ ],
+ "soon": [],
+ "categories": [
+  {
+   "id": "entry",
+   "icon": "🛂",
+   "title": "Entry",
+   "desc": "Fill in the arrival card before you fly"
+  },
+  {
+   "id": "pay",
+   "icon": "💳",
+   "title": "Payment",
+   "desc": "Alipay and WeChat Pay"
+  },
+  {
+   "id": "transport",
+   "icon": "🚇",
+   "title": "Getting around",
+   "desc": "DiDi taxis, map apps, metro, bikes"
+  },
+  {
+   "id": "telecom",
+   "icon": "📶",
+   "title": "Internet",
+   "desc": "eSIM for Google, Instagram and WhatsApp"
+  }
+ ],
+ "guides": [
+  {
+   "id": "arrival-card",
+   "icon": "🛬",
+   "title": "Arrival card (fill in early)",
+   "sub": "Do it before you board — doing it on arrival is stressful",
+   "time": "About 10 min",
+   "basis": "Based on the official website (checked 31 Oct 2026)",
+   "why": "China uses an **electronic arrival card**. Filling it in while queuing at the airport is hectic, so do it **before you fly** and **screenshot the QR**.",
+   "prep": [
+    "Passport",
+    "Flight number (inbound)",
+    "Address of your first night's hotel (in English)",
+    "Phone number (email optional)"
+   ],
+   "links": [
+    {
+     "label": "Open the official website",
+     "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/"
+    }
+   ],
+   "sections": [
+    {
+     "title": "① Fill it in before you fly",
+     "steps": [
+      {
+       "text": "Open the **official website** above (the NIA 12367 app also works)",
+       "note": "If it asks you to pay, it's a fake site."
+      },
+      {
+       "text": "Tap **Arrival Declaration**",
+       "note": "The orange option for border-area residents (Mongolia, Vietnam etc.) doesn't apply to you.",
+       "img": "img/p/d2d7151c001d8d.jpg"
+      },
+      {
+       "text": "Read the notes and tap **Confirm**",
+       "note": "You can change the language under \"Language\" at the top right."
+      },
+      {
+       "text": "**Step 1 – Passport upload**: choose **ordinary passport**, upload the **photo page**, then **Next**",
+       "note": "Make sure the whole photo page is visible, like the sample picture.",
+       "img": "img/p/8293f09ccc2ae0.jpg"
+      },
+      {
+       "text": "**Step 2 – Basic info**: check your name, date of birth and passport number, then choose **transport (aircraft), flight number, city of entry and port of entry**",
+       "note": "Fields with a red * are required. Double-check name and passport number. The port appears after you choose city and transport.",
+       "img": "img/p/8493b3110d592e.jpg"
+      },
+      {
+       "text": "**Step 3 – Personal info**: country and city of birth, **phone number**, whether you have a visa, and your **entry policy**",
+       "note": "If you're entering visa-free, choose \"No\" and the visa-free option. Email is optional.",
+       "img": "img/p/2c7cfb2753c6e5.jpg"
+      },
+      {
+       "text": "**Step 4 – Trip info**: purpose (**tourism**), entry date, **cities you'll stay in** and your **address in China**; inviter: \"No\"",
+       "note": "Pick the city first, then type the full address in English below. Departure details are optional.",
+       "img": "img/p/b40256e84b2c7f.jpg"
+      },
+      {
+       "text": "**Step 5 – Companions**: add anyone entering with you, then **Submit**"
+      },
+      {
+       "text": "**Screenshot** the confirmation (QR etc.) and save it on your phone",
+       "note": "Screenshot it so it works offline! Each child needs their own card."
+      }
+     ]
+    },
+    {
+     "title": "② If you didn't (on arrival)",
+     "steps": [
+      {
+       "text": "**Scan the QR** in front of immigration, or use the **kiosks / paper cards** there",
+       "note": "Pudong Airport has free **Arrival Card Wi-Fi**.",
+       "img": "img/p/82eb92713b8287.jpg"
+      }
+     ]
+    },
+    {
+     "title": "Good to know",
+     "bullets": [
+      "Submitted cards **can't be edited** — fill in a new one if something changes",
+      "Group visas and transits under 24 hours don't need a card",
+      "The card is **not a visa** — check your entry requirements separately"
+     ]
+    }
+   ],
+   "tips": [
+    "Fill it in before departure and screenshot the QR",
+    "Use the official site only (beware of paid \"agents\")",
+    "Watch for typos in passport details and address"
+   ],
+   "source": {
+    "name": "Reference: Chinese government / embassy notice",
+    "url": "https://ag.china-embassy.gov.cn/eng/lsfwx/zytz/202512/t20251219_11776296.htm"
+   },
+   "cat": "entry"
+  },
+  {
+   "id": "alipay",
+   "icon": "💙",
+   "title": "Set up Alipay",
+   "sub": "The basics of paying in China · finish before you fly",
+   "time": "About 10 min",
+   "basis": "Based on 2025 guides · app screens may change",
+   "why": "QR payments are the norm in China. Install Alipay **before you go** and finish passport verification.",
+   "prep": [
+    "Passport",
+    "A card that works abroad (VISA · Mastercard · JCB)",
+    "Your phone, able to receive SMS"
+   ],
+   "sections": [
+    {
+     "title": "① Sign up",
+     "steps": [
+      {
+       "text": "Install **Alipay**",
+       "note": "The real app is the white \"支\" on a blue background."
+      },
+      {
+       "text": "**Agree** to the terms → switch the language to **English**",
+       "note": "More options → Switch language"
+      },
+      {
+       "text": "Choose your **country code** and enter your mobile number (usually **without the leading 0**)"
+      },
+      {
+       "text": "Enter the SMS code → choose your card-issuing country"
+      }
+     ]
+    },
+    {
+     "title": "② Add a card",
+     "steps": [
+      {
+       "text": "**Account / Me → Bank cards → Add card**",
+       "note": "Type the number or scan the card with the camera"
+      },
+      {
+       "text": "Done when the card appears in the list"
+      }
+     ]
+    },
+    {
+     "title": "③ Passport verification (required)",
+     "steps": [
+      {
+       "text": "**Me → Settings (gear) → Account & security → Identity information**"
+      },
+      {
+       "text": "Enter (or photograph) your passport → **face recognition**",
+       "note": "Watch for typos in your name and number"
+      },
+      {
+       "text": "Verified in 1–3 minutes ✅"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Drop the leading 0 of your phone number",
+    "Passport typos are the No.1 reason it fails",
+    "Add two or more payment cards in case one is declined"
+   ],
+   "source": {
+    "name": "Reference: Korean travel community guides (summarised)"
+   },
+   "badges": [
+    {
+     "text": "支付宝",
+     "sub": "Zhifubao · Alipay",
+     "bg": "#1677FF",
+     "fg": "#fff"
+    }
+   ],
+   "downloads": [
+    {
+     "name": "支付宝 Alipay",
+     "ios": "https://apps.apple.com/app/id333206289",
+     "android": "https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone",
+     "qrIos": "img/p/cf7170b7eac111.png",
+     "qrAndroid": "img/p/9423fa82d20d41.png"
+    }
+   ],
+   "iconImgs": [
+    "img/app/alipay.png"
+   ],
+   "cat": "pay"
+  },
+  {
+   "id": "wechat",
+   "icon": "💚",
+   "title": "Set up WeChat Pay",
+   "sub": "A backup to Alipay",
+   "time": "About 15 min",
+   "basis": "Based on 2025 guides · app screens may change",
+   "why": "WeChat is China's WhatsApp. Signing up may require **an existing WeChat user to scan a QR** to verify you.",
+   "prep": [
+    "Passport",
+    "A card that works abroad",
+    "A WeChat user who can help verify your sign-up"
+   ],
+   "sections": [
+    {
+     "title": "① Sign up",
+     "steps": [
+      {
+       "text": "Install **WeChat** → sign up with your phone number (name, password, number)"
+      },
+      {
+       "text": "Solve the security puzzle → if asked, have a friend **scan the QR** to verify you",
+       "note": "Refresh if the puzzle is hard"
+      },
+      {
+       "text": "Enter the SMS code → agree to the terms"
+      }
+     ]
+    },
+    {
+     "title": "② Turn on WeChat Pay",
+     "steps": [
+      {
+       "text": "**Me → Settings → General → Tools → Weixin Pay → Enable**"
+      }
+     ]
+    },
+    {
+     "title": "③ Add a card",
+     "steps": [
+      {
+       "text": "**Me → Pay and Services → Wallet → Bank Cards → Add**"
+      },
+      {
+       "text": "Enter card number, expiry and CVC",
+       "note": "Your currency is converted to yuan automatically"
+      }
+     ]
+    },
+    {
+     "title": "④ Passport verification",
+     "steps": [
+      {
+       "text": "**Wallet → ID Info → Verify Now**"
+      },
+      {
+       "text": "Choose **Non-Chinese Citizens → Passport**, enter details and scan your passport"
+      },
+      {
+       "text": "Done after **face recognition** is approved ✅"
+      }
+     ]
+    },
+    {
+     "title": "How to pay",
+     "bullets": [
+      "**+ button → Money**: the cashier scans your QR",
+      "**+ button → Scan**: scan the shop's QR and enter the amount"
+     ]
+    },
+    {
+     "title": "Fees",
+     "bullets": [
+      "Free up to 200 yuan; **3%** above that",
+      "Your card issuer may add a 1–3% foreign fee",
+      "Foreigners can't top up a balance or transfer money"
+     ]
+    }
+   ],
+   "tips": [
+    "It may not work well before you arrive — use it in China",
+    "Keep another payment method in case one is blocked"
+   ],
+   "source": {
+    "name": "Reference: Korean travel community guides (summarised)"
+   },
+   "badges": [
+    {
+     "text": "微信支付",
+     "sub": "Weixin Zhifu · WeChat Pay",
+     "bg": "#07C160",
+     "fg": "#fff"
+    }
+   ],
+   "downloads": [
+    {
+     "name": "微信 WeChat",
+     "ios": "https://apps.apple.com/app/id414478124",
+     "android": "https://play.google.com/store/apps/details?id=com.tencent.mm",
+     "qrIos": "img/p/50e8a61ba2107d.png",
+     "qrAndroid": "img/p/2e037e9e91ad43.png"
+    }
+   ],
+   "iconImgs": [
+    "img/app/wechat.png"
+   ],
+   "cat": "pay"
+  },
+  {
+   "id": "didi",
+   "icon": "🚕",
+   "title": "Set up DiDi (taxis)",
+   "sub": "China's ride-hailing app · sign up with your own number first",
+   "time": "About 10 min",
+   "basis": "Based on community guides · app screens may change",
+   "badges": [
+    {
+     "text": "滴滴出行",
+     "sub": "Didi Chuxing · DiDi",
+     "bg": "#FF7A00",
+     "fg": "#fff"
+    }
+   ],
+   "why": "Call a taxi without language problems or overcharging. **Sign up before you leave home** and add a card.",
+   "prep": [
+    "Your mobile number (for SMS verification)",
+    "Two or more cards that work abroad",
+    "Your name and email in English"
+   ],
+   "downloads": [
+    {
+     "name": "滴滴出行 DiDi",
+     "ios": "https://apps.apple.com/app/id554499054",
+     "android": "https://play.google.com/store/search?q=DiDi%20China&c=apps",
+     "qrIos": "img/p/90a5dce9d4c129.png",
+     "qrAndroid": "img/p/d4ef5284ab9813.png",
+     "note": "Just search \"DiDi\" in the App Store or Google Play."
+    }
+   ],
+   "sections": [
+    {
+     "title": "① Sign up",
+     "steps": [
+      {
+       "text": "Install and open the app → **Agree**"
+      },
+      {
+       "text": "Tap **Account** and change the country to your own (e.g. United Kingdom +44)",
+       "note": "If it defaults to China (+86), change it or your number won't verify."
+      },
+      {
+       "text": "Enter your number (usually **without the leading 0**) → enter the SMS code"
+      },
+      {
+       "text": "Enter **first name, last name and email** in English",
+       "note": "Data-only eSIMs have no number to verify, so do this at home!"
+      }
+     ]
+    },
+    {
+     "title": "② Add a card",
+     "steps": [
+      {
+       "text": "**Wallet → Payment methods → Credit/Debit Card**"
+      },
+      {
+       "text": "Enter card number, expiry, CVC and name",
+       "note": "VISA, Mastercard and JCB work best. Cards can be declined, so add two or more."
+      }
+     ]
+    },
+    {
+     "title": "③ Call a taxi",
+     "steps": [
+      {
+       "text": "Enter **pickup and destination** and choose a car type"
+      },
+      {
+       "text": "When matched, check the **plate number** and get in",
+       "note": "Drivers speak Chinese — use the **in-app messages (auto-translated)**."
+      },
+      {
+       "text": "You're charged automatically when you get out"
+      }
+     ]
+    },
+    {
+     "title": "Car types · fares · bookings",
+     "bullets": [
+      "**Discount Express** cheapest · **Flash** fastest pickup · **Select** top-rated drivers · **Premier** premium (clean cars, water)",
+      "Extra charges: tolls, highways, late-night and peak surcharges → check in the payment history",
+      "**Book ahead**: useful for airport pickups and early-morning trips. Free cancellation before a driver is assigned; a fee may apply after",
+      "Request refunds from the payment history (some cards take longer)"
+     ]
+    }
+   ],
+   "tips": [
+    "You can also call DiDi from mini-programs inside Alipay and WeChat",
+    "Register your number and card before you travel",
+    "Hate cigarette smell? Choose Premier"
+   ],
+   "source": {
+    "name": "Reference: Korean travel community guides (summarised)"
+   },
+   "iconImgs": [
+    "img/app/didi.png"
+   ],
+   "cat": "transport"
+  },
+  {
+   "id": "esim",
+   "icon": "📶",
+   "title": "Get a China eSIM",
+   "sub": "Google, Instagram and WhatsApp without a VPN",
+   "time": "About 10 min",
+   "basis": "Based on Klook product info (checked Dec 2026) · prices and terms may change",
+   "why": "On local Wi-Fi and SIM cards, **Google, Instagram, YouTube and WhatsApp** are blocked. A **travel eSIM** routes through an overseas network, so they work without a VPN. Your home number stays active too.",
+   "prep": [
+    "An eSIM-capable phone (dial *#06# — if you see an EID, it works)",
+    "Phones bought in mainland China, Hong Kong or Macau may not support eSIM",
+    "Wi-Fi before you leave"
+   ],
+   "sections": [
+    {
+     "title": "① Buy",
+     "steps": [
+      {
+       "text": "Tap **See China eSIMs on Klook** below"
+      },
+      {
+       "text": "Choose the number of days and data, then pay",
+       "note": "1–2 GB a day is plenty for maps, messaging and search. Go unlimited if you stream a lot."
+      }
+     ]
+    },
+    {
+     "title": "② Install (at home, before you fly)",
+     "steps": [
+      {
+       "text": "Install from the Klook booking page (**Install eSIM**) or with the QR code"
+      },
+      {
+       "text": "Install it, then **leave it switched off** until you land",
+       "note": "The data period usually starts when it first connects in China."
+      }
+     ]
+    },
+    {
+     "title": "③ After you land in China",
+     "steps": [
+      {
+       "text": "In Settings, **turn on the eSIM and data roaming**"
+      },
+      {
+       "text": "Switch mobile data to the eSIM line",
+       "note": "Calls and texts still come in on your home SIM."
+      }
+     ]
+    },
+    {
+     "title": "Good to know",
+     "bullets": [
+      "Data only — the eSIM has no number for calls or texts",
+      "Test the connection on airport Wi-Fi for peace of mind",
+      "If it doesn't work, contact Klook support (chat) in the app"
+     ]
+    }
+   ],
+   "tips": [
+    "Usually much cheaper than your carrier's roaming",
+    "Travelling as a family? Check that hotspot sharing is allowed"
+   ],
+   "links": [
+    {
+     "url": "https://www.klook.com/en-US/activity/128576-china-esim-high-speed-internet-qr-code-voucher/?aid=149333",
+     "label": "See China eSIMs on Klook"
+    }
+   ],
+   "ad": true,
+   "cat": "telecom"
+  },
+  {
+   "id": "maps",
+   "icon": "🗺️",
+   "title": "Map apps (Amap · Baidu)",
+   "sub": "Google Maps isn't accurate in China",
+   "time": "About 5 min",
+   "basis": "Based on community guides and app stores (checked Dec 2026) · app screens may change",
+   "badges": [
+    {
+     "text": "高德地图",
+     "sub": "Gaode · Amap",
+     "bg": "#1A73E8",
+     "fg": "#fff"
+    },
+    {
+     "text": "百度地图",
+     "sub": "Baidu Maps",
+     "bg": "#2932E1",
+     "fg": "#fff"
+    }
+   ],
+   "why": "**One is enough**, but both are handy. Amap is best for **directions and live traffic**; Baidu for **public transport and bus times**. Download **AMap Global** from your home app store to use Amap **in English**.",
+   "downloads": [
+    {
+     "name": "AMap Global (English supported)",
+     "ios": "https://apps.apple.com/app/id461703208",
+     "android": "https://play.google.com/store/search?q=AMap%20Global&c=apps",
+     "qrIos": "img/p/26ed458b635160.png"
+    },
+    {
+     "name": "百度地图 Baidu Maps",
+     "ios": "https://apps.apple.com/app/id452186370",
+     "android": "https://play.google.com/store/apps/details?id=com.baidu.BaiduMap",
+     "qrIos": "img/p/dd72c3a4eee2a5.png",
+     "qrAndroid": "img/p/57fb8966d42687.png"
+    }
+   ],
+   "sections": [
+    {
+     "title": "① Amap (directions) · in English",
+     "steps": [
+      {
+       "text": "Install **AMap Global** from the App Store / Google Play",
+       "note": "Same Amap, different name. The international version supports English."
+      },
+      {
+       "text": "Set the app **language to English** in Settings",
+       "note": "The menu location varies by version. If your phone is in English, it may already be English. PlanMate's \"Amap\" buttons will then open in English too."
+      },
+      {
+       "text": "Search for **place names** in English or Chinese characters",
+       "note": "Chinese characters are most accurate. For PlanMate places, just tap the \"Amap\" button."
+      },
+      {
+       "text": "Tap **路线 (Route)**, enter your destination → choose transit, walking, cycling or driving"
+      },
+      {
+       "text": "**离线地图 (Offline maps)**: Me → Offline maps → download your city",
+       "note": "Directions work even with weak internet."
+      }
+     ]
+    },
+    {
+     "title": "② Baidu Maps (public transport)",
+     "steps": [
+      {
+       "text": "Install the app — you can start without logging in"
+      },
+      {
+       "text": "Search places in **pinyin or Chinese characters** → **到这去 (Go here)**",
+       "note": "Most screens are in Chinese."
+      },
+      {
+       "text": "Choose **公共交通 (Public transport)** to see buses, metro, transfers, time and fare → **开始导航 (Start)**"
+      }
+     ]
+    },
+    {
+     "title": "Common words on screen",
+     "bullets": [
+      "**路线** route · **导航 / 开始导航** navigation / start",
+      "**周边** nearby · **收藏** favourites",
+      "**离线地图** offline maps · **打车** call a taxi",
+      "**公共交通** public transport · **到这去** go here"
+     ]
+    }
+   ],
+   "tips": [
+    "Install before you land and search for your hotel",
+    "Screenshot your hotel and the metro exit numbers",
+    "For taxis, DiDi is easier (Baidu's taxi feature may need a Chinese number)"
+   ],
+   "source": {
+    "name": "Reference: Korean travel community guides (summarised)"
+   },
+   "iconImgs": [
+    "img/app/amap.png",
+    "img/app/baidu.png"
+   ],
+   "cat": "transport"
+  },
+  {
+   "id": "subway",
+   "icon": "🚇",
+   "title": "Shanghai Metro",
+   "sub": "Map (Chinese · English) and how to ride",
+   "time": "About 5 min",
+   "basis": "As of Oct 2026 · schematic map, not to scale",
+   "badges": [
+    {
+     "text": "上海地铁",
+     "sub": "Shanghai Ditie · Metro",
+     "bg": "#E3002B",
+     "fg": "#fff"
+    }
+   ],
+   "why": "The metro is the cheapest and fastest way around. Our map shows station names **in Chinese and English**.",
+   "links": [
+    {
+     "label": "🚇 Open the metro map (zoom · station search)",
+     "url": "subway.html"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Using the map",
+     "steps": [
+      {
+       "text": "Tap **Open the metro map** and pinch to zoom",
+       "note": "It starts on the city center. Tap **All** at the bottom to see the suburbs."
+      },
+      {
+       "text": "**Tap a station** to see its Chinese and English names and transfer lines",
+       "note": "You can also search stations in English at the top."
+      },
+      {
+       "text": "Tap a **line number** at the top to highlight that line",
+       "note": "Tap again to reset."
+      }
+     ]
+    },
+    {
+     "title": "Riding tips",
+     "bullets": [
+      "Buy single tickets at the **ticket machines** by the gates (English available)",
+      "QR entry with Alipay or WeChat works at most stations (check in the app first)",
+      "There's a **bag security check** at every entrance",
+      "Find your direction by **line number and terminus name** (in Chinese characters)"
+     ]
+    },
+    {
+     "title": "Airport to the city",
+     "bullets": [
+      "**Pudong Airport**: Line 2 (about an hour to downtown) or the **Maglev → Longyang Rd**, then transfer to the metro",
+      "**Hongqiao Airport · Hongqiao Railway Station**: Lines 2 and 10"
+     ]
+    }
+   ],
+   "tips": [
+    "The map is **schematic** — real distances differ",
+    "Check transfers and last trains in Amap / Baidu",
+    "Lines 21 and 22 and the Line 13 extension (opening late 2026) are not included yet"
+   ],
+   "source": {
+    "name": "Reference: station list based on Wikipedia (List of Shanghai Metro stations)"
+   },
+   "free": true,
+   "cat": "transport"
+  },
+  {
+   "id": "metro-alipay",
+   "icon": "🚇",
+   "iconImgs": [
+    "img/app/transit.png"
+   ],
+   "badges": [
+    {
+     "text": "支付宝",
+     "sub": "Zhifubao · Alipay",
+     "bg": "#1677FF",
+     "fg": "#fff"
+    },
+    {
+     "text": "上海地铁",
+     "sub": "Shanghai Metro",
+     "bg": "#E3002B",
+     "fg": "#fff"
+    }
+   ],
+   "title": "Ride the metro with Alipay",
+   "sub": "No ticket — just scan a QR",
+   "time": "About 5 min",
+   "basis": "Summarised from web sources (Oct 2026) · app screens may change",
+   "why": "With Alipay's QR you can **skip buying tickets** and just scan at the gates. Finish **Set up Alipay** (passport verification and card) first.",
+   "prep": [
+    "Alipay set up, passport verified and card added",
+    "Mobile data / Wi-Fi (to load the QR)",
+    "Phone battery and screen brightness"
+   ],
+   "sections": [
+    {
+     "title": "① Turn it on once",
+     "steps": [
+      {
+       "text": "Check the **city at the top left** of Alipay's home screen is **Shanghai**",
+       "note": "The QR won't appear if the city is wrong."
+      },
+      {
+       "text": "Tap **Transport (出行)** near the top of the home screen"
+      },
+      {
+       "text": "In the **Metro (地铁)** tab, tap **Activate**",
+       "note": "Check Shanghai is selected. If you can't find it, the official **Metro大都会** app works the same way."
+      }
+     ]
+    },
+    {
+     "title": "② When you ride",
+     "steps": [
+      {
+       "text": "Go through the **bag security check** at the entrance",
+       "note": "Every station has one. Allow 5–10 minutes. No lighters or sprays."
+      },
+      {
+       "text": "Open the **Metro QR** in Transport and hold it to the gate's **QR CODE (扫码)** reader",
+       "note": "On the blue gate sign, **刷卡 = transport card, 扫码 = QR scan**. Use the lower **扫码** reader. **Turn up the brightness** for a quick read.",
+       "img": "img/p/94b91556331b45.jpg"
+      },
+      {
+       "text": "Scan **the same QR at the exit gate** too",
+       "note": "The fare is calculated automatically (usually 3–15 yuan) and charged to your card."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "**One QR per account** — everyone in your group needs their own phone",
+    "If it fails, check ① city setting ② app version ③ passport verification ④ overseas payments on your card",
+    "Stuck? Use a **ticket machine**: English → destination → single ticket (cash)",
+    "Check station **exit numbers** (1A, 2B…) in Amap beforehand",
+    "Last trains are roughly **10:30–11 pm**; some lines run later at weekends — check the app",
+    "The **Maglev** (Pudong Airport) has its own fares (about 50 yuan one way)"
+   ],
+   "source": {
+    "name": "Reference: Trip.com, Cities Insider and other web sources",
+    "url": "https://www.trip.com/guide/info/alipay-subway.html"
+   },
+   "cat": "transport"
+  },
+  {
+   "id": "hellobike",
+   "icon": "🚲",
+   "iconImgs": [
+    "img/app/hello.png"
+   ],
+   "badges": [
+    {
+     "text": "支付宝",
+     "sub": "Zhifubao · Alipay",
+     "bg": "#1677FF",
+     "fg": "#fff"
+    },
+    {
+     "text": "哈啰",
+     "sub": "Hello bike",
+     "bg": "#1A8CFF",
+     "fg": "#fff"
+    }
+   ],
+   "title": "Ride a Hello bike with Alipay",
+   "sub": "Scan the blue bike's QR and go",
+   "time": "About 5 min",
+   "basis": "Summarised from web sources (Oct 2026) · app screens may change",
+   "why": "Great for **short hops** from a metro station to where you're going. No extra app — just **scan with Alipay**.",
+   "prep": [
+    "Alipay set up, passport verified and card added",
+    "Location (GPS) on",
+    "Mobile data / Wi-Fi"
+   ],
+   "sections": [
+    {
+     "title": "① Unlock",
+     "steps": [
+      {
+       "text": "Find a **blue Hello (哈啰) bike**",
+       "note": "There are lots near metro exits and main roads. Look for **哈啰** on the frame; some saddles say **哈啰APP免押金** (no deposit).",
+       "img": "img/p/0d06fd81460232.jpg"
+      },
+      {
+       "text": "Use Alipay **Scan (扫一扫)** on the **QR (扫码骑走)** in the middle of the handlebar",
+       "note": "If the QR is dirty or scratched, **pick another bike**. When the Hello mini-app opens, **allow** location and **agree** to the terms.",
+       "img": "img/p/302a1013c2e724.jpg"
+      },
+      {
+       "text": "Ride off once it **unlocks** (about 5 seconds)",
+       "note": "If it doesn't unlock, the battery may be flat or the bike faulty — try another. The first time, you may see a payment check or temporary hold; read the amount before continuing."
+      }
+     ]
+    },
+    {
+     "title": "② Ride and return",
+     "steps": [
+      {
+       "text": "Use the **bike lanes**",
+       "note": "Silent electric scooters are everywhere — take your earphones out."
+      },
+      {
+       "text": "Park inside a **blue P zone** or **white box**",
+       "note": "Avoid red no-parking zones, entrances and bus stops. Parking outside a zone can mean a fine."
+      },
+      {
+       "text": "Push the **rear-wheel lock** (black box under the saddle) until it clicks",
+       "note": "Then make sure **the timer has stopped** on your phone — otherwise you keep paying. This is also where it unlocks.",
+       "img": "img/p/6c7112544e5d21.jpg"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "About **1.5 yuan per 30 minutes** (varies by city and bike; e-bikes cost more)",
+    "Whether foreign numbers can sign up varies — try Alipay scan first, then the **Hello (哈啰) app**",
+    "**Check each bike**: if brakes or tyres seem off, take another",
+    "Some cities require a **helmet** for e-bikes",
+    "If the timer won't stop, restart the mini-app; if that fails, send a photo of the lock to **customer service**"
+   ],
+   "source": {
+    "name": "Reference: Trip.com, Shanghai government English guide and other web sources",
+    "url": "https://english.shanghai.gov.cn/en-Living/20240613/f8a43e5449fc403f8722147b80d80e92.html"
+   },
+   "cat": "transport"
+  }
+ ]
+}
