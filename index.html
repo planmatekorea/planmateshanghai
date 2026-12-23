@@ -470,7 +470,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '23'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '24'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -799,7 +799,7 @@
     var cat = (type === 'shop' ? state.shopCats : state.categories).find(function (c) { return c.name === p.cat; }) || { emoji: type === 'shop' ? '🛍️' : '🍜' };
     var tag = (type === 'rest' || type === 'shop') ? cat.emoji + ' ' + esc(p.cat || (type === 'shop' ? '쇼핑' : '')) : (type === 'sight' ? '🏛️ 관광지' : esc(tierLabel(p)));
     var avg = avgOf(type, p.id);
-    var thumb = p.image ? '<img src="' + esc(safeUrl(p.image)) + '" alt="" loading="lazy">' : esc(p.emoji || defEmoji(type, p));
+    var thumb = p.image ? thumbImg(safeUrl(p.image)) : esc(p.emoji || defEmoji(type, p));
     var sub = (type === 'rest' || type === 'shop') ? '<div class="rest-name-sub">' + esc(p.nameKr || '') + '</div>' : '';
     var line = type === 'sight' ? (p.address ? esc(p.address.slice(0, 30)) + '...' : '') : esc(p.price || '');
     return '<div class="rest-card" data-type="' + type + '" data-id="' + esc(p.id) + '"><div class="rest-img">' + thumb + '</div><div class="rest-info"><div class="category-tag">' + tag + '</div>' + (p.branches && p.branches.length > 1 ? '<span class="chain-badge">🔗 체인 ' + p.branches.length + '곳</span>' : '') + '<div class="rest-name">' + esc(p.name) + '</div>' + sub + (avg ? '<div class="stars">★ ' + avg + '</div>' : '') + '<div class="price">' + line + '</div>' + (p._d !== undefined ? distLine(p) : '') + '</div>' + (type !== 'shop' ? addBtn(type, p) : '') + '</div>';
@@ -985,6 +985,10 @@
     return { lat: dLat * 180 / ((a * (1 - ee)) / (m * sm) * Math.PI), lng: dLng * 180 / (a / sm * Math.cos(r) * Math.PI) };
   }
   function brWgs(b) { if (!b._w) { var o = gcjOff(b[2], b[3]); b._w = { lat: b[2] - o.lat, lng: b[3] - o.lng }; } return b._w; }
+  function thumbImg(src) {   // 목록에는 작은 사진(img/t/…)을 먼저 써요. 없으면 원본으로
+    var t = /^img\/(?!t\/)/.test(src) ? 'img/t/' + src.slice(4) : src;
+    return '<img src="' + esc(t) + '" alt="" loading="lazy" decoding="async"' + (t !== src ? ' data-full="' + esc(src) + '" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute(\'data-full\')}"' : '') + '>';
+  }
   function fmtKm(d) { return d < 1 ? Math.round(d * 1000 / 10) * 10 + 'm' : d.toFixed(1) + 'km'; }
   function distLine(p) {
     if (p.branches && p.branches.length > 1 && p._b >= 0) return '<div class="distance br-go" role="button">📍 가까운 지점 <b>' + esc(brLabel(p.branches[p._b])) + '</b> · ' + fmtKm(p._d) + ' <span class="br-go-more">지점 ' + p.branches.length + '곳 보기 ›</span></div>';
