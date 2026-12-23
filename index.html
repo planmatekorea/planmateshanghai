@@ -342,6 +342,25 @@
     .qv-src { font-size: 12px; color: #888; margin: 12px 18px 0; line-height: 1.6; }
     .qv-acts { display: flex; gap: 8px; margin: 14px 14px 0; }
     .qv-acts a { flex: 1; text-align: center; text-decoration: none; background: #fff; border: 1px solid #d4d8e4; color: #1B2D5B; border-radius: 12px; padding: 11px 6px; font-size: 13.5px; font-weight: 700; }
+    .wx { margin: 10px 14px 0; background: linear-gradient(135deg,#EAF2FF,#F6F9FF); border: 1px solid #D6E2F7; border-radius: 14px; overflow: hidden; }
+    .wx[hidden] { display: none; }
+    .wx-top { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; width: 100%; background: none; border: 0; text-align: left; font: inherit; color: #1B2D5B; }
+    .wx-ic { font-size: 28px; line-height: 1; }
+    .wx-main { flex: 1; min-width: 0; }
+    .wx-l1 { font-size: 15px; font-weight: 800; }
+    .wx-l1 b { font-size: 19px; }
+    .wx-l2 { font-size: 12.5px; color: #4A5A80; margin-top: 2px; }
+    .wx-arrow { font-size: 12px; color: #7A88A8; transition: transform .2s; }
+    .wx.open .wx-arrow { transform: rotate(180deg); }
+    .wx-more { display: none; padding: 0 12px 12px; }
+    .wx.open .wx-more { display: block; }
+    .wx-wear { background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6; color: #333; }
+    .wx-wear b { color: #1B2D5B; }
+    .wx-days { display: flex; gap: 6px; margin-top: 8px; }
+    .wx-day { flex: 1; background: #fff; border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 12px; color: #555; }
+    .wx-day .i { font-size: 20px; display: block; margin: 2px 0; }
+    .wx-day b { color: #1B2D5B; font-size: 13px; }
+    .wx-src { font-size: 11px; color: #8A94AA; margin-top: 6px; text-align: right; }
   </style>
 </head>
 <body>
@@ -366,6 +385,8 @@
     <button class="tab" data-tab="guide">📘 필수</button>
     <button class="tab" data-tab="write">💬 톡톡</button>
   </div>
+
+  <div class="wx" id="wx" hidden><button type="button" class="wx-top" id="wxTop" aria-expanded="false"><span class="wx-ic" id="wxIc">🌤️</span><span class="wx-main"><div class="wx-l1" id="wxL1"></div><div class="wx-l2" id="wxL2"></div></span><span class="wx-arrow">▼</span></button><div class="wx-more" id="wxMore"></div></div>
 
   <div class="panel active" id="panel-list"><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div id="restaurantList"></div></div>
   <div class="panel" id="panel-search"><div id="searchList"></div></div>
@@ -446,7 +467,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '17'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '18'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   var MAX_PHOTOS = 3;
@@ -735,6 +756,58 @@
       .map(function (t) { return '<button type="button" class="shop-chip' + (state.hotelTier === t.id ? ' on' : '') + '" data-tier="' + t.id + '">' + esc(t.label) + '</button>'; }).join('');
   }
   // 톡톡: 운영자 공지(data/talk.json) + 문의·응원 바로가기
+
+  // ── 상하이 날씨 (Open-Meteo, 키 없음) + 옷차림 ─────────────────
+  function setupWeather() {
+    var box = $('wx'); if (!box) return;
+    var URL = 'https://api.open-meteo.com/v1/forecast?latitude=31.23&longitude=121.47&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=4';
+    var KEY = 'pm_wx';
+    function wc(c) {
+      if (c === 0) return ['☀️', '맑음']; if (c === 1) return ['🌤️', '대체로 맑음']; if (c === 2) return ['⛅', '구름 조금']; if (c === 3) return ['☁️', '흐림'];
+      if (c === 45 || c === 48) return ['🌫️', '안개']; if (c >= 51 && c <= 57) return ['🌦️', '이슬비']; if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['🌧️', c >= 65 || c === 82 ? '강한 비' : '비'];
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['🌨️', '눈']; if (c >= 95) return ['⛈️', '뇌우']; return ['🌡️', ''];
+    }
+    function wear(t) {
+      if (t >= 28) return '민소매·반팔·반바지. 햇볕이 강해서 모자와 선크림을 챙기세요';
+      if (t >= 23) return '반팔·얇은 셔츠·면바지. 실내 에어컨이 세니 얇은 겉옷 하나';
+      if (t >= 20) return '긴팔 티·얇은 가디건·면바지';
+      if (t >= 17) return '얇은 니트·맨투맨·가디건·청바지';
+      if (t >= 12) return '자켓·가디건·니트. 저녁엔 쌀쌀해요';
+      if (t >= 9) return '트렌치코트·야상·니트. 겹쳐 입기 좋은 날';
+      if (t >= 5) return '코트·가죽자켓·히트텍. 상하이 겨울은 습해서 숫자보다 더 추워요';
+      return '패딩·두꺼운 코트·목도리·장갑. 실내 난방이 약한 곳이 많아요';
+    }
+    function dayName(iso, i) { if (i === 0) return '오늘'; if (i === 1) return '내일'; var d = new Date(iso + 'T12:00:00'); return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + '요일'; }
+    function draw(j, fetchedAt) {
+      try {
+        var c = j.current, d = j.daily, w = wc(c.weather_code);
+        var hi = Math.round(d.temperature_2m_max[0]), lo = Math.round(d.temperature_2m_min[0]), rain = d.precipitation_probability_max[0];
+        $('wxIc').textContent = w[0];
+        $('wxL1').innerHTML = '상하이 지금 <b>' + Math.round(c.temperature_2m) + '°</b> · ' + esc(w[1]);
+        $('wxL2').textContent = '체감 ' + Math.round(c.apparent_temperature) + '° · 오늘 ' + lo + '°~' + hi + '°' + (rain != null ? ' · 비 ' + rain + '%' : '') + ' · 옷차림 보기';
+        var base = Math.round(Math.min((hi + lo) / 2, c.apparent_temperature + 2));
+        var tips = '';
+        if (rain >= 50) tips += '<br>☔ 비 올 확률이 ' + rain + '%예요. <b>우산</b>을 꼭 챙기세요.';
+        else if (rain >= 30) tips += '<br>🌂 비 소식이 조금 있어요(' + rain + '%). 작은 우산이 있으면 좋아요.';
+        if (hi - lo >= 8) tips += '<br>🌙 아침저녁은 ' + lo + '°까지 내려가요. 걸칠 옷을 하나 더 챙기세요.';
+        if (c.wind_speed_10m >= 25) tips += '<br>💨 바람이 강해요. 와이탄 강변은 더 추워요.';
+        var days = '';
+        for (var i = 1; i < d.time.length; i++) { var x = wc(d.weather_code[i]); days += '<div class="wx-day">' + dayName(d.time[i], i) + '<span class="i">' + x[0] + '</span><b>' + Math.round(d.temperature_2m_min[i]) + '°~' + Math.round(d.temperature_2m_max[i]) + '°</b><br>비 ' + d.precipitation_probability_max[i] + '%</div>'; }
+        var t = new Date(fetchedAt); var hm = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+        $('wxMore').innerHTML = '<div class="wx-wear">👕 <b>오늘 옷차림</b> (체감 기준 약 ' + base + '°)<br>' + wear(base) + tips + '</div><div class="wx-days">' + days + '</div><div class="wx-src">' + hm + ' 기준 · Open-Meteo</div>';
+        box.hidden = false;
+      } catch (e) { }
+    }
+    $('wxTop').addEventListener('click', function () { var o = box.classList.toggle('open'); this.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+    if (saved && saved.j && Date.now() - saved.at < 12 * 3600e3) draw(saved.j, saved.at);
+    if (saved && Date.now() - saved.at < 20 * 60e3) return;
+    var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 8000);
+    fetch(URL, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.current) return; var at = Date.now(); draw(j, at); try { localStorage.setItem(KEY, JSON.stringify({ j: j, at: at })); } catch (e) { }
+    }).catch(function () { });
+  }
+
   function setupTalk() {
     fetchJson('data/talk.json?v=' + CONFIG.DATA_VERSION).then(function (t) {
       var n = (t && t.notices) || [];
@@ -1760,7 +1833,7 @@
   })();
   setupKakaoEscape();
   setupInstall();
-  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupTalk(); setupTalkBoard();
+  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupTalk(); setupTalkBoard(); setupWeather();
 })();
 </script>
 </body>
