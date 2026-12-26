@@ -141,6 +141,11 @@
     .modal-name { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 8px; word-break: break-word; }
     .modal-name .name-zh { display: block; font-size: 0.78em; font-weight: 600; color: #555; margin-top: 2px; white-space: nowrap; overflow-wrap: normal; }
     @media (max-width: 340px) { .modal-name .name-zh { white-space: normal; word-break: keep-all; } }
+    .menu-box { margin: 0 0 14px; border: 1px solid #E6E9F2; border-radius: 12px; overflow: hidden; text-align: left; }
+    .menu-box summary { padding: 11px 14px; font-weight: 800; cursor: pointer; background: #F6F7FB; list-style: none; } .menu-box summary::-webkit-details-marker { display: none; }
+    .menu-g { padding: 8px 14px 2px; font-weight: 800; font-size: 13.5px; color: #1B2D5B; }
+    .menu-i { display: flex; gap: 8px; padding: 6px 14px; border-top: 1px dashed #EEF0F5; font-size: 13.5px; } .menu-i .mz { flex: 1; min-width: 0; } .menu-i .mz small { display: block; color: #888; font-size: 12px; } .menu-i .mp { font-weight: 800; white-space: nowrap; }
+    .menu-note { padding: 8px 14px 12px; font-size: 12px; color: #888; }
     .modal-desc { color: #666; text-align: center; margin-bottom: 16px; white-space: pre-line; font-size: 14px; }
     .modal-info-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; flex-wrap: wrap; }
     .modal-info-row .icon { width: 28px; font-size: 18px; }
@@ -502,7 +507,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '46'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '47'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -1061,6 +1066,13 @@
     return u;
   }
   function addrCopyBtn(a) { return '<button type="button" class="addr-copy" data-addr="' + esc(a) + '">📋 ' + (EN ? 'Copy' : '주소 복사') + '</button>'; }
+  // 메뉴판 (가게가 menu 데이터를 가진 경우): 중국어 이름을 그대로 보여줘서 직원에게 가리키며 주문할 수 있게
+  function menuHtml(p) {
+    var m = p.menu; if (!m || !m.groups) return '';
+    return '<details class="menu-box" data-notr><summary>' + (EN ? '📋 Menu & prices (show the Chinese name to order)' : '📋 메뉴판 · 가격 (중국어 이름을 보여주며 주문하세요)') + '</summary>' +
+      m.groups.map(function (g) { return '<div class="menu-g">' + esc(EN ? g.name.replace('양꼬치·꼬치', 'Skewers').replace('해산물·기타', 'Seafood & more').replace('채소구이', 'Grilled veg').replace('식사', 'Rice & noodles').replace('찬 요리·디저트', 'Cold dishes & dessert') : g.name) + '</div>' + g.items.map(function (it) { return '<div class="menu-i"><div class="mz">' + esc(it.zh) + '<small>' + esc(EN ? it.en : it.ko) + '</small></div><div class="mp">¥' + esc(it.p) + '</div></div>'; }).join(''); }).join('') +
+      '<div class="menu-note">' + esc(EN ? (m.noteEn || '') : (m.note || '')) + '</div></details>';
+  }
   function fmtKm(d) { return d < 1 ? Math.round(d * 1000 / 10) * 10 + 'm' : d.toFixed(1) + 'km'; }
   function distLine(p) {
     if (p.branches && p.branches.length > 1 && p._b >= 0) return '<div class="distance br-go" role="button">📍 가까운 지점 <b>' + esc(brLabel(p.branches[p._b])) + '</b> · ' + fmtKm(p._d) + ' <span class="br-go-more">지점 ' + p.branches.length + '곳 보기 ›</span></div>';
@@ -1163,7 +1175,7 @@
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
     $('modalTitle').textContent = TYPE_LABEL[type] + ' 상세';
-    $('modalBody').innerHTML = head + '<div class="modal-name">' + nameHtml(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + ((p.photos && p.photos.length && pics.length < 2) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
+    $('modalBody').innerHTML = head + '<div class="modal-name">' + nameHtml(p.name) + '</div>' + (p.nameKr ? '<div class="modal-name" style="font-size:16px;">' + esc(p.nameKr) + '</div>' : '') + '<div class="modal-desc">' + esc(p.desc || '') + '</div>' + menuHtml(p) + ((p.photos && p.photos.length && pics.length < 2) ? '<div class="review-images" style="margin:0 0 12px">' + p.photos.map(function (ph, i) { return safeUrl(ph.src) ? '<img class="review-img" loading="lazy" data-src="' + esc(ph.src) + '" src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진') + '">' : ''; }).join('') + '</div>' : '') + rows + buttons +
       '<hr style="margin:16px 0;border:none;border-top:1px solid #eee"><div style="font-weight:700;margin-bottom:8px;">💬 리뷰</div><div id="modalReviews"></div><button class="book-btn secondary" data-act="write">✍️ 이 장소 리뷰 쓰기</button>';
     renderModalReviews();
     $('infoModal').classList.add('show');

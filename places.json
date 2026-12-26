@@ -643,7 +643,266 @@
      31.394129,
      121.483629
     ]
-   ]
+   ],
+   "menu": {
+    "note": "지점마다 가격이 조금씩 달라요 · 단위 RMB (꼬치는 1개 값)",
+    "noteEn": "Prices vary slightly by branch · RMB (skewers priced each)",
+    "groups": [
+     {
+      "name": "🍢 양꼬치·꼬치",
+      "items": [
+       {
+        "zh": "呼伦贝尔羊肉串(一打)",
+        "ko": "후룬베이얼 양꼬치 12개 (대표 메뉴)",
+        "en": "Hulunbuir lamb skewers ×12 (signature)",
+        "p": "69.8"
+       },
+       {
+        "zh": "风干牛肉(干巴肉)",
+        "ko": "말린 소고기 꼬치 ⭐추천",
+        "en": "Air-dried beef skewer ⭐",
+        "p": "6"
+       },
+       {
+        "zh": "烤牛肉串",
+        "ko": "소고기 꼬치",
+        "en": "Beef skewer",
+        "p": "6"
+       },
+       {
+        "zh": "五花肉",
+        "ko": "삼겹살 꼬치 (돼지)",
+        "en": "Pork belly skewer (pork)",
+        "p": "4"
+       },
+       {
+        "zh": "五花肉卷韭菜",
+        "ko": "삼겹살 부추말이 (돼지)",
+        "en": "Pork belly & chive roll (pork)",
+        "p": "5.8"
+       },
+       {
+        "zh": "肥牛卷(金针菇+沙葱)",
+        "ko": "우삼겹 팽이버섯말이",
+        "en": "Beef roll with enoki",
+        "p": "7.9"
+       },
+       {
+        "zh": "羊板筋",
+        "ko": "양 힘줄 꼬치 (쫄깃)",
+        "en": "Lamb tendon skewer",
+        "p": "5"
+       },
+       {
+        "zh": "牛西冷筋",
+        "ko": "소 등심 힘줄 꼬치",
+        "en": "Beef sirloin sinew",
+        "p": "5.5"
+       },
+       {
+        "zh": "薄片腰子",
+        "ko": "얇게 썬 양 콩팥",
+        "en": "Thin-sliced lamb kidney",
+        "p": "12.9"
+       },
+       {
+        "zh": "鸡关节(蒜香)",
+        "ko": "마늘 닭연골 ⭐추천",
+        "en": "Garlic chicken cartilage ⭐",
+        "p": "6.6"
+       },
+       {
+        "zh": "鸡胗",
+        "ko": "닭똥집",
+        "en": "Chicken gizzard",
+        "p": "3.5"
+       },
+       {
+        "zh": "鸡爪(卤香)",
+        "ko": "양념 닭발",
+        "en": "Braised chicken feet",
+        "p": "8.5"
+       },
+       {
+        "zh": "蒜香鸡翅 / 奥尔良鸡翅 / 麻辣鸡翅",
+        "ko": "닭날개 (마늘 / 오를레앙 / 마라)",
+        "en": "Chicken wings (garlic / Orleans / mala)",
+        "p": "13"
+       },
+       {
+        "zh": "烤牛肠",
+        "ko": "소곱창",
+        "en": "Beef intestine",
+        "p": "5.5"
+       },
+       {
+        "zh": "烤肥肠",
+        "ko": "돼지 곱창 (돼지)",
+        "en": "Pork intestine (pork)",
+        "p": "7"
+       },
+       {
+        "zh": "狠辣牛肉肠",
+        "ko": "아주 매운 소시지 🌶️",
+        "en": "Super spicy sausage 🌶️",
+        "p": "7.7"
+       }
+      ]
+     },
+     {
+      "name": "🦐 해산물·기타",
+      "items": [
+       {
+        "zh": "烤鲜生蚝",
+        "ko": "생굴구이 (1개) ⭐추천",
+        "en": "Grilled oyster (each) ⭐",
+        "p": "14"
+       },
+       {
+        "zh": "去壳大虾",
+        "ko": "껍질 깐 큰 새우",
+        "en": "Peeled prawn",
+        "p": "9"
+       },
+       {
+        "zh": "粘玉米粒(甜/咸)",
+        "ko": "찰옥수수 꼬치 (단맛/짠맛)",
+        "en": "Corn skewer (sweet/salty)",
+        "p": "0.9"
+       },
+       {
+        "zh": "大蒜",
+        "ko": "통마늘 꼬치",
+        "en": "Garlic skewer",
+        "p": "1.8"
+       }
+      ]
+     },
+     {
+      "name": "🥬 채소구이",
+      "items": [
+       {
+        "zh": "烤粗粉",
+        "ko": "넓은 당면구이 (새콤달콤) ⭐추천",
+        "en": "Grilled wide vermicelli ⭐",
+        "p": "17"
+       },
+       {
+        "zh": "烤土豆片 / 烤腐竹 / 烤香菇",
+        "ko": "감자 / 두부껍질 / 표고버섯 꼬치",
+        "en": "Potato / tofu skin / shiitake",
+        "p": "1.5~2.2"
+       },
+       {
+        "zh": "烤韭菜",
+        "ko": "부추구이",
+        "en": "Grilled chives",
+        "p": "9.9"
+       },
+       {
+        "zh": "烤尖椒",
+        "ko": "고추구이",
+        "en": "Grilled peppers",
+        "p": "12"
+       },
+       {
+        "zh": "烤花菜",
+        "ko": "콜리플라워구이",
+        "en": "Grilled cauliflower",
+        "p": "13"
+       },
+       {
+        "zh": "烤笋尖 / 烤酸菜",
+        "ko": "죽순구이 / 쏸차이(절인 배추)구이",
+        "en": "Bamboo shoots / pickled cabbage",
+        "p": "15"
+       },
+       {
+        "zh": "烤金针菇 / 烤嫩豆腐",
+        "ko": "팽이버섯구이 / 연두부구이",
+        "en": "Enoki / silken tofu",
+        "p": "18"
+       },
+       {
+        "zh": "烤去皮茄子",
+        "ko": "가지구이",
+        "en": "Grilled eggplant",
+        "p": "19"
+       }
+      ]
+     },
+     {
+      "name": "🍚 식사",
+      "items": [
+       {
+        "zh": "蛋炒饭",
+        "ko": "계란볶음밥 ⭐추천",
+        "en": "Egg fried rice ⭐",
+        "p": "16"
+       },
+       {
+        "zh": "泰椒炒饭",
+        "ko": "매콤한 고추볶음밥",
+        "en": "Spicy pepper fried rice",
+        "p": "20"
+       },
+       {
+        "zh": "冷面",
+        "ko": "냉면 (새콤달콤)",
+        "en": "Cold noodles",
+        "p": "18"
+       },
+       {
+        "zh": "疙瘩汤(小/大)",
+        "ko": "수제비 같은 밀가루 국 (2~3인 / 5~6인)",
+        "en": "Dough-drop soup (S / L)",
+        "p": "15 / 19"
+       },
+       {
+        "zh": "煮方便面",
+        "ko": "라면",
+        "en": "Instant noodles",
+        "p": "12"
+       },
+       {
+        "zh": "馒头片 / 手工烤饼 / 面包片",
+        "ko": "만터우 / 수제 빵 / 식빵 구이",
+        "en": "Bun / flatbread / toast",
+        "p": "2~6.9"
+       }
+      ]
+     },
+     {
+      "name": "🥗 찬 요리·디저트",
+      "items": [
+       {
+        "zh": "炒米酸奶",
+        "ko": "볶은 좁쌀 요거트 ⭐추천",
+        "en": "Toasted millet yogurt ⭐",
+        "p": "14"
+       },
+       {
+        "zh": "海拉尔大雪糕",
+        "ko": "하이라얼 아이스크림",
+        "en": "Hailar ice cream",
+        "p": "9"
+       },
+       {
+        "zh": "酸爽秋葵",
+        "ko": "새콤한 오크라 무침",
+        "en": "Okra with sour sauce",
+        "p": "19"
+       },
+       {
+        "zh": "老醋花生",
+        "ko": "식초 땅콩 무침",
+        "en": "Peanuts in vinegar",
+        "p": "20"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "cat": "카페",
