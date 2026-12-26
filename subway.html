@@ -338,5 +338,8 @@ if (window.SWEN) { (function () {
   var g = document.getElementById('sgo'); if (g) g.textContent = '🧭 Start here → pick destination';
 })(); }
 </script>
+<!-- 방문자 통계 (GoatCounter · 쿠키 없음) — 영어로 보는 방문은 "(English)"로 따로 셉니다 -->
+<script>window.goatcounter = { path: function (p) { p = p.split('?')[0]; try { var en = /[?&]lang=en/.test(location.search) || localStorage.getItem('pm_lang') === 'en'; return en ? p + ' (English)' : p; } catch (e) { return p; } } };</script>
+<script data-goatcounter="https://planmate.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
