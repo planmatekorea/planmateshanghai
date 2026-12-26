@@ -117,6 +117,9 @@
     .br-addr { font-size: 12.5px; color: #555; margin: 3px 0 6px; line-height: 1.45; word-break: break-word; }
     .br-dist { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: #E8590C; border-radius: 10px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
     .br-item .map-buttons { margin-top: 0; }
+    .br-wx { width: 100%; margin-top: 8px; border: none; background: #E8F8EE; color: #07803A; border-radius: 10px; padding: 9px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
+    .book-btn.wx-btn { background: #07C160 !important; color: #fff !important; }
+    .wx-steps { margin: 12px 0; padding-left: 20px; line-height: 1.7; font-size: 14.5px; } .wx-steps b { color: #07803A; }
     .br-q { width: 100%; margin-top: 8px; border: none; background: #FFF4E5; color: #B45309; border-radius: 10px; padding: 9px; font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; overflow-y: auto; }
     .modal.show { display: flex; }
@@ -499,7 +502,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '45'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '46'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -1083,7 +1086,7 @@
       list.map(function (x, k) {
         return '<div class="br-item' + (bv.me && k === 0 ? ' near' : '') + '"><div class="br-name">' + (bv.me && k === 0 ? '⭐ ' : '') + esc(brLabel(x.b)) + (x.d != null ? '<span class="br-dist">' + (x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
           '<div class="br-addr">' + esc(x.b[1]) + ' ' + addrCopyBtn(x.b[1]) + '</div>' + mapLinks(brPlace(p, x.b)) +
-          (EN ? '</div>' : '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>');
+          '<button type="button" class="br-wx" data-act="wxbranch" data-bi="' + x.i + '">' + (EN ? '💚 Get a queue number in WeChat (free)' : '💚 위챗에서 이 지점 번호표 직접 뽑기 (무료)') + '</button>' + (EN ? '</div>' : '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>');
       }).join('') +
       '<div class="blog-hint">지점 정보는 고덕지도 기준이에요. 문을 닫았거나 옮긴 곳이 있을 수 있어요.</div>' +
       '<button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
@@ -1147,6 +1150,7 @@
     if (type === 'rest' || (type === 'shop' && p.cat)) rows += '<div class="modal-info-row"><span class="icon">🏷️</span> ' + ((cat && cat.emoji) || (type === 'shop' ? '🛍️' : '🍜')) + ' ' + esc(p.cat || '') + '</div>';
     var buttons = '';
     if (type !== 'shop' && hasXY(p)) buttons += '<button class="book-btn" data-act="route">' + (isPicked(type, p.id) ? '✓ 동선에 담겼어요 (누르면 빼기)' : (type === 'hotel' ? '🏨 이 호텔에서 출발하기 (동선)' : '🗺️ 동선에 담기')) + '</button>';
+    if (type === 'rest' && canWx(p)) buttons += '<button class="book-btn wx-btn" data-act="wxq">' + (EN ? '💚 Get a queue number in WeChat (free)' : '💚 위챗에서 번호표 직접 뽑기 (무료)') + '</button>';
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
     else if (type === 'rest' && canQueue(p)) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight' && !p.klook) buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
@@ -1733,6 +1737,26 @@
   // ===== 줄서기 (시범): 손님 요청 → 채우가 점평에서 번호표 → 손님은 '내 줄서기' 링크로 예상 순서를 봐요 =====
   var QUEUE_SHOPS = { rest05: { min: 5 } };   // 줄서기 받는 가게와 한 팀이 빠지는 평균 시간(분)
   var qf = { day: 0, time: 'now', people: 2, name: '', branch: -1, bfor: '' };
+  function canWx(p) { return !!(QUEUE_SHOPS[p.id] || (p.branches && p.branches.length > 1)); }
+  // 손님이 자기 위챗(대중점평 미니프로그램)에서 직접 번호표 뽑기: 가게 이름 복사 → 위챗 열기
+  function openWxQueue(o, bi) {
+    var p = rFind(o.type, o.id); if (!p) return;
+    state.openItem = o; $('modalTitle').textContent = EN ? '💚 Queue number in WeChat' : '💚 위챗으로 직접 번호표 뽑기';
+    var hasBr = p.branches && p.branches.length > 1;
+    if (bi == null || bi < 0) bi = hasBr ? (bv.me ? sortedBranches(p)[0].i : 0) : -1;
+    var nm = hasBr ? p.branches[bi][0] : (p.mapQ || p.name);
+    var sel = hasBr ? '<div class="qf-row"><b>' + (EN ? 'Which branch?' : '어느 지점?') + '</b><select id="wxBranch" style="width:100%;padding:10px;border:1px solid #d4d8e4;border-radius:10px;font-size:15px;font-family:inherit">' + sortedBranches(p).map(function (x) { return '<option value="' + x.i + '"' + (x.i === bi ? ' selected' : '') + '>' + esc(brLabel(x.b)) + (x.d != null ? ' · ' + (x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km') : '') + '</option>'; }).join('') + '</select></div>' : '';
+    $('modalBody').innerHTML = '<div class="modal-name" style="font-size:17px">' + esc(hasBr ? chainKr(p) : shortName(p)) + '</div>' + sel +
+      '<div class="qf-row"><b>' + (EN ? 'Name to search' : '검색할 가게 이름') + '</b><div style="font-size:16px;font-weight:700;padding:8px 0" data-notr>' + esc(nm) + '</div></div>' +
+      '<button class="book-btn wx-btn" data-act="wxgo" data-name="' + esc(nm) + '">' + (EN ? '📋 Copy name & open WeChat' : '📋 가게 이름 복사하고 위챗 열기') + '</button>' +
+      '<ol class="wx-steps">' + (EN
+        ? '<li>Tap the green button — the shop name is copied and WeChat opens.</li><li>In WeChat, tap 🔍 Search at the top and type <b>大众点评</b>, then open the <b>mini program</b>.</li><li>Paste the name in its search box and pick this branch.</li><li>Tap <b>排队 / 取号</b>, choose your party size and get a number. WeChat will notify you when your turn is near.</li>'
+        : '<li>위 초록 버튼을 누르면 가게 이름이 복사되고 <b>위챗이 열려요</b></li><li>위챗 맨 위 🔍 검색에 <b>大众点评</b>을 쳐서 <b>미니프로그램</b>을 열어요</li><li>미니프로그램 검색창에 <b>붙여넣기</b> → 이 지점을 골라요</li><li><b>排队 / 取号</b>를 누르고 인원을 고르면 번호표가 나와요. 순서가 가까워지면 위챗으로 알려 줘요</li>') + '</ol>' +
+      '<div class="qf-note">' + (EN ? '· Some shops ask for a phone number or only allow remote numbers within a few km.<br>· A newly made WeChat account may not be able to use mini programs.' : '· 가게에 따라 전화번호 확인을 하거나, 가게 근처 몇 km 안에서만 원격으로 뽑을 수 있어요<br>· 막 가입한 위챗 계정은 미니프로그램이 막힐 수 있어요<br>· 잘 안 되면 아래 줄서기 대행을 이용해 주세요') + '</div>' +
+      (EN || !canQueue(p) ? '' : '<button class="book-btn secondary" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>') +
+      '<button class="book-btn secondary" data-act="qback">' + (EN ? '‹ Back' : '‹ 상세로 돌아가기') + '</button>';
+    var bs = $('wxBranch'); if (bs) bs.onchange = function () { openWxQueue(o, Number(bs.value)); };
+  }
   function openQueueForm(o) {
     var p = rFind(o.type, o.id); if (!p) return;
     state.openItem = o; $('modalTitle').textContent = '🕒 줄서기 요청 (시범 운영)';
@@ -1882,6 +1906,13 @@
     if (act === 'bnear') { locateForBranches(o); return; }
     if (act === 'qbranch') { var bp = rFind(o.type, o.id); qf.bfor = bp ? bp.id : ''; qf.branch = Number(e.target.dataset.bi); openQueueForm(o); return; }
     if (act === 'queue') { openQueueForm(o); return; }
+    if (act === 'wxq') { openWxQueue(o); return; }
+    if (act === 'wxbranch') { openWxQueue(o, Number(e.target.dataset.bi)); return; }
+    if (act === 'wxgo') {
+      var nm = e.target.dataset.name, go = function () { toast(EN ? 'Copied! Opening WeChat...' : '가게 이름을 복사했어요 · 위챗을 열게요'); setTimeout(function () { location.href = 'weixin://'; }, 600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(nm).then(go, function () { prompt('', nm); go(); }); else { prompt('', nm); go(); }
+      return;
+    }
     if (act === 'qback') { openDetail(o.type, o.id); return; }
     if (act === 'qsend') {
       var qp = rFind(o.type, o.id); if (!qp) return;
