@@ -380,6 +380,8 @@
     .hpm-row code { background: #fff; color: #1B2D5B; border-radius: 6px; padding: 3px 8px; font-weight: 800; letter-spacing: .5px; }
     .hpm .promo-copy { background: #FFC83D; color: #1B2D5B; padding: 4px 10px; font-size: 12.5px; }
     .hpm-x { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: #fff; opacity: .7; font-size: 15px; cursor: pointer; padding: 4px; }
+    .addr-copy { display: inline-block; border: 1px solid #C9D3EA; background: #F2F5FC; color: #1B2D5B; border-radius: 999px; padding: 2px 9px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; vertical-align: middle; margin: 2px 0; white-space: nowrap; }
+    .addr-zh { font-size: 12.5px; color: #666; margin-top: 2px; }
     .trip-btn { background: #287DFA !important; color: #fff !important; }
   </style>
 </head>
@@ -490,7 +492,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '34'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '35'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -538,6 +540,7 @@
       (p[k] || []).forEach(function (x) {
         if (x.cat && cats[x.cat]) x.cat = cats[x.cat];
         var e = P[x.id]; if (!e) return;
+        if (e.address != null && x.address) x.addressZh = x.address;
         ['name', 'nameKr', 'desc', 'price', 'hours', 'floor', 'phoneNote', 'address', 'where', 'note'].forEach(function (f) { if (e[f] != null) x[f] = e[f]; });
         if (e.caps && x.photos) x.photos.forEach(function (ph, i) { if (e.caps[i]) ph.cap = e.caps[i]; });
         if (e.linkLabel && x.link) x.link.label = e.linkLabel;
@@ -545,6 +548,11 @@
       });
     });
   }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.addr-copy'); if (!a) return;
+    e.stopPropagation(); var t = a.dataset.addr, ok = function () { toast(EN ? 'Address copied · paste it into DiDi or a map app' : '주소를 복사했어요 · 디디·지도 앱에 붙여넣으세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { prompt('', t); }); else prompt('', t);
+  }, true);
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.promo-copy'); if (!b) return;
     var c = b.dataset.code, ok = function () { toast(EN ? 'Code copied' : '쿠폰 코드를 복사했어요'); };
@@ -1038,6 +1046,7 @@
     if (CONFIG.TRIP_AID && CONFIG.TRIP_SID) u += (u.indexOf('?') < 0 ? '?' : '&') + 'Allianceid=' + encodeURIComponent(CONFIG.TRIP_AID) + '&SID=' + encodeURIComponent(CONFIG.TRIP_SID) + '&trip_sub1=planmate';
     return u;
   }
+  function addrCopyBtn(a) { return '<button type="button" class="addr-copy" data-addr="' + esc(a) + '">📋 ' + (EN ? 'Copy' : '주소 복사') + '</button>'; }
   function fmtKm(d) { return d < 1 ? Math.round(d * 1000 / 10) * 10 + 'm' : d.toFixed(1) + 'km'; }
   function distLine(p) {
     if (p.branches && p.branches.length > 1 && p._b >= 0) return '<div class="distance br-go" role="button">📍 가까운 지점 <b>' + esc(brLabel(p.branches[p._b])) + '</b> · ' + fmtKm(p._d) + ' <span class="br-go-more">지점 ' + p.branches.length + '곳 보기 ›</span></div>';
@@ -1062,7 +1071,7 @@
       (bv.me ? '<div class="blog-hint" style="margin:-4px 0 10px">내 위치에서 가까운 순이에요 · 직선거리라 실제 길은 조금 더 멀 수 있어요</div>' : '<div class="blog-hint" style="margin:-4px 0 10px">버튼을 누르면 내 위치에서 가까운 지점부터 보여드려요</div>') +
       list.map(function (x, k) {
         return '<div class="br-item' + (bv.me && k === 0 ? ' near' : '') + '"><div class="br-name">' + (bv.me && k === 0 ? '⭐ ' : '') + esc(brLabel(x.b)) + (x.d != null ? '<span class="br-dist">' + (x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
-          '<div class="br-addr">' + esc(x.b[1]) + '</div>' + mapLinks(brPlace(p, x.b)) +
+          '<div class="br-addr">' + esc(x.b[1]) + ' ' + addrCopyBtn(x.b[1]) + '</div>' + mapLinks(brPlace(p, x.b)) +
           (EN ? '</div>' : '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>');
       }).join('') +
       '<div class="blog-hint">지점 정보는 고덕지도 기준이에요. 문을 닫았거나 옮긴 곳이 있을 수 있어요.</div>' +
@@ -1099,7 +1108,7 @@
       : (p.image ? '<img class="modal-photo" id="modalPhoto" src="' + esc(safeUrl(p.image)) + '" alt="">' : '<div class="modal-emoji">' + esc(p.emoji || defEmoji(type, p)) + '</div>');
     var rows = '';
     if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + (p.tier === 'family' ? '성급 레지던스' : '성급 호텔') : '호텔') + (p.tier ? ' · ' + esc(tierLabel(p).replace(/^\S+\s/, '')) : '') + '</div>';
-    if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
+    if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + ' ' + addrCopyBtn(p.addressZh || p.address) + (p.addressZh && p.addressZh !== p.address ? '<div class="addr-zh">' + esc(p.addressZh) + '</div>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
     if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phoneNote ? ' <span style="font-size:12px;color:#888">(' + esc(p.phoneNote) + ')</span>' : '') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
     if (type === 'rest' && p.branches && p.branches.length > 1) rows += '<div class="chain-row">🔗 <span><b>체인점</b> · 상하이에 <b>' + p.branches.length + '곳</b></span><button type="button" data-act="branches">내 근처 지점 보기</button></div>';
     if (p.price) rows += '<div class="modal-info-row"><span class="icon">💰</span> ' + esc(p.price) + '</div>';
