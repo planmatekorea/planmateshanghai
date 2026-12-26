@@ -1089,14 +1089,32 @@
       '<button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
     var mb = $('modalBody').closest('.modal-content'); if (mb) mb.scrollTop = 0;
   }
+  // 위치 가져오기 공통 — 실패 원인별로 안내 (권한 거부 / 신호 약함 / 시간 초과)
+  function getLoc(ok) {
+    if (!navigator.geolocation) { toast(EN ? 'Location is not supported on this browser' : '위치 서비스를 지원하지 않아요'); return; }
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') { toast(EN ? 'Open https://planmate.net to use location' : 'https://planmate.net 주소로 열어야 위치를 쓸 수 있어요'); return; }
+    toast(EN ? 'Finding your location...' : '위치 가져오는 중...');
+    var tried = false;
+    function fail(err) {
+      if (err && err.code === 1) { locHelp(); return; }
+      if (!tried) { tried = true; navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }); return; }
+      toast(EN ? 'Could not get your location. Try outdoors or turn on Wi-Fi' : '위치를 못 찾았어요. 실내라면 와이파이를 켜거나 밖에서 다시 눌러 주세요');
+    }
+    navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }
+  function locHelp() {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    var msg = EN
+      ? (ios ? 'Location is blocked.\n\niPhone: Settings → Privacy & Security → Location Services → turn it on, then Safari Websites (or Chrome) → "While Using the App".\nThen in Safari tap "aA" → Website Settings → Location → Allow, and reload.' : 'Location is blocked.\n\nTap the lock icon next to the address bar → Permissions → Location → Allow, then reload.')
+      : (ios ? '위치 권한이 꺼져 있어요.\n\n아이폰: 설정 → 개인정보 보호 및 보안 → 위치 서비스 → 켜기 → Safari 웹 사이트(또는 Chrome) → "앱을 사용하는 동안"\n그다음 사파리 주소창의 "가가" → 웹 사이트 설정 → 위치 → 허용 후 새로고침해 주세요.' : '위치 권한이 꺼져 있어요.\n\n주소창 왼쪽 자물쇠 아이콘 → 권한 → 위치 → 허용 후 새로고침해 주세요.');
+    alert(msg);
+  }
   function locateForBranches(o) {
-    if (!navigator.geolocation) { toast('위치 서비스를 지원하지 않아요'); return; }
-    toast('위치 가져오는 중...');
-    navigator.geolocation.getCurrentPosition(function (pos) {
+    getLoc(function (pos) {
       var me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       if (distanceKm(31.23, 121.47, me.lat, me.lng) > 80) { toast('상하이에 도착하면 가까운 지점을 찾아드려요'); return; }
       bv.me = me; openBranches(o);
-    }, function () { toast('위치 권한이 필요해요'); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    });
   }
 
   // '상하이와이탄W호텔(上海外滩W酒店)' → 한국어 이름 아래 줄에 (중국어) 통째로 — 중국어가 중간에 끊기지 않게
@@ -1309,9 +1327,7 @@
   function nearby() {
     var any = ['rest', 'sight', 'hotel'].some(function (t) { return state.places[t].some(function (p) { return typeof p.lat === 'number' && typeof p.lng === 'number'; }); });
     if (!any) { toast('아직 위치가 등록된 장소가 없어요'); return; }
-    if (!navigator.geolocation) { toast('위치 서비스를 지원하지 않아요'); return; }
-    toast('위치 가져오는 중...');
-    navigator.geolocation.getCurrentPosition(function (pos) { state.nearby = { lat: pos.coords.latitude, lng: pos.coords.longitude, radius: 3 }; renderAll(); }, function () { toast('위치 권한이 필요해요'); });
+    getLoc(function (pos) { state.nearby = { lat: pos.coords.latitude, lng: pos.coords.longitude, radius: 3 }; renderAll(); });
   }
 
 
@@ -1695,13 +1711,11 @@
     if ((b = t.closest('[data-ok]'))) {
       var key = b.dataset.ok, val = b.dataset.ov;
       if (key === 'from' && val === 'me') {
-        if (!navigator.geolocation) { toast('위치 서비스를 지원하지 않아요'); return; }
-        toast('위치 가져오는 중...');
-        navigator.geolocation.getCurrentPosition(function (pos) {
+        getLoc(function (pos) {
           var me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
           if (distanceKm(31.23, 121.47, me.lat, me.lng) > 80) { toast('상하이에 도착하면 내 위치로 짤 수 있어요'); return; }
           route.me = me; route.opt.from = 'me'; saveRoute(); renderRoute();
-        }, function () { toast('위치 권한이 필요해요'); });
+        });
         return;
       }
       route.opt[key] = key === 'from' ? val : Number(val); saveRoute(); renderRoute(); return;
