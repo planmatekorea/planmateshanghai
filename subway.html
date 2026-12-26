@@ -68,6 +68,7 @@
   #sheet .ls span { border-radius: 14px; padding: 4px 11px; font-size: 13px; font-weight: 800; }
   #sheet .hint { margin-top: 10px; font-size: 12px; color: #777; line-height: 1.5; }
   #sheet .go { margin-top: 12px; width: 100%; border: 0; border-radius: 10px; background: #1B2D5B; color: #fff; font-size: 14px; font-weight: 700; padding: 10px; cursor: pointer; font-family: inherit; }
+    .gos { display: flex; gap: 8px; } .gos .go { flex: 1; } #sheet .go.to { background: #C0392B; }
   #sroute { margin-top: 10px; font-size: 14px; line-height: 1.55; }
   #sroute .sum { font-size: 16px; font-weight: 800; color: #1B2D5B; }
   #sroute .stp { display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; }
@@ -92,7 +93,7 @@
 <div id="wrap"><svg id="map" data-z="1" data-mode="geo" xmlns="http://www.w3.org/2000/svg"></svg></div>
 <div class="btns"><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button><button class="t" id="zc">도심</button><button class="t" id="za">전체</button><button class="t" id="kb" type="button">한국어</button></div>
 <div class="note">개략도예요. 전체 역을 표시하며, 확대할수록 역 이름이 더 많이 보여요. 지도형은 위치 참고용(배경은 강·바다만 대략), 노선도형은 보기 쉽게 펼친 그림이에요. 역을 누르면 정보. 2026.10 기준 1~18호선·푸장선·자기부상. 환승·시간표는 고덕/바이두 앱으로 꼭 확인하세요.</div>
-<div id="sheet"><button class="x" id="sx" aria-label="닫기">×</button><h3 id="s1"></h3><div class="en" id="s2"></div><div class="ko" id="s3"></div><div class="ls" id="s4"></div><div class="hint" id="s5"></div><button id="sgo" class="go" type="button">🧭 여기서 출발 → 도착역 고르기</button><div id="sroute"></div></div>
+<div id="sheet"><button class="x" id="sx" aria-label="닫기">×</button><h3 id="s1"></h3><div class="en" id="s2"></div><div class="ko" id="s3"></div><div class="ls" id="s4"></div><div class="hint" id="s5"></div><div class="gos"><button id="sgo" class="go" type="button">🟢 여기서 출발</button><button id="sto" class="go to" type="button">🏁 여기로 도착</button></div><div id="sroute"></div></div>
 <script>
 (function () {
 'use strict';
@@ -243,17 +244,36 @@ function showRoute(a, b) {
   });
   var h = document.createElement('div'); h.className = 'hint'; h.textContent = SWEN ? 'Rough estimate from average times between stations (includes some waiting and walking). Check real times and last trains in Amap or Baidu.' : '역 사이 평균 시간으로 계산한 대략값이에요(대기·걷는 시간 일부 포함). 실제 시간·막차는 고덕/바이두 앱으로 확인하세요.'; box.appendChild(h);
 }
-var pickEl = document.getElementById('pick');
-function endPick() { fromSt = null; pickEl.style.display = 'none'; document.getElementById('sgo').textContent = SWEN ? '🧭 Start here → pick destination' : '🧭 여기서 출발 → 도착역 고르기'; }
+var pickEl = document.getElementById('pick'), toSt = null;
+function endPick() { fromSt = null; toSt = null; pickEl.style.display = 'none'; }
+function banner(txt) {
+  pickEl.innerHTML = txt + ' <button type="button" id="pickx">' + (SWEN ? 'Cancel' : '취소') + '</button>'; pickEl.style.display = 'block';
+  pickEl.style.top = (document.querySelector('.top').getBoundingClientRect().bottom + 6) + 'px'; document.getElementById('pickx').addEventListener('click', endPick);
+}
+function routeTo(a, b) { endPick(); show(D.stations.findIndex(function (x) { return x.zh === b; })); document.getElementById('s5').textContent = (SWEN ? 'From: ' : '출발: ') + sname(a) + '  →  ' + (SWEN ? 'To: ' : '도착: ') + sname(b); showRoute(a, b); }
+// 지도·검색·내 위치 어디서 고르든 이 함수로: 출발역을 정해 둔 상태면 바로 경로
+function pickStation(i) {
+  var zh = D.stations[i].zh;
+  if (fromSt && zh !== fromSt) return routeTo(fromSt, zh);
+  if (toSt && zh !== toSt) return routeTo(zh, toSt);
+  show(i);
+}
 document.getElementById('sgo').addEventListener('click', function () {
-  if (cur < 0) return; fromSt = D.stations[cur].zh; document.getElementById('sroute').innerHTML = ''; closeSheet();
-  pickEl.innerHTML = SWEN ? 'From: ' + sname(fromSt) + ' · tap your destination <button type="button" id="pickx">Cancel</button>' : '출발: ' + sname(fromSt) + ' · 도착역을 눌러주세요 <button type="button" id="pickx">취소</button>'; pickEl.style.display = 'block';
-  pickEl.style.top = (document.querySelector('.top').offsetHeight + 6) + 'px'; document.getElementById('pickx').addEventListener('click', endPick);
+  if (cur < 0) return; var zh = D.stations[cur].zh;
+  if (toSt && toSt !== zh) return routeTo(zh, toSt);
+  fromSt = zh; toSt = null; document.getElementById('sroute').innerHTML = ''; closeSheet();
+  banner(SWEN ? '🟢 From: ' + sname(fromSt) + ' · now tap or search your destination' : '🟢 출발: ' + sname(fromSt) + ' · 도착역을 지도에서 누르거나 검색하세요');
+});
+document.getElementById('sto').addEventListener('click', function () {
+  if (cur < 0) return; var zh = D.stations[cur].zh;
+  if (fromSt && fromSt !== zh) return routeTo(fromSt, zh);
+  toSt = zh; fromSt = null; document.getElementById('sroute').innerHTML = ''; closeSheet();
+  banner(SWEN ? '🏁 To: ' + sname(toSt) + ' · now tap or search your starting station (📍 = nearest to you)' : '🏁 도착: ' + sname(toSt) + ' · 출발역을 누르거나 검색하세요 (📍 누르면 내 주변 역)');
 });
 function tap(e) {
   var m = toSvg(e.clientX, e.clientY), best = -1, bd = Infinity, upp = vb.w / W(), lim = 22 * upp;
   D.stations.forEach(function (s, i) { var d = Math.hypot(X(s) - m[0], Y(s) - m[1]); if (d < bd) { bd = d; best = i; } });
-  if (best > -1 && bd < lim) { if (fromSt && D.stations[best].zh !== fromSt) { var a = fromSt; endPick(); show(best); document.getElementById('s5').textContent = (SWEN ? 'From: ' : '출발: ') + sname(a); showRoute(a, D.stations[best].zh); } else show(best); } else closeSheet();
+  if (best > -1 && bd < lim) pickStation(best); else closeSheet();
 }
 // sheet
 var sheet = document.getElementById('sheet'), cur = -1;
@@ -266,6 +286,7 @@ function show(i) {
   s.lines.forEach(function (id) { var sp = document.createElement('span'); sp.textContent = lname(id); sp.style.background = D.colors[id]; sp.style.color = fg(D.colors[id]); ls.appendChild(sp); });
   document.getElementById('s5').textContent = s.lines.length > 1 ? (SWEN ? 'Interchange: ' : '환승역: ') + s.lines.map(lname).join(' ↔ ') : '';
   document.getElementById('sroute').innerHTML = ''; sheet.classList.add('show');
+  document.getElementById('sgo').textContent = SWEN ? '🟢 Start here' : '🟢 여기서 출발'; document.getElementById('sto').textContent = SWEN ? '🏁 Go here' : '🏁 여기로 도착';
 }
 function closeSheet() { sheet.classList.remove('show'); ['geo', 'sch'].forEach(function (m) { L[m].stEls.forEach(function (c) { c.classList.remove('hl'); }); }); }
 document.getElementById('sx').addEventListener('click', closeSheet);
@@ -321,7 +342,7 @@ var q = document.getElementById('q'), res = document.getElementById('res');
 var ALIAS = { '와이탄': '南京东路', 'bund': '南京东路', '외탄': '南京东路', '디즈니': '迪士尼', 'disney': '迪士尼', '푸동공항': '浦东1号2号航站楼', '포동공항': '浦东1号2号航站楼', '훙차오공항': '虹桥2号航站楼', '홍차오공항': '虹桥2号航站楼', '훙차오역': '虹桥火车站', '홍차오역': '虹桥火车站', '동방명주': '陆家嘴', '신천지': '新天地', '예원': '豫园', '정안사': '静安寺', '우캉맨션': '交通大学', '티엔즈팡': '打浦桥', '톈쯔팡': '打浦桥' };
 var POP = ['人民广场', '南京东路', '陆家嘴', '豫园', '新天地', '静安寺', '徐家汇', '打浦桥', '虹桥火车站', '浦东1号2号航站楼', '迪士尼'];
 function posRes() { var t = document.querySelector('.top'); res.style.top = (t.getBoundingClientRect().bottom + 4) + 'px'; }
-function addBtn(i, extra) { var o = D.stations[i]; var b = document.createElement('button'); b.textContent = o.zh + ' · ' + o.en; var m = document.createElement('small'); m.textContent = (extra ? extra + ' · ' : '') + (o.ko || ''); if (m.textContent) b.appendChild(m); b.addEventListener('click', function () { res.style.display = 'none'; q.blur(); center(X(o), Y(o), 160); show(i); }); res.appendChild(b); }
+function addBtn(i, extra) { var o = D.stations[i]; var b = document.createElement('button'); b.textContent = o.zh + ' · ' + o.en; var m = document.createElement('small'); m.textContent = (extra ? extra + ' · ' : '') + (o.ko || ''); if (m.textContent) b.appendChild(m); b.addEventListener('click', function () { res.style.display = 'none'; q.value = ''; q.blur(); center(X(o), Y(o), 160); pickStation(i); }); res.appendChild(b); }
 function idx(zh) { for (var i = 0; i < D.stations.length; i++) if (D.stations[i].zh === zh) return i; return -1; }
 function runSearch() {
   posRes(); var v = q.value.trim().toLowerCase(); res.innerHTML = '';
@@ -381,7 +402,7 @@ if (window.SWEN) { (function () {
   var zi = document.getElementById('zin'); if (zi) zi.setAttribute('aria-label', 'Zoom in'); var zo = document.getElementById('zout'); if (zo) zo.setAttribute('aria-label', 'Zoom out');
   var sx = document.getElementById('sx'); if (sx) sx.setAttribute('aria-label', 'Close');
   var n = document.querySelector('.note'); if (n) n.firstChild.nodeValue = 'Schematic map showing every station; zoom in to see more names. Geographic view is for rough location (only rivers and sea in the background); schematic view is easier to read. Tap a station for details. Lines 1–18, Pujiang Line and Maglev as of Oct 2026. Always check transfers and timetables in Amap or Baidu.';
-  var g = document.getElementById('sgo'); if (g) g.textContent = '🧭 Start here → pick destination';
+  var g = document.getElementById('sgo'); if (g) g.textContent = '🟢 Start here'; var g2 = document.getElementById('sto'); if (g2) g2.textContent = '🏁 Go here';
 })(); }
 </script>
 <!-- 방문자 통계 (GoatCounter · 쿠키 없음) — 영어로 보는 방문은 "(English)"로 따로 셉니다 -->
