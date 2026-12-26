@@ -2912,7 +2912,7 @@
    "cat": "기념품",
    "emoji": "🍵",
    "name": "BASAO tea 洛克外滩源",
-   "nameKr": "바사오 티 (와이탄위안 록번드점)",
+   "nameKr": "바사오 티 佰朔茶屋 (록번드점)",
    "address": "上海市黄浦区香港路28号 广学大楼 1楼",
    "floor": "1층",
    "where": "와이탄 북쪽 록번드(洛克外滩源) · 광학빌딩(广学大楼) 1층",
@@ -2941,7 +2941,52 @@
     "url": "https://blog.naver.com/margot365/224436061034",
     "label": "블로그 후기 보기 (Margot K)"
    },
-   "ord": 7
+   "ord": 7,
+   "image": "img/shop08-01.jpg",
+   "photos": [
+    {
+     "src": "img/shop08-01.jpg",
+     "cap": "BASAO 쇼윈도"
+    },
+    {
+     "src": "img/shop08-02.jpg",
+     "cap": "광학빌딩(广学大楼) 외관"
+    },
+    {
+     "src": "img/shop08-03.jpg",
+     "cap": "입구 · 매일 10:00~20:00"
+    },
+    {
+     "src": "img/shop08-04.jpg",
+     "cap": "매장 내부"
+    },
+    {
+     "src": "img/shop08-05.jpg",
+     "cap": "시음하고 고를 수 있는 차 진열대"
+    },
+    {
+     "src": "img/shop08-06.jpg",
+     "cap": "자리에 앉아 차 마시기"
+    },
+    {
+     "src": "img/shop08-07.jpg",
+     "cap": "찻잎과 개완(盖碗) 시음"
+    },
+    {
+     "src": "img/shop08-08.jpg",
+     "cap": "선물 상자와 티백 포장"
+    },
+    {
+     "src": "img/shop08-09.jpg",
+     "cap": "가격표 (티백 69위안~, 찻잎 109위안~)"
+    },
+    {
+     "src": "img/shop08-10.jpg",
+     "cap": "15분 차 명상 안내 카드"
+    }
+   ],
+   "hours": "매일 10:00~20:00",
+   "price": "티백 12개 69~79 RMB · 찻잎 50~80g 109~159 RMB · 고급 차통 560~660 RMB"
   }
  ]
 }
