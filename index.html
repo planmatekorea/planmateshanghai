@@ -366,6 +366,11 @@
     .wx-src { font-size: 11px; color: #8A94AA; margin-top: 6px; text-align: right; }
     .distance.br-go b { color: #1B2D5B; }
     .br-go-more { display: inline-block; margin-left: 4px; color: #2F6FDB; font-weight: 700; }
+    .promo-box { background: #FFF6E5; border: 1px dashed #F0A030; border-radius: 12px; padding: 10px 12px; margin: 4px 0 8px; font-size: 13.5px; color: #5A3B00; line-height: 1.5; }
+    .promo-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .promo-row code { flex: 1; background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 15px; font-weight: 800; letter-spacing: .5px; color: #1B2D5B; }
+    .promo-copy { border: 0; background: #1B2D5B; color: #fff; border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+    .promo-until { font-size: 11.5px; color: #8A6A30; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -473,7 +478,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '28'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '29'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -528,6 +533,11 @@
       });
     });
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.promo-copy'); if (!b) return;
+    var c = b.dataset.code, ok = function () { toast(EN ? 'Code copied' : '쿠폰 코드를 복사했어요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(ok, function () { prompt('', c); }); else prompt('', c);
+  });
   function setupLang() {
     var w = $('langSw'); if (!w) return;
     [].forEach.call(w.querySelectorAll('button'), function (b) {
@@ -1068,6 +1078,7 @@
     if (type === 'shop') buttons += '<button class="book-btn" disabled>구매·배달 문의는 준비중이에요</button>';
     else if (type === 'rest' && canQueue(p)) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight' && !p.klook) buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
+    if (p.promo && p.promo.code && (!p.promo.until || new Date().toISOString().slice(0, 10) <= p.promo.until)) buttons += '<div class="promo-box">🎁 ' + esc(EN ? (p.promo.textEn || p.promo.text) : p.promo.text) + '<div class="promo-row"><code>' + esc(p.promo.code) + '</code><button type="button" class="promo-copy" data-code="' + esc(p.promo.code) + '">' + (EN ? 'Copy' : '복사') + '</button></div>' + (p.promo.until ? '<div class="promo-until">' + (EN ? 'Until ' : '') + esc(p.promo.until.slice(5).replace('-', '/')) + (EN ? '' : '까지') + '</div>' : '') + '</div>';
     [].concat(p.klook || []).forEach(function (k, i) { if (!k || !safeUrl(k.url)) return; buttons += ('<a class="book-btn klook-btn" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored">' + (type === 'hotel' ? '🏨 클룩에서 ' + esc(k.label || '가격 보기') : '🎟️ 클룩 예약 · ' + esc(k.label || '입장권')) + '</a><div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>').replace(/<div class="ad-note">[^<]*<\/div>/, function (m) { return i === [].concat(p.klook).length - 1 ? m : ''; }); });
     if (p.photosUrl && /^https:\/\//.test(p.photosUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(EN ? p.photosUrl.replace('//kr.trip.com', '//www.trip.com') : p.photosUrl) + '" target="_blank" rel="noopener">📷 ' + (EN ? 'See real room photos (Trip.com)' : '실제 객실 사진 보기 (트립닷컴)') + '</a>';
     var blogUrl = (p.link && p.link.url) || p.blog || '';
