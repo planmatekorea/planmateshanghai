@@ -371,6 +371,15 @@
     .promo-row code { flex: 1; background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 15px; font-weight: 800; letter-spacing: .5px; color: #1B2D5B; }
     .promo-copy { border: 0; background: #1B2D5B; color: #fff; border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }
     .promo-until { font-size: 11.5px; color: #8A6A30; margin-top: 4px; }
+    .hpm { position: relative; display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg,#1B2D5B,#3A4F9A); color: #fff; border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; cursor: pointer; }
+    .hpm-ic { font-size: 28px; }
+    .hpm-b { flex: 1; min-width: 0; line-height: 1.4; padding-right: 14px; }
+    .hpm-t { font-weight: 800; font-size: 15px; }
+    .hpm-s { font-size: 12.5px; opacity: .9; }
+    .hpm-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .hpm-row code { background: #fff; color: #1B2D5B; border-radius: 6px; padding: 3px 8px; font-weight: 800; letter-spacing: .5px; }
+    .hpm .promo-copy { background: #FFC83D; color: #1B2D5B; padding: 4px 10px; font-size: 12.5px; }
+    .hpm-x { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: #fff; opacity: .7; font-size: 15px; cursor: pointer; padding: 4px; }
     .trip-btn { background: #287DFA !important; color: #fff !important; }
   </style>
 </head>
@@ -399,7 +408,7 @@
 
   <div class="wx" id="wx" hidden><button type="button" class="wx-top" id="wxTop" aria-expanded="false"><span class="wx-ic" id="wxIc">🌤️</span><span class="wx-main"><div class="wx-l1" id="wxL1"></div><div class="wx-l2" id="wxL2"></div></span><span class="wx-arrow">▼</span></button><div class="wx-more" id="wxMore"></div></div>
 
-  <div class="panel active" id="panel-list"><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div id="restaurantList"></div></div>
+  <div class="panel active" id="panel-list"><div id="homePromo"></div><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div id="restaurantList"></div></div>
   <div class="panel" id="panel-search"><div id="searchList"></div></div>
   <div class="panel" id="panel-sights"><div id="sightsList"></div></div>
   <div class="panel" id="panel-hotels"><div class="shop-chips" id="hotelTiers"></div><div id="hotelsList"></div></div>
@@ -481,7 +490,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '33'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '34'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -541,6 +550,19 @@
     var c = b.dataset.code, ok = function () { toast(EN ? 'Code copied' : '쿠폰 코드를 복사했어요'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(ok, function () { prompt('', c); }); else prompt('', c);
   });
+  function setupHomePromo() {   // 첫 화면 기간 한정 프로모션 배너 (디즈니 쿠폰 등)
+    var w = $('homePromo'); if (!w) return;
+    var P = { key: 'KLKSHDLDEC', until: '2026-12-31', type: 'sight', id: 'sight12' };
+    var today = new Date().toISOString().slice(0, 10), off;
+    try { off = localStorage.getItem('pm_hp_off') === P.key; } catch (e) {}
+    if (today > P.until || off) { w.innerHTML = ''; return; }
+    w.innerHTML = '<div class="hpm" role="button" data-notr><button type="button" class="hpm-x" aria-label="close">✕</button><span class="hpm-ic">🎢</span><span class="hpm-b"><div class="hpm-t">' + (EN ? 'Shanghai Disneyland 15% off' : '상하이 디즈니랜드 지금 예약하면 15% 할인') + '</div><div class="hpm-s">' + (EN ? 'Klook coupon · orders ₩80,000+ · until 12/31' : '클룩 쿠폰 · 8만 원 이상 결제 시 · 12/31까지') + '</div><div class="hpm-row"><code>' + P.key + '</code><button type="button" class="promo-copy" data-code="' + P.key + '">' + (EN ? 'Copy code' : '코드 복사') + '</button><span class="hpm-s">' + (EN ? 'Book ›' : '예약하러 가기 ›') + '</span></div></span></div>';
+    w.onclick = function (e) {
+      if (e.target.closest('.promo-copy')) return;
+      if (e.target.closest('.hpm-x')) { try { localStorage.setItem('pm_hp_off', P.key); } catch (x) {} w.innerHTML = ''; return; }
+      if (state.places[P.type]) openDetail(P.type, P.id);
+    };
+  }
   function setupLang() {
     var w = $('langSw'); if (!w) return;
     [].forEach.call(w.querySelectorAll('button'), function (b) {
@@ -1938,7 +1960,7 @@
   })();
   setupKakaoEscape();
   setupInstall();
-  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupLang(); setupTalk(); setupTalkBoard(); setupWeather();
+  updateWriteNotice(); drawPhotos(); load(); loadGuides(); setupLang(); setupTalk(); setupTalkBoard(); setupWeather(); setupHomePromo();
 })();
 </script>
 </body>
