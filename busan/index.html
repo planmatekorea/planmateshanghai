@@ -107,7 +107,7 @@ footer a{color:#1B2D5B;font-weight:700}
 (function () {
   'use strict';
   // ===== 설정: places.json·guides.json을 고치면 DATA_VERSION을 올리고, 루트 sw.js의 CACHE도 올려 주세요 =====
-  var CONFIG = { DATA_VERSION: '3', KLOOK_AID: '149333', TRIP_AID: '11845639', TRIP_SID: '339205518', TRIP_SUB: 'planmate' };
+  var CONFIG = { DATA_VERSION: '4', KLOOK_AID: '149333', TRIP_AID: '11845639', TRIP_SID: '339205518', TRIP_SUB: 'planmate' };
   var LANGS = ['zh-CN', 'zh-TW', 'en', 'ko'];
   // 화면 문구 (한국어, English, 简体, 繁體)
   var T = {
@@ -202,7 +202,8 @@ footer a{color:#1B2D5B;font-weight:700}
   function tripUrl(id) { return 'https://' + TRIP[lang] + '.trip.com/hotels/detail/?hotelId=' + id + '&Allianceid=' + CONFIG.TRIP_AID + '&SID=' + CONFIG.TRIP_SID + '&trip_sub1=' + CONFIG.TRIP_SUB; }
   function a(cls, url, label, ad) { return '<a class="btn ' + cls + '" target="_blank" rel="noopener' + (ad ? ' sponsored' : '') + '" href="' + esc(url) + '">' + label + '</a>'; }
   function adBlock(o) { return (o.klook || o.tripId) ? '<div class="btns">' + (o.klook ? a('klook wide', klookUrl(o.klook), t('klook'), 1) : '') + (o.tripId ? a('trip wide', tripUrl(o.tripId), t('trip'), 1) : '') + '</div><div class="ad">' + t('ad') + '</div>' : ''; }
-  function waitBlock(p) { var w = p.wait; return w ? '<div class="row"><small>' + t('wait') + '</small>' + esc(L(w.note)) + '<div class="btns">' + a((w.remote ? 'main ' : '') + 'wide', w.url, t(w.remote ? 'waitR' : 'waitS')) + '</div>' + (w.remote ? '<div class="ad">' + t('waitT') + '</div>' : '') + '</div>' : ''; }
+  // 캐치테이블 파트너 링크: places.json의 partnerKo(한국어 화면)·partnerGlobal(외국어 화면)에 넣으면 버튼이 바뀌고 제휴 문구가 붙어요
+  function waitBlock(p) { var w = p.wait, pl = w && (lang === 'ko' ? w.partnerKo : w.partnerGlobal); return w ? '<div class="row"><small>' + t('wait') + '</small>' + esc(L(w.note)) + '<div class="btns">' + a((w.remote ? 'main ' : '') + 'wide', pl || w.url, t(w.remote ? 'waitR' : 'waitS'), pl) + '</div>' + (w.remote ? '<div class="ad">' + t('waitT') + '</div>' : '') + (pl ? '<div class="ad">' + t('ad') + '</div>' : '') + '</div>' : ''; }
   function bar(title) { return '<div class="bar"><button type="button" data-back>' + t('back') + '</button><span>' + esc(title) + '</span></div>'; }
   function placeHtml(p) {
     var q = encodeURIComponent(p.mapQ);
