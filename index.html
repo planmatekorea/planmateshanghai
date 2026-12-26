@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>플랜메이트 - 상하이 맛집/관광지/호텔</title>
-  <meta name="description" content="상하이 여행을 위한 맛집, 관광지, 호텔 가이드와 여행자 리뷰">
+  <title>플랜메이트 PlanMate - 상하이 맛집/관광지/호텔 · Shanghai Food, Sights &amp; Hotels</title>
+  <meta name="description" content="상하이 여행 맛집·관광지·호텔 가이드 | Free Shanghai travel guide: restaurants, sights, hotels, maps &amp; tips (Korean / English)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PlanMate 플랜메이트">
+  <meta property="og:title" content="PlanMate Shanghai · 플랜메이트 - Food, Sights &amp; Hotels 맛집/관광지/호텔">
+  <meta property="og:description" content="Free Shanghai travel guide in English &amp; Korean — restaurants, sights, hotels, maps and tips. 상하이 여행 가이드">
+  <meta property="og:url" content="https://planmate.net/">
+  <meta property="og:image" content="https://planmate.net/icon-512.png">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#1B2D5B">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -496,7 +503,11 @@
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
-  var LANG = (function () { try { return localStorage.getItem('pm_lang') === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } })();
+  var LANG = (function () {
+    var q = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];   // ?lang=en 링크로 들어오면 영어로 시작
+    try { if (q) localStorage.setItem('pm_lang', q); return (q || localStorage.getItem('pm_lang')) === 'en' ? 'en' : 'ko'; } catch (e) { return q === 'en' ? 'en' : 'ko'; }
+  })();
+  if (LANG === 'en') { document.title = 'PlanMate Shanghai - Food, Sights & Hotels'; document.documentElement.lang = 'en'; }
   var EN = LANG === 'en';
   document.documentElement.lang = LANG;
   var I18N = window.PM_I18N || { exact: {}, rules: [], parts: [] };
@@ -575,7 +586,7 @@
     var w = $('langSw'); if (!w) return;
     [].forEach.call(w.querySelectorAll('button'), function (b) {
       var on = b.dataset.lang === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.addEventListener('click', function () { if (b.dataset.lang === LANG) return; try { localStorage.setItem('pm_lang', b.dataset.lang); } catch (e) {} location.reload(); });
+      b.addEventListener('click', function () { if (b.dataset.lang === LANG) return; try { localStorage.setItem('pm_lang', b.dataset.lang); } catch (e) {} var u = location.href.replace(/([?&])lang=(en|ko)&?/, '$1').replace(/[?&]$/, ''); if (u !== location.href) location.replace(u); else location.reload(); });
     });
   }
 
