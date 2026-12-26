@@ -250,7 +250,17 @@ function banner(txt) {
   pickEl.innerHTML = txt + ' <button type="button" id="pickx">' + (SWEN ? 'Cancel' : '취소') + '</button>'; pickEl.style.display = 'block';
   pickEl.style.top = (document.querySelector('.top').getBoundingClientRect().bottom + 6) + 'px'; document.getElementById('pickx').addEventListener('click', endPick);
 }
-function routeTo(a, b) { endPick(); show(D.stations.findIndex(function (x) { return x.zh === b; })); document.getElementById('s5').textContent = (SWEN ? 'From: ' : '출발: ') + sname(a) + '  →  ' + (SWEN ? 'To: ' : '도착: ') + sname(b); showRoute(a, b); }
+function routeTo(a, b) {
+  endPick(); show(D.stations.findIndex(function (x) { return x.zh === b; }));
+  document.querySelector('.gos').style.display = 'none';   // 경로가 나오면 출발/도착 버튼은 숨기고 경로를 바로 보여줘요
+  document.getElementById('s5').textContent = (SWEN ? 'From: ' : '출발: ') + sname(a) + '  →  ' + (SWEN ? 'To: ' : '도착: ') + sname(b);
+  showRoute(a, b);
+  var box = document.getElementById('sroute'), row = document.createElement('div'); row.className = 'gos'; row.style.marginTop = '12px';
+  var sw = document.createElement('button'); sw.className = 'go'; sw.type = 'button'; sw.textContent = SWEN ? '🔁 Reverse' : '🔁 반대로 가기'; sw.addEventListener('click', function () { routeTo(b, a); });
+  var nx = document.createElement('button'); nx.className = 'go to'; nx.type = 'button'; nx.textContent = SWEN ? '🏁 Other destination' : '🏁 다른 도착역'; nx.addEventListener('click', function () { closeSheet(); fromSt = a; toSt = null; banner(SWEN ? '🟢 From: ' + sname(a) + ' · now tap or search your destination' : '🟢 출발: ' + sname(a) + ' · 도착역을 지도에서 누르거나 검색하세요'); });
+  row.appendChild(sw); row.appendChild(nx); box.appendChild(row);
+  sheet.scrollTop = 0;
+}
 // 지도·검색·내 위치 어디서 고르든 이 함수로: 출발역을 정해 둔 상태면 바로 경로
 function pickStation(i) {
   var zh = D.stations[i].zh;
@@ -285,7 +295,7 @@ function show(i) {
   var ls = document.getElementById('s4'); ls.innerHTML = '';
   s.lines.forEach(function (id) { var sp = document.createElement('span'); sp.textContent = lname(id); sp.style.background = D.colors[id]; sp.style.color = fg(D.colors[id]); ls.appendChild(sp); });
   document.getElementById('s5').textContent = s.lines.length > 1 ? (SWEN ? 'Interchange: ' : '환승역: ') + s.lines.map(lname).join(' ↔ ') : '';
-  document.getElementById('sroute').innerHTML = ''; sheet.classList.add('show');
+  document.getElementById('sroute').innerHTML = ''; document.querySelector('.gos').style.display = ''; sheet.classList.add('show');
   document.getElementById('sgo').textContent = SWEN ? '🟢 Start here' : '🟢 여기서 출발'; document.getElementById('sto').textContent = SWEN ? '🏁 Go here' : '🏁 여기로 도착';
 }
 function closeSheet() { sheet.classList.remove('show'); ['geo', 'sch'].forEach(function (m) { L[m].stEls.forEach(function (c) { c.classList.remove('hl'); }); }); }
