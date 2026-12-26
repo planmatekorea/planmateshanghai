@@ -481,7 +481,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '32'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '33'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -1012,6 +1012,10 @@
     if (CONFIG.TRIP_AID && CONFIG.TRIP_SID) u += '&Allianceid=' + encodeURIComponent(CONFIG.TRIP_AID) + '&SID=' + encodeURIComponent(CONFIG.TRIP_SID) + '&trip_sub1=planmate';
     return u;
   }
+  function tripAff(u) {   // 트립닷컴 아무 페이지에 제휴 코드 붙이기
+    if (CONFIG.TRIP_AID && CONFIG.TRIP_SID) u += (u.indexOf('?') < 0 ? '?' : '&') + 'Allianceid=' + encodeURIComponent(CONFIG.TRIP_AID) + '&SID=' + encodeURIComponent(CONFIG.TRIP_SID) + '&trip_sub1=planmate';
+    return u;
+  }
   function fmtKm(d) { return d < 1 ? Math.round(d * 1000 / 10) * 10 + 'm' : d.toFixed(1) + 'km'; }
   function distLine(p) {
     if (p.branches && p.branches.length > 1 && p._b >= 0) return '<div class="distance br-go" role="button">📍 가까운 지점 <b>' + esc(brLabel(p.branches[p._b])) + '</b> · ' + fmtKm(p._d) + ' <span class="br-go-more">지점 ' + p.branches.length + '곳 보기 ›</span></div>';
@@ -1089,7 +1093,8 @@
     if (p.promo && p.promo.code && (!p.promo.until || new Date().toISOString().slice(0, 10) <= p.promo.until)) buttons += '<div class="promo-box">🎁 ' + esc(EN ? (p.promo.textEn || p.promo.text) : p.promo.text) + '<div class="promo-row"><code>' + esc(p.promo.code) + '</code><button type="button" class="promo-copy" data-code="' + esc(p.promo.code) + '">' + (EN ? 'Copy' : '복사') + '</button></div>' + (p.promo.until ? '<div class="promo-until">' + (EN ? 'Until ' : '') + esc(p.promo.until.slice(5).replace('-', '/')) + (EN ? '' : '까지') + '</div>' : '') + '</div>';
     [].concat(p.klook || []).forEach(function (k, i) { if (!k || !safeUrl(k.url)) return; buttons += ('<a class="book-btn klook-btn" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored">' + (type === 'hotel' ? '🏨 클룩에서 ' + esc(k.label || '가격 보기') : '🎟️ 클룩 예약 · ' + esc(k.label || '입장권')) + '</a>'); });
     if (p.tripId) buttons += '<a class="book-btn klook-btn trip-btn" href="' + esc(tripUrl(p.tripId)) + '" target="_blank" rel="noopener sponsored">🏨 ' + (EN ? 'Prices & real photos on Trip.com' : '트립닷컴에서 가격·실제 사진 보기') + '</a>';
-    if ([].concat(p.klook || []).length || p.tripId) buttons += '<div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>';
+    if (p.tripLink) buttons += '<a class="book-btn klook-btn trip-btn" href="' + esc(tripAff(p.tripLink)) + '" target="_blank" rel="noopener sponsored">🎟️ ' + (EN ? 'Tickets on Trip.com' : '트립닷컴에서 티켓 보기') + '</a>';
+    if ([].concat(p.klook || []).length || p.tripId || p.tripLink) buttons += '<div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>';
     var blogUrl = (p.link && p.link.url) || p.blog || '';
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';
