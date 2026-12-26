@@ -2086,7 +2086,7 @@
   },
   {
    "name": "상하이 디즈니랜드(上海迪士尼乐园)",
-   "image": "",
+   "image": "img/sight12-01.jpg",
    "address": "上海市浦东新区川沙新镇黄赵路310号 (上海迪士尼度假区)",
    "phone": "400-180-0000",
    "phoneNote": "예약센터 · 중국 안에서만 · 한국에서는 +86-21-3158-0000",
@@ -2114,7 +2114,21 @@
     "code": "KLKSHDLDEC",
     "until": "2026-12-31"
    },
-   "tripLink": "https://www.trip.com/guide/attraction/shanghai-disneyland-tickets.html"
+   "tripLink": "https://www.trip.com/guide/attraction/shanghai-disneyland-tickets.html",
+   "photos": [
+    {
+     "src": "img/sight12-01.jpg",
+     "cap": "맑은 날의 디즈니 성"
+    },
+    {
+     "src": "img/sight12-02.jpg",
+     "cap": "디즈니랜드 입구 광장과 시계탑"
+    }
+   ],
+   "link": {
+    "url": "https://blog.naver.com/margot365/224434217351",
+    "label": "블로그 후기 보기 (Margot K)"
+   }
   },
   {
    "id": "sight13",
