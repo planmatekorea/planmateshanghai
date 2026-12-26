@@ -107,7 +107,7 @@ footer a{color:#1B2D5B;font-weight:700}
 (function () {
   'use strict';
   // ===== 설정: places.json·guides.json을 고치면 DATA_VERSION을 올리고, 루트 sw.js의 CACHE도 올려 주세요 =====
-  var CONFIG = { DATA_VERSION: '2', KLOOK_AID: '149333', TRIP_AID: '11845639', TRIP_SID: '339205518', TRIP_SUB: 'planmate' };
+  var CONFIG = { DATA_VERSION: '3', KLOOK_AID: '149333', TRIP_AID: '11845639', TRIP_SID: '339205518', TRIP_SUB: 'planmate' };
   var LANGS = ['zh-CN', 'zh-TW', 'en', 'ko'];
   // 화면 문구 (한국어, English, 简体, 繁體)
   var T = {
@@ -125,6 +125,10 @@ footer a{color:#1B2D5B;font-weight:700}
     drv: ['🚕 기사님께 보여주기', '🚕 Show to driver', '🚕 给司机看', '🚕 給司機看'],
     naver: ['네이버지도', 'Naver Map', 'Naver Map', 'Naver Map'], kakao: ['카카오맵', 'KakaoMap', 'KakaoMap', 'KakaoMap'],
     hours: ['영업시간과 휴무일은 바뀔 수 있으니 가기 전에 네이버지도에서 확인하세요.', 'Hours and closing days change. Check Naver Map before you go.', '营业时间和休息日可能变动，出发前请在 Naver Map 确认。', '營業時間和公休日可能變動，出發前請在 Naver Map 確認。'],
+    wait: ['줄서기', 'Queueing', '排队', '候位'],
+    waitR: ['🎟️ 캐치테이블로 원격 줄서기', '🎟️ Join waitlist on CatchTable', '🎟️ 用 CatchTable 远程排队', '🎟️ 用 CatchTable 遠端候位'],
+    waitS: ['캐치테이블 가게 페이지 보기', 'See it on CatchTable', '在 CatchTable 查看餐厅', '在 CatchTable 查看餐廳'],
+    waitT: ['구글·애플·이메일로 가입해요. 한국 번호는 없어도 돼요.', 'Sign up with Google, Apple or email. No Korean number needed.', '可用谷歌、苹果或邮箱注册，无需韩国手机号。', '可用 Google、Apple 或電子郵件註冊，不需韓國手機號碼。'],
     klook: ['클룩에서 티켓 보기', 'See tickets on Klook', '在 Klook 查看门票', '在 Klook 查看門票'], trip: ['트립닷컴에서 가격 보기', 'See prices on Trip.com', '在 Trip.com 查看价格', '在 Trip.com 查看價格'],
     ad: ['제휴 링크예요. 예약하면 플랜메이트가 수수료를 받지만 추가 요금은 없어요.', 'Affiliate link. PlanMate earns a commission if you book, at no extra cost to you.', '此为联盟链接，预订后 PlanMate 会获得佣金，您无需额外付费。', '此為聯盟連結，預訂後 PlanMate 會獲得佣金，您不需額外付費。'],
     notice: ['🚌 <b>2027년 1월 1일부터 부산 버스는 현금을 받지 않아요.</b> 교통카드나 QR 결제를 준비하세요 ›', '🚌 <b>Busan buses stop taking cash on 1 January 2027.</b> Get a transit card or QR payment ready ›', '🚌 <b>2027年1月1日起釜山公交车不收现金。</b>请准备交通卡或扫码支付 ›', '🚌 <b>2027年1月1日起釜山公車不收現金。</b>請準備交通卡或掃碼付款 ›'],
@@ -198,12 +202,13 @@ footer a{color:#1B2D5B;font-weight:700}
   function tripUrl(id) { return 'https://' + TRIP[lang] + '.trip.com/hotels/detail/?hotelId=' + id + '&Allianceid=' + CONFIG.TRIP_AID + '&SID=' + CONFIG.TRIP_SID + '&trip_sub1=' + CONFIG.TRIP_SUB; }
   function a(cls, url, label, ad) { return '<a class="btn ' + cls + '" target="_blank" rel="noopener' + (ad ? ' sponsored' : '') + '" href="' + esc(url) + '">' + label + '</a>'; }
   function adBlock(o) { return (o.klook || o.tripId) ? '<div class="btns">' + (o.klook ? a('klook wide', klookUrl(o.klook), t('klook'), 1) : '') + (o.tripId ? a('trip wide', tripUrl(o.tripId), t('trip'), 1) : '') + '</div><div class="ad">' + t('ad') + '</div>' : ''; }
+  function waitBlock(p) { var w = p.wait; return w ? '<div class="row"><small>' + t('wait') + '</small>' + esc(L(w.note)) + '<div class="btns">' + a((w.remote ? 'main ' : '') + 'wide', w.url, t(w.remote ? 'waitR' : 'waitS')) + '</div>' + (w.remote ? '<div class="ad">' + t('waitT') + '</div>' : '') + '</div>' : ''; }
   function bar(title) { return '<div class="bar"><button type="button" data-back>' + t('back') + '</button><span>' + esc(title) + '</span></div>'; }
   function placeHtml(p) {
     var q = encodeURIComponent(p.mapQ);
     return '<div class="in">' + bar(L(p.name)) + '<div class="hero">' + pic(p) + '</div><div class="body"><h2>' + esc(L(p.name)) + '</h2>' + (lang === 'ko' ? '' : '<div class="loc ko" lang="ko">' + esc(p.nameLocal) + '</div>') +
       '<p class="d">' + esc(L(p.desc)) + '</p><div class="row"><small>' + t('addr') + '</small><span class="ko" lang="ko">' + esc(p.address) + '</span><div class="btns"><button type="button" class="btn" data-copy="' + p.id + '">' + t('copy') + '</button><button type="button" class="btn main" data-drv="' + p.id + '">' + t('drv') + '</button>' +
-      a('', 'https://map.naver.com/p/search/' + q, t('naver')) + a('', 'https://map.kakao.com/link/search/' + q, t('kakao')) + '</div></div><div class="row"><small>' + t('station') + '</small>' + esc(L(p.metro)) + '</div>' +
+      a('', 'https://map.naver.com/p/search/' + q, t('naver')) + a('', 'https://map.kakao.com/link/search/' + q, t('kakao')) + '</div></div><div class="row"><small>' + t('station') + '</small>' + esc(L(p.metro)) + '</div>' + waitBlock(p) +
       '<div class="row"><small>' + t('hours') + '</small></div>' + adBlock(p) + '</div></div>';
   }
   function guideHtml(g) {

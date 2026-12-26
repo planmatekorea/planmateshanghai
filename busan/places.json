@@ -115,6 +115,16 @@
     "en": "Beef ribs",
     "zh-CN": "烤牛排骨",
     "zh-TW": "烤牛排骨"
+   },
+   "wait": {
+    "url": "https://www.catchtable.net/shop/hgh",
+    "remote": true,
+    "note": {
+     "ko": "원격 줄서기는 평일만 돼요. 가게 300m 안에서 20분 안에 도착 인증을 하지 않으면 자동 취소되고, 호출 뒤 5분 안에 오지 않아도 취소돼요. 주말·공휴일은 매장에서 등록하세요. 일행이 모두 와야 앉을 수 있어요.",
+     "en": "Remote waitlist runs on weekdays only. Check in within 20 minutes, from within 300 m of the restaurant, or your spot is cancelled. It is also cancelled if you don’t arrive within 5 minutes of being called. On weekends and holidays, register at the restaurant. Your whole party must be there to be seated.",
+     "zh-CN": "远程排队仅限平日。须在20分钟内、距餐厅300米以内完成到店验证，否则自动取消；叫号后5分钟内未到也会取消。周末和节假日请到店登记。同行人员到齐才能入座。",
+     "zh-TW": "遠端候位僅限平日。須在20分鐘內、距餐廳300公尺以內完成到店驗證，否則自動取消；叫號後5分鐘內未到也會取消。週末和國定假日請到店登記。同行者到齊才能入座。"
+    }
    }
   },
   {
@@ -290,6 +300,16 @@
     "en": "Pizza",
     "zh-CN": "披萨",
     "zh-TW": "披薩"
+   },
+   "wait": {
+    "url": "https://www.catchtable.net/shop/leejaemo",
+    "remote": false,
+    "note": {
+     "ko": "본점은 보통 원격 줄서기가 안 돼요. 매장 입구의 캐치테이블 기기에 직접 등록하세요. 운영 방식은 바뀔 수 있으니 가기 전에 가게 페이지를 확인하세요.",
+     "en": "The main branch usually has no remote waitlist. Register in person on the CatchTable tablet at the entrance. This can change, so check the restaurant page before you go.",
+     "zh-CN": "总店通常不支持远程排队，请到店在门口的 CatchTable 平板上登记。规则可能变动，出发前请查看餐厅页面。",
+     "zh-TW": "總店通常不提供遠端候位，請到店在門口的 CatchTable 平板登記。規則可能變動，出發前請查看餐廳頁面。"
+    }
    }
   }
  ],
