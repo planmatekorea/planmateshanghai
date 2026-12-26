@@ -183,7 +183,7 @@ footer a{color:#1B2D5B;font-weight:700}
   function renderWx() {
     if (!wx) return;
     var c = wx.current, d = wx.daily, w = c.weather_code, ic = w < 2 ? '☀️' : w < 3 ? '⛅' : w < 4 ? '☁️' : w < 50 ? '🌫️' : (w > 70 && w < 78) || w === 85 || w === 86 ? '🌨️' : w > 94 ? '⛈️' : '🌧️';
-    $('wx').innerHTML = ic + ' ' + t('now') + ' <b>' + Math.round(c.temperature_2m) + '°C</b> · ' + t('today') + ' ' + Math.round(d.temperature_2m_min[0]) + '–' + Math.round(d.temperature_2m_max[0]) + '° · ' + t('rain') + ' ' + d.precipitation_probability_max[0] + '%';
+    $('wx').innerHTML = ic + ' ' + t('now') + ' <b>' + Math.round(c.temperature_2m) + '°C</b> · ' + t('today') + ' ' + Math.round(d.temperature_2m_min[0]) + '° ~ ' + Math.round(d.temperature_2m_max[0]) + '° · ' + t('rain') + ' ' + d.precipitation_probability_max[0] + '%';
     $('wx').hidden = false;
   }
   function render() {
