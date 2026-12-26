@@ -14,6 +14,7 @@
 "중식": "Chinese",
 "양꼬치": "Lamb skewers",
 "카페": "Café",
+"밀크티(나이차)": "Milk tea",
 "후난요리": "Hunan",
 "바": "Bar",
 "상하이요리": "Shanghainese",
@@ -26,6 +27,10 @@
 "전자·가전": "Electronics"
 },
 "places": {
+"rest20": {"nameKr": "HEYTEA", "address": "1F, New World City, 2-68 West Nanjing Rd (People's Square / East Nanjing Rd station)", "hours": "10:00–22:00 (varies by branch)", "price": "About 20 RMB a cup", "floor": "1F", "desc": "One of the brands that started China's new-style tea craze.\nTry the grape tea packed with peeled grapes (多肉葡萄), the cheese-foam teas (芝士奶盖) and the coconut-mango drink (椰椰芒芒).\nHandy while walking East Nanjing Road — branches at New World City and Shimao Plaza.\nScan the counter QR code with Alipay to order, then watch the screen for your number.\n#milktea #bubbletea #NanjingRoad"},
+"rest21": {"nameKr": "CHAGEE", "address": "Dongtaili, Xintiandi (Xintiandi station)", "hours": "10:00–22:00 (varies by branch)", "price": "About 15–25 RMB a cup", "desc": "Chinese-style milk tea brand from Yunnan.\nKnown for brewed whole-leaf tea mixed with fresh milk (原叶鲜奶茶).\nThe signature drink is 伯牙绝弦 — people once queued over an hour for it.\nAn easy stop while exploring Xintiandi.\n#milktea #CHAGEE #Xintiandi"},
+"rest22": {"nameKr": "Ama Shouzuo", "address": "Xintiandi (Xintiandi station)", "hours": "10:00–22:00 (varies by branch)", "price": "About 25–35 RMB a cup", "desc": "\"Grandma's handmade\" milk tea brand from Nanning.\nToppings like taro, glutinous rice, sweet fermented rice (酒酿) and red dates are made in store.\nCosy wooden interiors; a little pricier than other milk tea shops.\nBranches at Xintiandi, Yuyuan and IFC Lujiazui.\n#milktea #Xintiandi #Yuyuan"},
+"rest23": {"nameKr": "Yulian Chalou", "address": "Huabao Building, Yuyuan Bazaar (Yuyuan Garden station)", "hours": "10:00–22:00 (varies by branch)", "price": "About 25–35 RMB a cup", "desc": "Tea shop famous for pot-brewed milk tea (锅煮奶茶).\nPopular picks: peach-gum milk tea (版纳溏心桃胶·临沧滇红) and the extra-strong tea with petal-shaped ice (特浓茶钻琥珀奶).\nThe caramel croissant egg tart (焦糖可颂蛋挞) is famous too — choose a pickup time in their WeChat mini program first.\nAn easy stop while visiting Yuyuan Garden.\n#milktea #Yuyuan #eggtart"},
 "rest01": {
 "nameKr": "Haidilao Hot Pot",
 "desc": "China's most famous hot pot chain.\nHalf-and-half pots (spicy + mild), a build-your-own sauce bar, and the hand-pulled noodle dance.\n#Shanghai #PeoplesSquare #NanjingRoad #hotpot",
