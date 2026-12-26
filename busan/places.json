@@ -1,0 +1,687 @@
+{
+ "areas": [
+  {
+   "id": "haeundae",
+   "name": {
+    "ko": "해운대",
+    "en": "Haeundae",
+    "zh-CN": "海云台",
+    "zh-TW": "海雲台"
+   }
+  },
+  {
+   "id": "gwangalli",
+   "name": {
+    "ko": "광안리",
+    "en": "Gwangalli",
+    "zh-CN": "广安里",
+    "zh-TW": "廣安里"
+   }
+  },
+  {
+   "id": "seomyeon",
+   "name": {
+    "ko": "서면",
+    "en": "Seomyeon",
+    "zh-CN": "西面",
+    "zh-TW": "西面"
+   }
+  },
+  {
+   "id": "nampo",
+   "name": {
+    "ko": "남포동",
+    "en": "Nampo-dong",
+    "zh-CN": "南浦洞",
+    "zh-TW": "南浦洞"
+   }
+  },
+  {
+   "id": "more",
+   "name": {
+    "ko": "근교·더보기",
+    "en": "Beyond",
+    "zh-CN": "其他地区",
+    "zh-TW": "其他地區"
+   }
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "b-r1",
+   "area": "haeundae",
+   "emoji": "🐡",
+   "image": "",
+   "nameLocal": "금수복국 해운대본점",
+   "mapQ": "금수복국 해운대본점",
+   "name": {
+    "ko": "금수복국 해운대본점",
+    "en": "Geumsu Bokguk (Haeundae Main)",
+    "zh-CN": "锦绣河豚汤（海云台总店）",
+    "zh-TW": "錦繡河豚湯（海雲台總店）"
+   },
+   "desc": {
+    "ko": "맑은 복어국으로 유명한 집. 아침 식사나 해장으로도 좋아요.",
+    "en": "Famous for clear pufferfish soup. Good for breakfast too.",
+    "zh-CN": "以清汤河豚闻名，早餐来一碗也很合适。",
+    "zh-TW": "以清湯河豚聞名，當早餐也很適合。"
+   },
+   "address": "부산 해운대구 중동1로43번길 23",
+   "lat": 35.1624,
+   "lng": 129.1645,
+   "metro": {
+    "ko": "해운대역 (2호선)",
+    "en": "Haeundae Stn. (Line 2)",
+    "zh-CN": "海云台站（2号线）",
+    "zh-TW": "海雲台站（2號線）"
+   },
+   "tag": {
+    "ko": "복어국",
+    "en": "Pufferfish soup",
+    "zh-CN": "河豚汤",
+    "zh-TW": "河豚湯"
+   }
+  },
+  {
+   "id": "b-r2",
+   "area": "haeundae",
+   "emoji": "🥩",
+   "image": "",
+   "nameLocal": "해운대암소갈비집",
+   "mapQ": "해운대암소갈비집",
+   "name": {
+    "ko": "해운대암소갈비집",
+    "en": "Haeundae Amso Galbi",
+    "zh-CN": "海云台母牛排骨",
+    "zh-TW": "海雲台母牛排骨"
+   },
+   "desc": {
+    "ko": "1964년부터 이어온 한우 갈비집. 식사 시간엔 줄이 길어요.",
+    "en": "Korean beef rib grill, open since 1964. Expect a queue at mealtimes.",
+    "zh-CN": "1964年开业的韩牛排骨老店，用餐高峰要排队。",
+    "zh-TW": "1964年開業的韓牛排骨老店，用餐時間要排隊。"
+   },
+   "address": "부산 해운대구 해운대해변로 333",
+   "lat": 35.1632,
+   "lng": 129.1663,
+   "metro": {
+    "ko": "해운대역 (2호선)",
+    "en": "Haeundae Stn. (Line 2)",
+    "zh-CN": "海云台站（2号线）",
+    "zh-TW": "海雲台站（2號線）"
+   },
+   "tag": {
+    "ko": "소갈비",
+    "en": "Beef ribs",
+    "zh-CN": "烤牛排骨",
+    "zh-TW": "烤牛排骨"
+   }
+  },
+  {
+   "id": "b-r3",
+   "area": "seomyeon",
+   "emoji": "🍲",
+   "image": "",
+   "nameLocal": "송정3대국밥",
+   "mapQ": "송정3대국밥",
+   "name": {
+    "ko": "송정3대국밥",
+    "en": "Songjeong Samdae Gukbap",
+    "zh-CN": "松亭三代猪肉汤饭",
+    "zh-TW": "松亭三代豬肉湯飯"
+   },
+   "desc": {
+    "ko": "부산 대표 음식 돼지국밥. 새우젓과 부추를 넣어 간을 맞춰요.",
+    "en": "Pork and rice soup, Busan’s signature dish. Season it yourself with salted shrimp and chives.",
+    "zh-CN": "釜山代表美食猪肉汤饭，可自己加虾酱和韭菜调味。",
+    "zh-TW": "釜山代表美食豬肉湯飯，可自己加蝦醬和韭菜調味。"
+   },
+   "address": "부산 부산진구 서면로68번길 33",
+   "lat": 35.1556,
+   "lng": 129.0585,
+   "metro": {
+    "ko": "서면역 (1·2호선)",
+    "en": "Seomyeon Stn. (Line 1·2)",
+    "zh-CN": "西面站（1·2号线）",
+    "zh-TW": "西面站（1·2號線）"
+   },
+   "tag": {
+    "ko": "돼지국밥",
+    "en": "Pork & rice soup",
+    "zh-CN": "猪肉汤饭",
+    "zh-TW": "豬肉湯飯"
+   }
+  },
+  {
+   "id": "b-r4",
+   "area": "seomyeon",
+   "emoji": "🍜",
+   "image": "",
+   "nameLocal": "춘하추동밀면 서면본점",
+   "mapQ": "춘하추동밀면 서면본점",
+   "name": {
+    "ko": "춘하추동밀면 서면본점",
+    "en": "Chunhachudong Milmyeon (Seomyeon Main)",
+    "zh-CN": "春夏秋冬小麦冷面（西面总店）",
+    "zh-TW": "春夏秋冬小麥冷麵（西面總店）"
+   },
+   "desc": {
+    "ko": "부산식 밀면. 물밀면은 시원한 육수, 비빔밀면은 매콤한 양념이에요.",
+    "en": "Busan-style cold wheat noodles: “mul” comes in chilled broth, “bibim” in spicy sauce.",
+    "zh-CN": "釜山式小麦冷面。“水冷面”是冰凉汤底，“拌冷面”是辣酱。",
+    "zh-TW": "釜山式小麥冷麵。「水冷麵」是冰涼湯底，「拌冷麵」是辣醬。"
+   },
+   "address": "부산 부산진구 서면문화로 48-1",
+   "lat": 35.1615,
+   "lng": 129.0555,
+   "metro": {
+    "ko": "서면역 (1·2호선)",
+    "en": "Seomyeon Stn. (Line 1·2)",
+    "zh-CN": "西面站（1·2号线）",
+    "zh-TW": "西面站（1·2號線）"
+   },
+   "tag": {
+    "ko": "밀면",
+    "en": "Cold wheat noodles",
+    "zh-CN": "小麦冷面",
+    "zh-TW": "小麥冷麵"
+   }
+  },
+  {
+   "id": "b-r5",
+   "area": "nampo",
+   "emoji": "🐟",
+   "image": "",
+   "nameLocal": "자갈치시장",
+   "mapQ": "자갈치시장",
+   "name": {
+    "ko": "자갈치시장",
+    "en": "Jagalchi Fish Market",
+    "zh-CN": "札嘎其市场",
+    "zh-TW": "札嘎其市場"
+   },
+   "desc": {
+    "ko": "한국 대표 수산시장. 1층에서 해산물을 고르고 위층에서 먹어요. 주문 전에 총액(상차림비 포함)을 꼭 확인하세요.",
+    "en": "Korea’s best-known seafood market. Choose downstairs, eat upstairs. Confirm the total price, including the table fee, before ordering.",
+    "zh-CN": "韩国最著名的海鲜市场。一楼挑海鲜，楼上吃。点单前请先确认总价（含加工/座位费）。",
+    "zh-TW": "韓國最著名的海鮮市場。一樓挑海鮮，樓上吃。點餐前請先確認總價（含代客料理／座位費）。"
+   },
+   "address": "부산 중구 자갈치해안로 52",
+   "lat": 35.0966,
+   "lng": 129.0308,
+   "metro": {
+    "ko": "자갈치역 (1호선)",
+    "en": "Jagalchi Stn. (Line 1)",
+    "zh-CN": "札嘎其站（1号线）",
+    "zh-TW": "札嘎其站（1號線）"
+   },
+   "tag": {
+    "ko": "해산물",
+    "en": "Seafood",
+    "zh-CN": "海鲜",
+    "zh-TW": "海鮮"
+   }
+  },
+  {
+   "id": "b-r6",
+   "area": "nampo",
+   "emoji": "🍢",
+   "image": "",
+   "nameLocal": "부평깡통시장",
+   "mapQ": "부평깡통시장",
+   "name": {
+    "ko": "부평깡통시장 (야시장)",
+    "en": "Bupyeong Kkangtong Market (Night Market)",
+    "zh-CN": "富平罐头市场（夜市）",
+    "zh-TW": "富平罐頭市場（夜市）"
+   },
+   "desc": {
+    "ko": "어묵·유부전골·비빔당면 등 부산 길거리 음식이 모인 시장. 저녁엔 야시장이 열려요.",
+    "en": "Fish cakes, tofu-pouch stew, spicy glass noodles and other Busan street food. Night-market stalls open in the evening.",
+    "zh-CN": "鱼糕、油豆腐福袋锅、拌粉条等釜山小吃集中地，晚上有夜市。",
+    "zh-TW": "魚板、油豆腐福袋鍋、拌冬粉等釜山小吃集中地，晚上有夜市。"
+   },
+   "address": "부산 중구 부평1길 39",
+   "lat": 35.1019,
+   "lng": 129.0259,
+   "metro": {
+    "ko": "자갈치역 (1호선)",
+    "en": "Jagalchi Stn. (Line 1)",
+    "zh-CN": "札嘎其站（1号线）",
+    "zh-TW": "札嘎其站（1號線）"
+   },
+   "tag": {
+    "ko": "길거리 음식",
+    "en": "Street food",
+    "zh-CN": "街头小吃",
+    "zh-TW": "街頭小吃"
+   }
+  },
+  {
+   "id": "b-r7",
+   "area": "nampo",
+   "emoji": "🍕",
+   "image": "",
+   "nameLocal": "이재모피자 본점",
+   "mapQ": "이재모피자 본점",
+   "name": {
+    "ko": "이재모피자 본점",
+    "en": "Lee Jae Mo Pizza (Main)",
+    "zh-CN": "李在模披萨（总店）",
+    "zh-TW": "李在模披薩（總店）"
+   },
+   "desc": {
+    "ko": "부산 사람들이 줄 서는 치즈 듬뿍 피자. 식사 시간을 피하면 덜 기다려요.",
+    "en": "The cheese-loaded pizza Busan locals queue for. Go off-peak for a shorter wait.",
+    "zh-CN": "釜山本地人也排队的浓郁芝士披萨，避开饭点等位较短。",
+    "zh-TW": "釜山在地人也排隊的濃郁起司披薩，避開用餐時間等候較短。"
+   },
+   "address": "부산 중구 광복중앙로 31",
+   "lat": 35.1021,
+   "lng": 129.0306,
+   "metro": {
+    "ko": "남포역 (1호선)",
+    "en": "Nampo Stn. (Line 1)",
+    "zh-CN": "南浦站（1号线）",
+    "zh-TW": "南浦站（1號線）"
+   },
+   "tag": {
+    "ko": "피자",
+    "en": "Pizza",
+    "zh-CN": "披萨",
+    "zh-TW": "披薩"
+   }
+  }
+ ],
+ "sights": [
+  {
+   "id": "b-s1",
+   "area": "haeundae",
+   "emoji": "🏖️",
+   "image": "",
+   "nameLocal": "해운대해수욕장",
+   "mapQ": "해운대해수욕장",
+   "name": {
+    "ko": "해운대해수욕장",
+    "en": "Haeundae Beach",
+    "zh-CN": "海云台海水浴场",
+    "zh-TW": "海雲台海水浴場"
+   },
+   "desc": {
+    "ko": "부산을 대표하는 해변. 지하철역에서 바다까지 구남로를 따라 걸어가면 돼요.",
+    "en": "Busan’s best-known beach. Walk straight down Gunam-ro from the metro station to the sea.",
+    "zh-CN": "釜山最具代表性的海滩。出地铁站沿龟南路直走就能到海边。",
+    "zh-TW": "釜山最具代表性的海灘。出地鐵站沿著龜南路直走就到海邊。"
+   },
+   "address": "부산 해운대구 해운대해변로 264",
+   "lat": 35.1587,
+   "lng": 129.1604,
+   "metro": {
+    "ko": "해운대역 (2호선)",
+    "en": "Haeundae Stn. (Line 2)",
+    "zh-CN": "海云台站（2号线）",
+    "zh-TW": "海雲台站（2號線）"
+   },
+   "free": true
+  },
+  {
+   "id": "b-s2",
+   "area": "haeundae",
+   "emoji": "🚃",
+   "image": "",
+   "nameLocal": "해운대블루라인파크 미포정거장",
+   "mapQ": "해운대블루라인파크 미포정거장",
+   "name": {
+    "ko": "해운대 블루라인파크 (스카이캡슐·해변열차)",
+    "en": "Haeundae Blueline Park (Sky Capsule & Beach Train)",
+    "zh-CN": "海云台蓝线公园（天空胶囊·海岸列车）",
+    "zh-TW": "海雲台藍線公園（天空膠囊・海岸列車）"
+   },
+   "desc": {
+    "ko": "바다를 따라 달리는 해변열차와 알록달록한 스카이캡슐. 캡슐은 미포–청사포 구간만 다니고, 인기 시간은 매진이 잦으니 예매하세요. 옆 산책로는 무료예요.",
+    "en": "A seaside train and colourful capsules above the coast. Capsules run only between Mipo and Cheongsapo and often sell out, so book ahead. The walking path alongside is free.",
+    "zh-CN": "沿海行驶的海岸列车和彩色天空胶囊。胶囊只在尾浦—青沙浦之间运行，热门时段常售罄，建议提前预订。旁边的步道免费。",
+    "zh-TW": "沿著海岸行駛的列車和彩色天空膠囊。膠囊只往返尾浦－青沙浦，熱門時段常售完，建議先訂票。旁邊的步道免費。"
+   },
+   "address": "부산 해운대구 달맞이길62번길 13",
+   "lat": 35.1583,
+   "lng": 129.1728,
+   "metro": {
+    "ko": "해운대역 (2호선)",
+    "en": "Haeundae Stn. (Line 2)",
+    "zh-CN": "海云台站（2号线）",
+    "zh-TW": "海雲台站（2號線）"
+   },
+   "klook": 133293
+  },
+  {
+   "id": "b-s3",
+   "area": "haeundae",
+   "emoji": "🌆",
+   "image": "",
+   "nameLocal": "부산엑스더스카이",
+   "mapQ": "부산엑스더스카이",
+   "name": {
+    "ko": "부산 엑스더스카이 전망대",
+    "en": "BUSAN X the SKY Observatory",
+    "zh-CN": "釜山 X the SKY 观景台",
+    "zh-TW": "釜山 X the SKY 觀景台"
+   },
+   "desc": {
+    "ko": "해운대 엘시티 100층 전망대. 해변과 광안대교가 한눈에 보여요. 해 질 무렵을 추천해요.",
+    "en": "Observatory on the 100th floor of LCT tower, looking over the beach and Gwangan Bridge. Best around sunset.",
+    "zh-CN": "位于海云台LCT大厦100层，可俯瞰海滩和广安大桥。推荐日落时分前往。",
+    "zh-TW": "位於海雲台LCT大樓100樓，可俯瞰海灘與廣安大橋。推薦日落時分前往。"
+   },
+   "address": "부산 해운대구 달맞이길 30",
+   "lat": 35.1598,
+   "lng": 129.1699,
+   "metro": {
+    "ko": "해운대역 (2호선)",
+    "en": "Haeundae Stn. (Line 2)",
+    "zh-CN": "海云台站（2号线）",
+    "zh-TW": "海雲台站（2號線）"
+   },
+   "klook": 81280
+  },
+  {
+   "id": "b-s4",
+   "area": "gwangalli",
+   "emoji": "🌉",
+   "image": "",
+   "nameLocal": "광안리해수욕장",
+   "mapQ": "광안리해수욕장",
+   "name": {
+    "ko": "광안리해수욕장 · 드론쇼",
+    "en": "Gwangalli Beach & Drone Show",
+    "zh-CN": "广安里海水浴场 · 无人机秀",
+    "zh-TW": "廣安里海水浴場・無人機秀"
+   },
+   "desc": {
+    "ko": "광안대교 야경 명소. 매주 토요일 밤 무료 드론쇼가 열려요. 10~2월 19시·21시, 3~9월 20시·22시. 비나 강풍이면 취소될 수 있어요.",
+    "en": "The spot for Gwangan Bridge at night. Free drone show every Saturday: 19:00 & 21:00 (Oct–Feb), 20:00 & 22:00 (Mar–Sep). May be cancelled in rain or strong wind.",
+    "zh-CN": "观赏广安大桥夜景的最佳地点。每周六晚有免费无人机秀：10–2月 19:00、21:00；3–9月 20:00、22:00。遇雨或大风可能取消。",
+    "zh-TW": "欣賞廣安大橋夜景的最佳地點。每週六晚上有免費無人機秀：10–2月 19:00、21:00；3–9月 20:00、22:00。遇雨或強風可能取消。"
+   },
+   "address": "부산 수영구 광안해변로 219",
+   "lat": 35.1532,
+   "lng": 129.1187,
+   "metro": {
+    "ko": "광안역 (2호선)",
+    "en": "Gwangan Stn. (Line 2)",
+    "zh-CN": "广安站（2号线）",
+    "zh-TW": "廣安站（2號線）"
+   },
+   "free": true
+  },
+  {
+   "id": "b-s5",
+   "area": "nampo",
+   "emoji": "🗼",
+   "image": "",
+   "nameLocal": "부산타워",
+   "mapQ": "부산타워",
+   "name": {
+    "ko": "용두산공원 · 부산타워",
+    "en": "Yongdusan Park & Busan Tower",
+    "zh-CN": "龙头山公园 · 釜山塔",
+    "zh-TW": "龍頭山公園・釜山塔"
+   },
+   "desc": {
+    "ko": "남포동 한가운데 언덕 위 공원과 전망대. 공원은 무료, 타워는 유료예요.",
+    "en": "Hilltop park and observation tower in the middle of Nampo-dong. The park is free; the tower is ticketed.",
+    "zh-CN": "南浦洞中心小山上的公园和观景塔。公园免费，登塔收费。",
+    "zh-TW": "南浦洞中心小山丘上的公園與觀景塔。公園免費，登塔需購票。"
+   },
+   "address": "부산 중구 용두산길 37-55",
+   "lat": 35.1012,
+   "lng": 129.0324,
+   "metro": {
+    "ko": "남포역 (1호선)",
+    "en": "Nampo Stn. (Line 1)",
+    "zh-CN": "南浦站（1号线）",
+    "zh-TW": "南浦站（1號線）"
+   }
+  },
+  {
+   "id": "b-s6",
+   "area": "more",
+   "emoji": "🎨",
+   "image": "",
+   "nameLocal": "감천문화마을",
+   "mapQ": "감천문화마을",
+   "name": {
+    "ko": "감천문화마을",
+    "en": "Gamcheon Culture Village",
+    "zh-CN": "甘川文化村",
+    "zh-TW": "甘川文化村"
+   },
+   "desc": {
+    "ko": "산비탈에 알록달록한 집이 모인 마을. 주민이 사는 곳이라 조용히 둘러봐 주세요. 언덕과 계단이 많아 편한 신발이 좋아요.",
+    "en": "Colourful houses stacked on a hillside. People live here, so please keep your voice down. Wear comfortable shoes for the hills and stairs.",
+    "zh-CN": "山坡上层层叠叠的彩色房屋。这里有居民生活，请保持安静。坡道和台阶多，建议穿舒适的鞋。",
+    "zh-TW": "山坡上層層疊疊的彩色房屋。這裡有居民生活，請放低音量。坡道和階梯多，建議穿好走的鞋。"
+   },
+   "address": "부산 사하구 감내2로 203",
+   "lat": 35.0974,
+   "lng": 129.0106,
+   "metro": {
+    "ko": "토성역(1호선)에서 마을버스",
+    "en": "Village bus from Toseong Stn. (Line 1)",
+    "zh-CN": "从土城站（1号线）换乘社区小巴",
+    "zh-TW": "從土城站（1號線）轉乘社區小巴"
+   },
+   "free": true
+  },
+  {
+   "id": "b-s7",
+   "area": "more",
+   "emoji": "🛕",
+   "image": "",
+   "nameLocal": "해동용궁사",
+   "mapQ": "해동용궁사",
+   "name": {
+    "ko": "해동용궁사",
+    "en": "Haedong Yonggungsa Temple",
+    "zh-CN": "海东龙宫寺",
+    "zh-TW": "海東龍宮寺"
+   },
+   "desc": {
+    "ko": "바다 바로 옆 바위 위에 지은 절. 오전 일찍 가면 덜 붐벼요.",
+    "en": "A temple built on rocks right beside the sea. Go early in the morning to avoid crowds.",
+    "zh-CN": "建在海边岩石上的寺庙。早上早点去人较少。",
+    "zh-TW": "建在海邊岩石上的寺廟。早上早點去人比較少。"
+   },
+   "address": "부산 기장군 기장읍 용궁길 86",
+   "lat": 35.1885,
+   "lng": 129.2231,
+   "metro": {
+    "ko": "오시리아역(동해선)에서 택시·버스",
+    "en": "Taxi or bus from Osiria Stn. (Donghae Line)",
+    "zh-CN": "从奥西利亚站（东海线）乘出租车或公交",
+    "zh-TW": "從奧西利亞站（東海線）搭計程車或公車"
+   }
+  },
+  {
+   "id": "b-s8",
+   "area": "more",
+   "emoji": "🌊",
+   "image": "",
+   "nameLocal": "흰여울문화마을",
+   "mapQ": "흰여울문화마을",
+   "name": {
+    "ko": "흰여울문화마을",
+    "en": "Huinnyeoul Culture Village",
+    "zh-CN": "白险滩文化村",
+    "zh-TW": "白淺灘文化村"
+   },
+   "desc": {
+    "ko": "영도 절벽 위 흰 골목과 바다 카페. 아래로 절영해안산책로가 이어져요.",
+    "en": "White alleys and sea-view cafés on a Yeongdo cliff, with the Jeoryeong Coastal Walk below.",
+    "zh-CN": "影岛悬崖上的白色小巷和海景咖啡馆，下方连着绝影海岸散步路。",
+    "zh-TW": "影島懸崖上的白色小巷與海景咖啡廳，下方連接絕影海岸散步路。"
+   },
+   "address": "부산 영도구 영선동4가 1043",
+   "lat": 35.0783,
+   "lng": 129.0453,
+   "metro": {
+    "ko": "남포역(1호선)에서 버스·택시",
+    "en": "Bus or taxi from Nampo Stn. (Line 1)",
+    "zh-CN": "从南浦站（1号线）乘公交或出租车",
+    "zh-TW": "從南浦站（1號線）搭公車或計程車"
+   },
+   "free": true
+  }
+ ],
+ "hotels": [
+  {
+   "id": "b-h1",
+   "area": "haeundae",
+   "emoji": "🏨",
+   "image": "",
+   "nameLocal": "파라다이스호텔 부산",
+   "mapQ": "파라다이스호텔 부산",
+   "name": {
+    "ko": "파라다이스 호텔 부산",
+    "en": "Paradise Hotel Busan",
+    "zh-CN": "釜山百乐达斯酒店",
+    "zh-TW": "釜山百樂達斯飯店"
+   },
+   "desc": {
+    "ko": "해운대 해변 바로 앞 5성급. 바다를 보는 야외 온천 수영장이 있어요.",
+    "en": "Five-star hotel right on Haeundae Beach with an outdoor hot-spring pool facing the sea.",
+    "zh-CN": "海云台海滩正前方的五星级酒店，有海景户外温泉泳池。",
+    "zh-TW": "海雲台海灘正前方的五星級飯店，有海景戶外溫泉泳池。"
+   },
+   "address": "부산 해운대구 해운대해변로 296",
+   "lat": 35.1601,
+   "lng": 129.1647,
+   "metro": {
+    "ko": "해운대역 (2호선)",
+    "en": "Haeundae Stn. (Line 2)",
+    "zh-CN": "海云台站（2号线）",
+    "zh-TW": "海雲台站（2號線）"
+   },
+   "tripId": "689014"
+  },
+  {
+   "id": "b-h2",
+   "area": "gwangalli",
+   "emoji": "🏨",
+   "image": "",
+   "nameLocal": "호텔 아쿠아펠리스",
+   "mapQ": "호텔 아쿠아펠리스",
+   "name": {
+    "ko": "호텔 아쿠아펠리스",
+    "en": "Hotel Aqua Palace",
+    "zh-CN": "水宫酒店 Aqua Palace",
+    "zh-TW": "水宮飯店 Aqua Palace"
+   },
+   "desc": {
+    "ko": "광안리 해변 앞 호텔. 바다 전망 객실에서 광안대교 야경이 보여요. 수영장은 별도 요금이고 일부 시설은 공사 중일 수 있어요.",
+    "en": "On Gwangalli Beach; sea-view rooms face Gwangan Bridge. Pool costs extra, and some facilities may be under renovation.",
+    "zh-CN": "位于广安里海滩前，海景房可看广安大桥夜景。泳池另收费，部分设施可能在装修。",
+    "zh-TW": "位於廣安里海灘前，海景房可看廣安大橋夜景。泳池另外收費，部分設施可能整修中。"
+   },
+   "address": "부산 수영구 광안해변로 225",
+   "lat": 35.1541,
+   "lng": 129.1188,
+   "metro": {
+    "ko": "광안역 (2호선)",
+    "en": "Gwangan Stn. (Line 2)",
+    "zh-CN": "广安站（2号线）",
+    "zh-TW": "廣安站（2號線）"
+   },
+   "tripId": "689065"
+  }
+ ],
+ "shops": [
+  {
+   "id": "b-p1",
+   "area": "haeundae",
+   "emoji": "🏬",
+   "image": "",
+   "nameLocal": "신세계백화점 센텀시티점",
+   "mapQ": "신세계백화점 센텀시티점",
+   "name": {
+    "ko": "신세계백화점 센텀시티",
+    "en": "Shinsegae Centum City",
+    "zh-CN": "新世界百货 Centum City店",
+    "zh-TW": "新世界百貨 Centum City店"
+   },
+   "desc": {
+    "ko": "기네스에 오른 초대형 백화점. 찜질방 스파랜드가 함께 있어요. 세금 환급(텍스리펀)을 위해 여권을 챙기세요.",
+    "en": "A Guinness-recognised giant department store with the Spa Land jjimjilbang inside. Bring your passport for tax refunds.",
+    "zh-CN": "获吉尼斯认证的超大型百货，内有汗蒸馆Spa Land。退税请带护照。",
+    "zh-TW": "獲金氏世界紀錄認證的超大型百貨，內有汗蒸幕Spa Land。退稅請帶護照。"
+   },
+   "address": "부산 해운대구 센텀남대로 35",
+   "lat": 35.1688,
+   "lng": 129.1296,
+   "metro": {
+    "ko": "센텀시티역 (2호선)",
+    "en": "Centum City Stn. (Line 2)",
+    "zh-CN": "Centum City站（2号线）",
+    "zh-TW": "Centum City站（2號線）"
+   }
+  },
+  {
+   "id": "b-p2",
+   "area": "gwangalli",
+   "emoji": "🛍️",
+   "image": "",
+   "nameLocal": "밀락더마켓",
+   "mapQ": "밀락더마켓",
+   "name": {
+    "ko": "밀락더마켓",
+    "en": "Millac the Market",
+    "zh-CN": "MILLAC THE MARKET",
+    "zh-TW": "MILLAC THE MARKET"
+   },
+   "desc": {
+    "ko": "광안대교가 보이는 복합 공간. 식당·카페·소품 가게가 모여 있어요.",
+    "en": "Food, cafés and small shops under one roof, with a Gwangan Bridge view.",
+    "zh-CN": "可眺望广安大桥的复合空间，汇集餐厅、咖啡馆和小店。",
+    "zh-TW": "可眺望廣安大橋的複合空間，集合餐廳、咖啡廳與選物小店。"
+   },
+   "address": "부산 수영구 민락수변로17번길 56",
+   "lat": 35.1542,
+   "lng": 129.127,
+   "metro": {
+    "ko": "광안역 (2호선)",
+    "en": "Gwangan Stn. (Line 2)",
+    "zh-CN": "广安站（2号线）",
+    "zh-TW": "廣安站（2號線）"
+   }
+  },
+  {
+   "id": "b-p3",
+   "area": "nampo",
+   "emoji": "🧺",
+   "image": "",
+   "nameLocal": "부산 국제시장",
+   "mapQ": "부산 국제시장",
+   "name": {
+    "ko": "국제시장",
+    "en": "Gukje Market",
+    "zh-CN": "国际市场",
+    "zh-TW": "國際市場"
+   },
+   "desc": {
+    "ko": "옷·주방용품·기념품까지 파는 큰 전통시장. 부평깡통시장과 붙어 있어요. 일요일엔 쉬는 가게가 많아요.",
+    "en": "A large traditional market for clothes, kitchenware and souvenirs, next to Bupyeong Market. Many shops close on Sundays.",
+    "zh-CN": "售卖服装、厨具、纪念品的大型传统市场，紧邻富平罐头市场。周日很多店休息。",
+    "zh-TW": "販售服飾、廚具、紀念品的大型傳統市場，緊鄰富平罐頭市場。週日很多店休息。"
+   },
+   "address": "부산 중구 국제시장2길 55",
+   "lat": 35.1014,
+   "lng": 129.0282,
+   "metro": {
+    "ko": "자갈치역 (1호선)",
+    "en": "Jagalchi Stn. (Line 1)",
+    "zh-CN": "札嘎其站（1号线）",
+    "zh-TW": "札嘎其站（1號線）"
+   }
+  }
+ ]
+}

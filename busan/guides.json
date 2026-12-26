@@ -1,0 +1,299 @@
+{
+ "checked": "2026-12-26",
+ "guides": [
+  {
+   "id": "arrival",
+   "icon": "🛬",
+   "title": {
+    "ko": "입국 전: 전자입국신고",
+    "en": "Before you fly: e-Arrival Card",
+    "zh-CN": "出发前：电子入境卡",
+    "zh-TW": "出發前：電子入境卡"
+   },
+   "sub": {
+    "ko": "무료 · 도착 3일 전부터 작성",
+    "en": "Free · from 3 days before arrival",
+    "zh-CN": "免费 · 抵达前3天起可填",
+    "zh-TW": "免費・抵達前3天起可填"
+   },
+   "items": [
+    {
+     "ko": "⚠️ **2027년 1월 6일까지 시스템 점검 중**이에요. 온라인 대신 비행기 안이나 공항·항구에 도착해서 **종이 입국신고서**를 쓰세요. 일정은 바뀔 수 있어요.",
+     "en": "⚠️ **The online system is down for maintenance until 6 January 2027.** Fill in a **paper arrival card** on the plane or on arrival instead. The date may change.",
+     "zh-CN": "⚠️ **线上系统维护至2027年1月6日。** 请在飞机上或抵达机场、港口后填写 **纸质入境卡**。日期可能变动。",
+     "zh-TW": "⚠️ **線上系統維護至2027年1月6日。** 請在飛機上或抵達機場、港口後填寫 **紙本入境卡**。日期可能變動。",
+     "until": "2027-01-06"
+    },
+    {
+     "ko": "도착 3일 전부터 **e-arrivalcard.go.kr**에서 작성해요. **무료**이니 돈을 요구하는 사이트는 피하세요.",
+     "en": "Fill it in at **e-arrivalcard.go.kr** within 3 days before arrival. It is **free** — avoid sites that ask for money.",
+     "zh-CN": "抵达前3天内在 **e-arrivalcard.go.kr** 填写。**完全免费**，要求付款的网站请勿使用。",
+     "zh-TW": "抵達前3天內在 **e-arrivalcard.go.kr** 填寫。**完全免費**，要求付款的網站請勿使用。"
+    },
+    {
+     "ko": "유효한 **K-ETA**가 있으면 작성하지 않아도 돼요.",
+     "en": "You can skip it if you hold a valid **K-ETA**.",
+     "zh-CN": "持有有效 **K-ETA** 者无需填写。",
+     "zh-TW": "持有有效 **K-ETA** 者不需填寫。"
+    },
+    {
+     "ko": "비자와 K-ETA 필요 여부는 **국적마다 다르고 바뀔 수 있어요**. 출발 전에 k-eta.go.kr이나 한국 대사관에서 확인하세요.",
+     "en": "Visa and K-ETA rules **depend on nationality and can change**. Check k-eta.go.kr or a Korean embassy before you go.",
+     "zh-CN": "是否需要签证或K-ETA **因国籍而异，且可能变动**。出发前请在 k-eta.go.kr 或韩国使领馆确认。",
+     "zh-TW": "是否需要簽證或K-ETA **因國籍而異，且可能變動**。出發前請至 k-eta.go.kr 或韓國駐外館處確認。"
+    }
+   ],
+   "links": [
+    {
+     "label": {
+      "ko": "공식 사이트 열기",
+      "en": "Open official site",
+      "zh-CN": "打开官方网站",
+      "zh-TW": "開啟官方網站"
+     },
+     "url": "https://www.e-arrivalcard.go.kr/"
+    }
+   ]
+  },
+  {
+   "id": "maps",
+   "icon": "🗺️",
+   "title": {
+    "ko": "지도: 네이버지도·카카오맵",
+    "en": "Maps: Naver Map & KakaoMap",
+    "zh-CN": "地图：Naver Map 和 KakaoMap",
+    "zh-TW": "地圖：Naver Map 和 KakaoMap"
+   },
+   "sub": {
+    "ko": "구글맵은 도보 길찾기가 안 돼요",
+    "en": "Google Maps has no walking directions here",
+    "zh-CN": "谷歌地图无法步行导航",
+    "zh-TW": "Google地圖無法步行導航"
+   },
+   "items": [
+    {
+     "ko": "**네이버지도**를 먼저 설치하세요. 설정에서 영어·중국어·일본어로 바꿀 수 있어요.",
+     "en": "Install **Naver Map** first. You can switch it to English, Chinese or Japanese in settings.",
+     "zh-CN": "请先安装 **Naver Map**，可在设置中切换为中文、英文或日文。",
+     "zh-TW": "請先安裝 **Naver Map**，可在設定中切換為中文、英文或日文。"
+    },
+    {
+     "ko": "**카카오맵**은 예비로 좋아요.",
+     "en": "**KakaoMap** is a good backup.",
+     "zh-CN": "**KakaoMap** 可作备用。",
+     "zh-TW": "**KakaoMap** 可作備用。"
+    },
+    {
+     "ko": "**구글맵**은 장소 검색과 대중교통은 되지만, 2026년 11월 말 확인 기준 도보·운전 길찾기는 안 돼요.",
+     "en": "**Google Maps** shows places and public transport, but walking and driving directions were still not working as of late November 2026.",
+     "zh-CN": "**谷歌地图** 可查地点和公共交通，但截至2026年11月底仍不能步行或驾车导航。",
+     "zh-TW": "**Google地圖** 可查地點和大眾運輸，但截至2026年11月底仍無法步行或開車導航。"
+    },
+    {
+     "ko": "검색이 안 되면 이 앱의 **한국어 이름·주소**를 복사해 붙여넣으세요.",
+     "en": "If a search fails, copy the **Korean name or address** from this app and paste it in.",
+     "zh-CN": "搜不到时，复制本应用中的 **韩文名称或地址** 粘贴搜索。",
+     "zh-TW": "搜尋不到時，複製本網站的 **韓文名稱或地址** 貼上搜尋。"
+    }
+   ]
+  },
+  {
+   "id": "transit",
+   "icon": "🚇",
+   "title": {
+    "ko": "지하철·버스: 티머니",
+    "en": "Metro & bus: T-money",
+    "zh-CN": "地铁·公交：T-money",
+    "zh-TW": "地鐵・公車：T-money"
+   },
+   "sub": {
+    "ko": "2027년부터 버스는 현금 불가",
+    "en": "No cash on buses from 2027",
+    "zh-CN": "2027年起公交不收现金",
+    "zh-TW": "2027年起公車不收現金"
+   },
+   "items": [
+    {
+     "ko": "**티머니** 같은 교통카드는 편의점(CU·GS25·세븐일레븐 등)에서 사요. 버스와 지하철에 모두 쓰고 환승 할인도 돼요.",
+     "en": "Buy a **T-money** transit card at convenience stores (CU, GS25, 7-Eleven). It works on buses and the metro, with transfer discounts.",
+     "zh-CN": "在便利店（CU、GS25、7-Eleven等）购买 **T-money** 交通卡，公交地铁通用，并享换乘优惠。",
+     "zh-TW": "在便利商店（CU、GS25、7-Eleven等）購買 **T-money** 交通卡，公車地鐵通用，並享轉乘優惠。"
+    },
+    {
+     "ko": "충전은 **원화 현금**을 준비하세요. 해외 카드로는 보통 충전이 안 돼요.",
+     "en": "Bring **Korean won in cash** to top up. Foreign cards usually don’t work for this.",
+     "zh-CN": "充值请准备 **韩元现金**，境外卡通常不能充值。",
+     "zh-TW": "加值請準備 **韓元現金**，海外卡通常無法加值。"
+    },
+    {
+     "ko": "**버스: 2027년 1월 1일부터 현금을 받지 않아요.** 교통카드를 쓰거나, 버스 안 제로페이 QR을 알리페이·위챗페이 등으로 찍어 결제해요(1인 1,700원, 환승 할인 없음). 결제 화면을 기사님께 보여주세요.",
+     "en": "**Buses stop taking cash on 1 January 2027.** Use a transit card, or scan the Zeropay QR on board with Alipay, WeChat Pay or another partner app (₩1,700 per person, no transfer discount) and show the driver the payment screen.",
+     "zh-CN": "**公交车自2027年1月1日起不收现金。** 请用交通卡，或用支付宝、微信支付等扫描车内Zeropay二维码付款（每人1,700韩元，无换乘优惠），并向司机出示付款页面。",
+     "zh-TW": "**公車自2027年1月1日起不收現金。** 請用交通卡，或用支付寶、微信支付等合作App掃描車內Zeropay QR Code付款（每人1,700韓元，無轉乘優惠），並向司機出示付款畫面。"
+    },
+    {
+     "ko": "**지하철 1회권**: 역 발매기에서 해외 Visa·Mastercard·JCB와 알리페이·위챗페이를 쓸 수 있어요(2026년 10월부터). 1호선 동매–다대포해수욕장 구간과 4호선은 12월부터 순차 적용이라 현금도 챙기면 안전해요.",
+     "en": "**Single metro tickets**: station machines accept foreign Visa, Mastercard, JCB, Alipay and WeChat Pay (since October 2026). Line 4 and Dongmae–Dadaepo Beach on Line 1 were scheduled for December, so carry some cash there.",
+     "zh-CN": "**地铁单程票**：车站售票机自2026年10月起支持境外Visa、Mastercard、JCB及支付宝、微信支付。4号线和1号线东梅—多大浦海水浴场段计划12月起开通，建议备些现金。",
+     "zh-TW": "**地鐵單程票**：車站售票機自2026年10月起支援海外Visa、Mastercard、JCB及支付寶、微信支付。4號線與1號線東梅－多大浦海水浴場段預定12月起開放，建議備些現金。"
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "icon": "💳",
+   "title": {
+    "ko": "결제: 해외 카드·간편결제",
+    "en": "Paying: cards & mobile wallets",
+    "zh-CN": "付款：境外卡·移动支付",
+    "zh-TW": "付款：海外卡・行動支付"
+   },
+   "sub": {
+    "ko": "카드가 기본, 현금은 조금만",
+    "en": "Cards first, a little cash",
+    "zh-CN": "以刷卡为主，备少量现金",
+    "zh-TW": "以刷卡為主，備少量現金"
+   },
+   "items": [
+    {
+     "ko": "백화점·프랜차이즈·대부분 식당은 해외 **Visa·Mastercard**를 받아요. 거절될 때를 대비해 카드를 2장 챙기세요.",
+     "en": "Department stores, chains and most restaurants take foreign **Visa and Mastercard**. Carry a second card in case one is declined.",
+     "zh-CN": "百货、连锁店和大多数餐厅可刷境外 **Visa、Mastercard**。建议带两张卡，以防刷卡失败。",
+     "zh-TW": "百貨、連鎖店和大多數餐廳可刷海外 **Visa、Mastercard**。建議帶兩張卡，以防刷卡失敗。"
+    },
+    {
+     "ko": "**알리페이·위챗페이**는 편의점·올리브영·면세점·백화점에서 잘 돼요. 작은 식당은 안 될 수 있어요.",
+     "en": "**Alipay and WeChat Pay** work well at convenience stores, Olive Young, duty-free and department stores, less so at small restaurants.",
+     "zh-CN": "**支付宝、微信支付** 在便利店、Olive Young、免税店、百货很方便，小餐馆可能不支持。",
+     "zh-TW": "**支付寶、微信支付** 在便利商店、Olive Young、免稅店、百貨很方便，小餐館可能不支援。"
+    },
+    {
+     "ko": "**현금 3~5만 원**은 교통카드 충전과 시장·노점용으로 준비하세요.",
+     "en": "Keep **₩30,000–50,000 in cash** for transit top-ups, markets and street stalls.",
+     "zh-CN": "准备 **3–5万韩元现金**，用于交通卡充值、市场和路边摊。",
+     "zh-TW": "準備 **3–5萬韓元現金**，用於交通卡加值、市場和路邊攤。"
+    },
+    {
+     "ko": "카드 단말기가 통화를 물으면 **원화(KRW)**를 고르세요. 자국 통화는 수수료가 더 붙을 수 있어요.",
+     "en": "If the terminal asks which currency, choose **KRW**. Your home currency can add extra fees.",
+     "zh-CN": "刷卡机询问币种时请选 **韩元（KRW）**，选本国货币可能多收手续费。",
+     "zh-TW": "刷卡機詢問幣別時請選 **韓元（KRW）**，選本國貨幣可能多收手續費。"
+    }
+   ]
+  },
+  {
+   "id": "taxi",
+   "icon": "🚕",
+   "title": {
+    "ko": "택시 앱: k.ride·우버",
+    "en": "Taxi apps: k.ride & Uber",
+    "zh-CN": "打车软件：k.ride 和 Uber",
+    "zh-TW": "叫車App：k.ride 和 Uber"
+   },
+   "sub": {
+    "ko": "한국 번호 없이 해외 카드로",
+    "en": "No Korean number needed",
+    "zh-CN": "无需韩国手机号",
+    "zh-TW": "不需韓國手機號碼"
+   },
+   "items": [
+    {
+     "ko": "**k.ride**: 카카오모빌리티의 외국인용 앱. 구글·애플·이메일로 가입하고 해외 카드를 등록해요. 영어·중국어·일본어 지원.",
+     "en": "**k.ride**: Kakao Mobility’s app for visitors. Sign up with Google, Apple or email and add a foreign card. English, Chinese and Japanese.",
+     "zh-CN": "**k.ride**：Kakao Mobility 面向外国游客的应用，可用谷歌、苹果或邮箱注册并绑定境外卡，支持中英日文。",
+     "zh-TW": "**k.ride**：Kakao Mobility 為外國旅客推出的App，可用Google、Apple或電子郵件註冊並綁定海外卡，支援中英日文。"
+    },
+    {
+     "ko": "**우버**: 쓰던 계정 그대로 부산에서 일반 택시를 불러요.",
+     "en": "**Uber**: your usual account works in Busan and calls licensed taxis.",
+     "zh-CN": "**Uber**：原有账号可直接在釜山使用，叫到的是正规出租车。",
+     "zh-TW": "**Uber**：原有帳號可直接在釜山使用，叫到的是合法計程車。"
+    },
+    {
+     "ko": "**카카오T**는 문자 인증과 해외 카드 등록이 안 될 때가 있어요.",
+     "en": "**Kakao T** can fail at SMS verification or when adding a foreign card.",
+     "zh-CN": "**Kakao T** 有时会卡在短信验证或绑定境外卡。",
+     "zh-TW": "**Kakao T** 有時會卡在簡訊驗證或綁定海外卡。"
+    },
+    {
+     "ko": "길에서 잡을 땐 장소 화면의 **「기사님께 보여주기」**로 한국어 주소를 크게 띄우세요.",
+     "en": "Hailing on the street? Tap **“Show to driver”** on any place to display the Korean address in large text.",
+     "zh-CN": "路边拦车时，在地点页面点 **“给司机看”**，即可放大显示韩文地址。",
+     "zh-TW": "路邊攔車時，在地點頁面點 **「給司機看」**，即可放大顯示韓文地址。"
+    }
+   ]
+  },
+  {
+   "id": "pass",
+   "icon": "🎫",
+   "title": {
+    "ko": "비짓부산패스",
+    "en": "Visit Busan Pass",
+    "zh-CN": "釜山通行证 Visit Busan Pass",
+    "zh-TW": "釜山通行證 Visit Busan Pass"
+   },
+   "sub": {
+    "ko": "외국인 전용 관광지 패스",
+    "en": "Attraction pass for foreign visitors",
+    "zh-CN": "外国游客专用景点通票",
+    "zh-TW": "外國旅客專用景點通票"
+   },
+   "items": [
+    {
+     "ko": "**24시간 55,000원 / 48시간 85,000원 / BIG3 45,000원 / BIG5 65,000원** (2026년 기준). 외국인만 살 수 있어요.",
+     "en": "**24H ₩55,000 / 48H ₩85,000 / BIG3 ₩45,000 / BIG5 ₩65,000** (2026 prices). Foreign visitors only.",
+     "zh-CN": "**24小时 55,000韩元 / 48小时 85,000韩元 / BIG3 45,000韩元 / BIG5 65,000韩元**（2026年价格），仅限外国人购买。",
+     "zh-TW": "**24小時 55,000韓元／48小時 85,000韓元／BIG3 45,000韓元／BIG5 65,000韓元**（2026年價格），僅限外國人購買。"
+    },
+    {
+     "ko": "엑스더스카이·스파랜드·부산타워 등 유료 관광지를 하루에 여러 곳 갈 때 이득이에요. 해변과 마을 위주라면 필요 없어요.",
+     "en": "Worth it if you’ll visit several paid sights in a day, such as X the Sky, Spa Land and Busan Tower. Skip it if you mostly plan beaches and villages.",
+     "zh-CN": "一天内去多个收费景点（X the SKY、Spa Land、釜山塔等）才划算；若以海滩和文化村为主则不必买。",
+     "zh-TW": "一天內去多個收費景點（X the SKY、Spa Land、釜山塔等）才划算；若以海灘和文化村為主則不必買。"
+    },
+    {
+     "ko": "시간은 **첫 관광지에 입장할 때**부터 재요. **실물 카드**는 충전하면 교통카드로도 쓸 수 있어요.",
+     "en": "The clock starts at **your first attraction**. The **physical card** also works as a transit card once topped up.",
+     "zh-CN": "从 **进入第一个景点** 时开始计时。**实体卡** 充值后还可当交通卡使用。",
+     "zh-TW": "從 **進入第一個景點** 時開始計時。**實體卡** 加值後還可當交通卡使用。"
+    }
+   ],
+   "klook": 81576
+  },
+  {
+   "id": "help",
+   "icon": "🆘",
+   "title": {
+    "ko": "도움이 필요할 때",
+    "en": "If you need help",
+    "zh-CN": "需要帮助时",
+    "zh-TW": "需要協助時"
+   },
+   "sub": {
+    "ko": "경찰 112 · 구급 119 · 관광 1330",
+    "en": "Police 112 · Ambulance 119 · Travel 1330",
+    "zh-CN": "报警112 · 急救119 · 旅游1330",
+    "zh-TW": "報警112・救護119・旅遊1330"
+   },
+   "items": [
+    {
+     "ko": "**1330** 관광통역안내: 길·통역·불편 신고를 외국어로 도와줘요.",
+     "en": "**1330** Korea Travel Hotline: directions, interpreting and complaints in foreign languages.",
+     "zh-CN": "**1330** 韩国旅游咨询热线：提供外语问路、翻译和投诉协助。",
+     "zh-TW": "**1330** 韓國旅遊諮詢熱線：提供外語問路、翻譯與申訴協助。"
+    },
+    {
+     "ko": "**112** 경찰, **119** 구급·화재.",
+     "en": "**112** police, **119** ambulance and fire.",
+     "zh-CN": "**112** 报警，**119** 急救和火警。",
+     "zh-TW": "**112** 報警，**119** 救護與火警。"
+    }
+   ],
+   "tel": [
+    "1330",
+    "112",
+    "119"
+   ]
+  }
+ ]
+}
