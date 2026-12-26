@@ -10,7 +10,7 @@ window.PM_I18N = {
     // home banner · lists
     '처음 오세요? 입국카드·결제 준비!': 'First time in China? Arrival card & payments', '출발 전에 끝내두면 도착해서 편해요': 'Sort these out before you fly and arrival is easy',
     '보기 ›': 'View ›', '✕ 다시 보지 않기': '✕ Don\'t show again', '맛집 화면 안내 다시 보이기': 'Show the tips banner again',
-    '🏨 전체': '🏨 All', '💎 럭셔리 5성급': '💎 Luxury 5-star', '👍 가성비 5성급': '👍 Great-value 5-star', '💰 가성비 호텔': '💰 Budget-friendly',
+    '🏨 전체': '🏨 All', '💎 럭셔리 5성급': '💎 Luxury 5-star', '👍 가성비 5성급': '👍 Great-value 5-star', '💰 가성비 호텔': '💰 Budget-friendly', '👨‍👩‍👧‍👦 대가족 레지던스': '👨‍👩‍👧‍👦 Family residences',
     '🏨 호텔': '🏨 Hotel', '🛍️ 전체': '🛍️ All',
     '🛍️ 상하이에서 살 만한 것들을 추천해요. 구매·배달 문의는 준비 중이에요.': '🛍️ Things worth buying in Shanghai.',
     '조건에 맞는 항목이 없어요': 'Nothing matches', '조건에 맞는 장소가 없어요': 'No places match', '등록된 장소가 없어요': 'No places yet',
@@ -119,6 +119,7 @@ window.PM_I18N = {
     [/^(\d)성급 호텔 · 럭셔리 5성급$/, '$1-star · luxury'],
     [/^(\d)성급 호텔 · 가성비 5성급$/, '$1-star · great value'],
     [/^(\d)성급 호텔 · 가성비 호텔$/, '$1-star · budget-friendly'],
+    [/^(\d)성급 레지던스 · 대가족 레지던스$/, '$1-star serviced apartments · for families'],
     [/^(\d)성급 호텔$/, '$1-star hotel'],
     [/^🔎 "(.*)" 통합 검색 · (\d+)곳$/, '🔎 "$1" · $2 results'],
     [/^동선에 담았어요 \((\d+)곳\)$/, 'Added to route ($1)'],

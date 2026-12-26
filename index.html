@@ -458,7 +458,7 @@
   <button type="button" class="install-close" id="installClose" aria-label="닫기">✕</button>
 </div>
 
-<script src="i18n-en.js?v=3"></script>
+<script src="i18n-en.js?v=4"></script>
 <script>
 (function () {
   'use strict';
@@ -473,7 +473,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '25'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '26'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -817,7 +817,7 @@
     $(containerId).innerHTML = passBanner(type) + (items.length ? items.map(function (p) { return card(type, p); }).join('') : '<div class="empty">' + (state.keyword || state.nearby || state.shopCat ? (type === 'shop' ? '조건에 맞는 항목이 없어요' : '조건에 맞는 장소가 없어요') : (type === 'shop' ? '쇼핑 추천을 준비 중이에요. 곧 올릴게요!' : '등록된 장소가 없어요')) + '</div>');
   }
   // 호텔 등급: 럭셔리 5성급 / 가성비 5성급 / 가성비 호텔
-  var HOTEL_TIERS = [{ id: '', label: '🏨 전체' }, { id: 'lux5', label: '💎 럭셔리 5성급' }, { id: 'value5', label: '👍 가성비 5성급' }, { id: 'value', label: '💰 가성비 호텔' }];
+  var HOTEL_TIERS = [{ id: '', label: '🏨 전체' }, { id: 'lux5', label: '💎 럭셔리 5성급' }, { id: 'value5', label: '👍 가성비 5성급' }, { id: 'value', label: '💰 가성비 호텔' }, { id: 'family', label: '👨‍👩‍👧‍👦 대가족 레지던스' }];
   function tierLabel(p) { var t = HOTEL_TIERS.find(function (x) { return x.id && x.id === p.tier; }); return t ? t.label : '🏨 호텔'; }
   function renderHotelTiers() {
     $('hotelTiers').innerHTML = HOTEL_TIERS.filter(function (t) { return !t.id || state.places.hotel.some(function (p) { return p.tier === t.id; }); })
@@ -1054,7 +1054,7 @@
       ? '<div class="pcar"><div class="pcar-track" id="pcarTrack">' + pics.map(function (ph, i) { return '<img class="pcar-img" data-pi="' + i + '" ' + (i > 1 ? 'loading="lazy" ' : '') + 'src="' + esc(ph.src) + '" alt="' + esc(ph.cap || '사진 ' + (i + 1)) + '">'; }).join('') + '</div><div class="pcar-n" id="pcarN">1 / ' + pics.length + '</div><div class="pcar-dots" id="pcarDots">' + pics.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></div>'
       : (p.image ? '<img class="modal-photo" id="modalPhoto" src="' + esc(safeUrl(p.image)) + '" alt="">' : '<div class="modal-emoji">' + esc(p.emoji || defEmoji(type, p)) + '</div>');
     var rows = '';
-    if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + '성급 호텔' : '호텔') + (p.tier ? ' · ' + esc(tierLabel(p).replace(/^\S+\s/, '')) : '') + '</div>';
+    if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + (p.tier === 'family' ? '성급 레지던스' : '성급 호텔') : '호텔') + (p.tier ? ' · ' + esc(tierLabel(p).replace(/^\S+\s/, '')) : '') + '</div>';
     if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
     if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phoneNote ? ' <span style="font-size:12px;color:#888">(' + esc(p.phoneNote) + ')</span>' : '') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
     if (type === 'rest' && p.branches && p.branches.length > 1) rows += '<div class="chain-row">🔗 <span><b>체인점</b> · 상하이에 <b>' + p.branches.length + '곳</b></span><button type="button" data-act="branches">내 근처 지점 보기</button></div>';
