@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; background: #fff; color: #222; overscroll-behavior: none; }
-  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: #1B2D5B; color: #fff; padding: 8px 10px 6px; }
+  .top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: #1B2D5B; color: #fff; padding: calc(8px + env(safe-area-inset-top)) 10px 6px; }
   .row1 { display: flex; align-items: center; gap: 8px; }
   .row1 a { color: #fff; text-decoration: none; background: rgba(255,255,255,.18); border-radius: 18px; padding: 6px 12px; font-size: 13px; white-space: nowrap; }
   .row1 .kb { flex: none; border: 2px solid rgba(255,255,255,.7); background: transparent; color: #fff; border-radius: 18px; padding: 5px 11px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -17,7 +17,7 @@
   .regs::-webkit-scrollbar { display: none; }
   .reg { flex: none; border: 0; border-radius: 16px; background: #fff; color: #1B2D5B; font-size: 13px; font-weight: 700; padding: 6px 12px; cursor: pointer; font-family: inherit; white-space: nowrap; }
   .reg.on { background: #C9A84C; }
-  .row1 input { flex: 1; min-width: 0; border: 0; border-radius: 18px; padding: 8px 12px; font-size: 14px; outline: none; font-family: inherit; }
+  .row1 input { flex: 1; min-width: 0; border: 0; border-radius: 18px; padding: 8px 12px; font-size: 16px; outline: none; font-family: inherit; }
   .chips { display: flex; gap: 5px; overflow-x: auto; padding: 7px 0 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; min-width: 26px; height: 24px; border-radius: 13px; border: 2px solid transparent; font-size: 12px; font-weight: 800; padding: 0 8px; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; }
@@ -73,6 +73,7 @@
   #pick { position: fixed; left: 10px; right: 10px; z-index: 12; background: #FFD400; color: #222; border-radius: 12px; padding: 9px 12px; font-size: 14px; font-weight: 700; display: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
   #pick button { float: right; border: 0; background: rgba(0,0,0,.15); border-radius: 10px; padding: 2px 9px; font-weight: 700; cursor: pointer; font-family: inherit; }
   #res { position: fixed; top: 120px; left: 10px; right: 10px; z-index: 15; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.25); max-height: 48vh; overflow: auto; display: none; }
+  #res .rh { padding: 8px 14px 4px; font-size: 12px; color: #888; font-weight: 700; }
   #res button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eee; background: #fff; padding: 10px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
   #res small { color: #888; margin-left: 6px; }
 </style>
@@ -312,17 +313,31 @@ REG.forEach(function (r, i) {
 });
 // search
 var q = document.getElementById('q'), res = document.getElementById('res');
-q.addEventListener('input', function () {
-  var v = q.value.trim().toLowerCase(); res.innerHTML = '';
-  if (!v) { res.style.display = 'none'; return; }
-  var hit = D.stations.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) { return (o.s.zh + ' ' + o.s.en + ' ' + o.s.ko).toLowerCase().indexOf(v) > -1; }).slice(0, 12);
-  if (!hit.length) { res.innerHTML = SWEN ? '<button disabled>No results</button>' : '<button disabled>검색 결과가 없어요</button>'; res.style.display = 'block'; return; }
-  hit.forEach(function (o) { var b = document.createElement('button'); b.textContent = o.s.zh + ' · ' + o.s.en; if (o.s.ko) { var m = document.createElement('small'); m.textContent = o.s.ko; b.appendChild(m); } b.addEventListener('click', function () { res.style.display = 'none'; q.blur(); center(X(o.s), Y(o.s), 160); show(o.i); }); res.appendChild(b); });
+// 한국어·영어로 많이 찾는 곳 → 가까운 역 (와이탄 → 南京东路 등)
+var ALIAS = { '와이탄': '南京东路', 'bund': '南京东路', '외탄': '南京东路', '디즈니': '迪士尼', 'disney': '迪士尼', '푸동공항': '浦东1号2号航站楼', '포동공항': '浦东1号2号航站楼', '훙차오공항': '虹桥2号航站楼', '홍차오공항': '虹桥2号航站楼', '훙차오역': '虹桥火车站', '홍차오역': '虹桥火车站', '동방명주': '陆家嘴', '신천지': '新天地', '예원': '豫园', '정안사': '静安寺', '우캉맨션': '交通大学', '티엔즈팡': '打浦桥', '톈쯔팡': '打浦桥' };
+var POP = ['人民广场', '南京东路', '陆家嘴', '豫园', '新天地', '静安寺', '徐家汇', '打浦桥', '虹桥火车站', '浦东1号2号航站楼', '迪士尼'];
+function posRes() { var t = document.querySelector('.top'); res.style.top = (t.getBoundingClientRect().bottom + 4) + 'px'; }
+function addBtn(i, extra) { var o = D.stations[i]; var b = document.createElement('button'); b.textContent = o.zh + ' · ' + o.en; var m = document.createElement('small'); m.textContent = (extra ? extra + ' · ' : '') + (o.ko || ''); if (m.textContent) b.appendChild(m); b.addEventListener('click', function () { res.style.display = 'none'; q.blur(); center(X(o), Y(o), 160); show(i); }); res.appendChild(b); }
+function idx(zh) { for (var i = 0; i < D.stations.length; i++) if (D.stations[i].zh === zh) return i; return -1; }
+function runSearch() {
+  posRes(); var v = q.value.trim().toLowerCase(); res.innerHTML = '';
+  if (!v) {   // 빈 칸이면 자주 찾는 역 보여주기
+    var h = document.createElement('div'); h.className = 'rh'; h.textContent = SWEN ? 'Popular stations' : '자주 찾는 역 · 한글·영어·중국어로 검색돼요'; res.appendChild(h);
+    POP.forEach(function (zh) { var i = idx(zh); if (i > -1) addBtn(i); }); res.style.display = 'block'; return;
+  }
+  var seen = {}, n = 0;
+  Object.keys(ALIAS).forEach(function (k) { if (k.toLowerCase().indexOf(v) > -1 || (v.length > 1 && v.indexOf(k.toLowerCase()) > -1)) { var i = idx(ALIAS[k]); if (i > -1 && !seen[i]) { seen[i] = 1; n++; addBtn(i, (SWEN ? 'nearest to ' : '가까운 역: ') + k); } } });
+  D.stations.forEach(function (o, i) { if (n >= 15 || seen[i]) return; if ((o.zh + ' ' + o.en + ' ' + (o.ko || '')).toLowerCase().replace(/\s+/g, '').indexOf(v.replace(/\s+/g, '')) > -1) { seen[i] = 1; n++; addBtn(i); } });
+  if (!n) res.innerHTML = SWEN ? '<button disabled>No results</button>' : '<button disabled>검색 결과가 없어요 · 역 이름을 한글·중국어·영어로 넣어 보세요</button>';
   res.style.display = 'block';
-});
+}
+q.addEventListener('input', runSearch);
+q.addEventListener('focus', runSearch);
+q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var f = res.querySelector('button:not([disabled])'); if (f) f.click(); } if (e.key === 'Escape') { res.style.display = 'none'; q.blur(); } });
+document.getElementById('wrap').addEventListener('pointerdown', function () { if (res.style.display === 'block') { res.style.display = 'none'; q.blur(); } });
 window.addEventListener('resize', apply);
 // 시작: 도심
-var topH = document.querySelector('.top').offsetHeight; res.style.top = (topH + 4) + 'px';
+posRes(); window.addEventListener('resize', posRes);
 applyKo(); home(); window.__map = { pickRoute: function (a, b) { show(D.stations.findIndex(function (s) { return s.zh === a; })); showRoute(a, b); }, vb: vb, show: show, fit: function () { fit(bounds()); }, home: home, center: center };
 })();
 
