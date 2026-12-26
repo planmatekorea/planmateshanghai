@@ -371,6 +371,7 @@
     .promo-row code { flex: 1; background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 15px; font-weight: 800; letter-spacing: .5px; color: #1B2D5B; }
     .promo-copy { border: 0; background: #1B2D5B; color: #fff; border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }
     .promo-until { font-size: 11.5px; color: #8A6A30; margin-top: 4px; }
+    .trip-btn { background: #287DFA !important; color: #fff !important; }
   </style>
 </head>
 <body>
@@ -475,10 +476,12 @@
     CAFE_URL: '',                                    // 네이버 카페 주소(선택). 채우면 상세 화면에 "카페에서 더 보기" 버튼이 생깁니다
     SUPABASE_URL: '',                                // 줄서기 실시간: Supabase 프로젝트 주소 (https://xxxx.supabase.co)
     SUPABASE_KEY: '',                                // 줄서기 실시간: Supabase publishable(anon) 키 — 공개돼도 되는 키
+    TRIP_AID: '',   // 트립닷컴 제휴 Allianceid (승인 후 입력)
+    TRIP_SID: '',   // 트립닷컴 제휴 SID
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '29'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '31'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -1004,6 +1007,11 @@
     var t = /^img\/(?!t\/)/.test(src) ? 'img/t/' + src.slice(4) : src;
     return '<img src="' + esc(t) + '" alt="" loading="lazy" decoding="async"' + (t !== src ? ' data-full="' + esc(src) + '" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute(\'data-full\')}"' : '') + '>';
   }
+  function tripUrl(id) {   // 트립닷컴 호텔 페이지 (제휴 코드가 있으면 붙여요)
+    var u = 'https://' + (EN ? 'www' : 'kr') + '.trip.com/hotels/detail/?hotelId=' + encodeURIComponent(id);
+    if (CONFIG.TRIP_AID && CONFIG.TRIP_SID) u += '&Allianceid=' + encodeURIComponent(CONFIG.TRIP_AID) + '&SID=' + encodeURIComponent(CONFIG.TRIP_SID) + '&trip_sub1=planmate';
+    return u;
+  }
   function fmtKm(d) { return d < 1 ? Math.round(d * 1000 / 10) * 10 + 'm' : d.toFixed(1) + 'km'; }
   function distLine(p) {
     if (p.branches && p.branches.length > 1 && p._b >= 0) return '<div class="distance br-go" role="button">📍 가까운 지점 <b>' + esc(brLabel(p.branches[p._b])) + '</b> · ' + fmtKm(p._d) + ' <span class="br-go-more">지점 ' + p.branches.length + '곳 보기 ›</span></div>';
@@ -1079,8 +1087,9 @@
     else if (type === 'rest' && canQueue(p)) buttons += '<button class="book-btn" data-act="queue">🕒 줄서기 대행 요청하기 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button>';
     else if (type !== 'sight' && !p.klook) buttons += '<button class="book-btn" disabled>예약 문의하기는 준비중이에요</button>';
     if (p.promo && p.promo.code && (!p.promo.until || new Date().toISOString().slice(0, 10) <= p.promo.until)) buttons += '<div class="promo-box">🎁 ' + esc(EN ? (p.promo.textEn || p.promo.text) : p.promo.text) + '<div class="promo-row"><code>' + esc(p.promo.code) + '</code><button type="button" class="promo-copy" data-code="' + esc(p.promo.code) + '">' + (EN ? 'Copy' : '복사') + '</button></div>' + (p.promo.until ? '<div class="promo-until">' + (EN ? 'Until ' : '') + esc(p.promo.until.slice(5).replace('-', '/')) + (EN ? '' : '까지') + '</div>' : '') + '</div>';
-    [].concat(p.klook || []).forEach(function (k, i) { if (!k || !safeUrl(k.url)) return; buttons += ('<a class="book-btn klook-btn" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored">' + (type === 'hotel' ? '🏨 클룩에서 ' + esc(k.label || '가격 보기') : '🎟️ 클룩 예약 · ' + esc(k.label || '입장권')) + '</a><div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>').replace(/<div class="ad-note">[^<]*<\/div>/, function (m) { return i === [].concat(p.klook).length - 1 ? m : ''; }); });
-    if (p.photosUrl && /^https:\/\//.test(p.photosUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(EN ? p.photosUrl.replace('//kr.trip.com', '//www.trip.com') : p.photosUrl) + '" target="_blank" rel="noopener">📷 ' + (EN ? 'See real room photos (Trip.com)' : '실제 객실 사진 보기 (트립닷컴)') + '</a>';
+    [].concat(p.klook || []).forEach(function (k, i) { if (!k || !safeUrl(k.url)) return; buttons += ('<a class="book-btn klook-btn" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored">' + (type === 'hotel' ? '🏨 클룩에서 ' + esc(k.label || '가격 보기') : '🎟️ 클룩 예약 · ' + esc(k.label || '입장권')) + '</a>'); });
+    if (p.tripId) buttons += '<a class="book-btn klook-btn trip-btn" href="' + esc(tripUrl(p.tripId)) + '" target="_blank" rel="noopener sponsored">🏨 ' + (EN ? 'Prices & real photos on Trip.com' : '트립닷컴에서 가격·실제 사진 보기') + '</a>';
+    if ([].concat(p.klook || []).length || p.tripId) buttons += '<div class="ad-note">이 링크로 예약하면 플랜메이트가 수수료를 받아요. 가격은 똑같아요.</div>';
     var blogUrl = (p.link && p.link.url) || p.blog || '';
     if (/^https:\/\//.test(blogUrl)) buttons += '<a class="book-btn blog-btn" href="' + esc(blogUrl) + '" target="_blank" rel="noopener">📝 ' + esc((p.link && p.link.label) || '블로그 후기 보기') + '</a><div class="blog-hint">메뉴·가격·방문 팁 등 자세한 이야기는 블로그 후기에서 볼 수 있어요</div>';
     if (CONFIG.CAFE_URL) buttons += '<button class="book-btn secondary" data-act="cafe">카페에서 후기 더 보기</button>';

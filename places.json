@@ -2201,7 +2201,8 @@
    "klook": {
     "url": "https://www.klook.com/ko/hotels/detail/377081-w-shanghai--the-bund/?aid=149333",
     "label": "가격 보기"
-   }
+   },
+   "tripId": "7270168"
   },
   {
    "desc": "상하이 푸동 야경 탑 호텔!\n루프탑 바 FLAIR 와 이그제큐티브 라운지에서 최고의 야경을 경험하세요!",
@@ -2226,7 +2227,8 @@
    "klook": {
     "url": "https://www.klook.com/ko/hotels/detail/619008-the-ritzcarlton-shanghai-pudong/?aid=149333",
     "label": "가격 보기"
-   }
+   },
+   "tripId": "346412"
   },
   {
    "id": "hotel03",
@@ -2247,7 +2249,8 @@
    },
    "ord": 2,
    "image": "",
-   "emoji": "🏨"
+   "emoji": "🏨",
+   "tripId": "345055"
   },
   {
    "id": "hotel04",
@@ -2268,7 +2271,8 @@
    },
    "ord": 3,
    "image": "",
-   "emoji": "🏨"
+   "emoji": "🏨",
+   "tripId": "346403"
   },
   {
    "id": "hotel05",
@@ -2289,7 +2293,8 @@
    },
    "ord": 4,
    "image": "",
-   "emoji": "🏨"
+   "emoji": "🏨",
+   "tripId": "375216"
   },
   {
    "id": "hotel06",
@@ -2309,7 +2314,8 @@
    },
    "ord": 5,
    "image": "",
-   "emoji": "🏨"
+   "emoji": "🏨",
+   "tripId": "345016"
   },
   {
    "id": "hotel07",
@@ -2329,7 +2335,8 @@
    },
    "ord": 6,
    "image": "",
-   "emoji": "🏨"
+   "emoji": "🏨",
+   "tripId": "387238"
   },
   {
    "id": "hotel08",
@@ -2349,7 +2356,8 @@
    },
    "ord": 7,
    "image": "",
-   "emoji": "🏨"
+   "emoji": "🏨",
+   "tripId": "387239"
   },
   {
    "id": "hotel09",
@@ -2365,7 +2373,7 @@
    "image": "",
    "emoji": "👨‍👩‍👧‍👦",
    "ord": 8,
-   "photosUrl": "https://kr.trip.com/hotels/shanghai-hotel-detail-660322/green-court-residence-city-center-shanghai/"
+   "tripId": "660322"
   },
   {
    "id": "hotel10",
@@ -2381,7 +2389,7 @@
    "image": "",
    "emoji": "👨‍👩‍👧‍👦",
    "ord": 9,
-   "photosUrl": "https://kr.trip.com/hotels/shanghai-hotel-detail-439749/fraser-residence-shanghai/"
+   "tripId": "439749"
   },
   {
    "id": "hotel11",
@@ -2401,7 +2409,7 @@
     "url": "https://www.klook.com/ko/hotels/detail/268434-ifc-residence/?aid=149333",
     "label": "가격 보기"
    },
-   "photosUrl": "https://kr.trip.com/hotels/shanghai-hotel-detail-6238773/ifc-residence/"
+   "tripId": "6238773"
   }
  ],
  "shops": [
