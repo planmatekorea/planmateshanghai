@@ -2387,9 +2387,186 @@
     {
      "src": "img/rest25-02.jpg",
      "cap": "桃江路 플라타너스 길의 가게 전경"
+    },
+    {
+     "src": "img/rest25-03.jpg",
+     "cap": "오픈 키친에서 굽는 크레페"
+    },
+    {
+     "src": "img/rest25-04.jpg",
+     "cap": "빨간 등이 달린 실내"
     }
    ],
-   "ord": 24
+   "ord": 24,
+   "video": {
+    "src": "img/v/rest25-flambe.mp4",
+    "poster": "img/v/rest25-flambe.jpg",
+    "cap": "🔥 테이블에서 불 붙여 주는 디저트 크레페 (19초 · 소리 없음)",
+    "capEn": "🔥 Flambé dessert crêpe at the table (19 s · no sound)"
+   },
+   "price": "갈레트 78~138 RMB · 디저트 크레페 55~69 RMB",
+   "menu": {
+    "note": "손님이 찍은 메뉴판 사진 기준 · 가격이 바뀌었을 수 있어요 · 단위 RMB",
+    "noteEn": "From a customer photo of the menu · prices may have changed · RMB",
+    "groups": [
+     {
+      "name": "🌊 해산물 갈레트 (메밀)",
+      "items": [
+       {
+        "zh": "La Marin",
+        "ko": "관자·버섯·베이컨, 화이트와인 크림소스",
+        "en": "Scallops, mushroom, bacon, white wine cream",
+        "p": "138"
+       },
+       {
+        "zh": "La Barreur",
+        "ko": "라클렛 치즈·감자·훈제연어·캐러멜 양파",
+        "en": "Raclette, potato, smoked salmon, caramelised onion",
+        "p": "115"
+       },
+       {
+        "zh": "La Piano",
+        "ko": "훈제연어·시금치·달걀·크림",
+        "en": "Smoked salmon, spinach, egg, cream",
+        "p": "98"
+       },
+       {
+        "zh": "La Corsaire",
+        "ko": "훈제연어·마스카르포네·달걀·레몬",
+        "en": "Smoked salmon, mascarpone, egg, lemon",
+        "p": "98"
+       },
+       {
+        "zh": "La Bosco",
+        "ko": "해산물(홍합·오징어·새우) 화이트와인 크림소스",
+        "en": "Mixed seafood in white wine cream",
+        "p": "88"
+       },
+       {
+        "zh": "La Moussaillon",
+        "ko": "새우·망고·아스파라거스·대구, 레몬갈릭소스",
+        "en": "Shrimp, mango, asparagus, cod",
+        "p": "108"
+       }
+      ],
+      "nameEn": "🌊 Seafood galettes (buckwheat)"
+     },
+     {
+      "name": "🥩 고기·치즈 갈레트 (메밀)",
+      "items": [
+       {
+        "zh": "La Complète",
+        "ko": "햄·에멘탈 치즈·달걀 (가장 기본)",
+        "en": "Ham, Emmental, egg (the classic)",
+        "p": "80"
+       },
+       {
+        "zh": "La Super Complète",
+        "ko": "햄·에멘탈·카망베르·블루치즈·달걀",
+        "en": "Ham, Emmental, Camembert, blue cheese, egg",
+        "p": "108"
+       },
+       {
+        "zh": "L'Eckmühl",
+        "ko": "라클렛 치즈·감자·베이컨·양파·크림",
+        "en": "Raclette, potato, bacon, onion, cream",
+        "p": "118"
+       },
+       {
+        "zh": "Les Pierres Noires",
+        "ko": "카망베르·훈제햄·토마토·달걀",
+        "en": "Camembert, smoked ham, tomato, egg",
+        "p": "115"
+       },
+       {
+        "zh": "La Roscoff",
+        "ko": "다진 소고기·크림·감자·양파·달걀",
+        "en": "Ground beef, cream, potato, onion, egg",
+        "p": "98"
+       },
+       {
+        "zh": "La Vieille",
+        "ko": "오리 콩피·파프리카·토마토·꿀소스·호두",
+        "en": "Duck confit, pepper, tomato, honey, walnut",
+        "p": "98"
+       },
+       {
+        "zh": "La Finistérienne",
+        "ko": "커리 치킨·시금치·달걀·크림",
+        "en": "Curry chicken, spinach, egg, cream",
+        "p": "88"
+       },
+       {
+        "zh": "L'Italienne",
+        "ko": "프로슈토·에멘탈·토마토·마스카르포네·올리브",
+        "en": "Prosciutto, Emmental, tomato, mascarpone, olive",
+        "p": "108"
+       }
+      ],
+      "nameEn": "🥩 Meat & cheese galettes"
+     },
+     {
+      "name": "🥬 채식 갈레트",
+      "items": [
+       {
+        "zh": "La Kéréon",
+        "ko": "에멘탈·블루치즈·염소치즈·솔티드 캐러멜",
+        "en": "Emmental, blue & goat cheese, salted caramel",
+        "p": "128"
+       },
+       {
+        "zh": "La Brocéliande",
+        "ko": "구운 염소치즈·호두 (꿀 선택)",
+        "en": "Grilled goat cheese, walnuts (honey optional)",
+        "p": "88"
+       },
+       {
+        "zh": "La Brestoise",
+        "ko": "에멘탈·라타투이·달걀",
+        "en": "Emmental, ratatouille, egg",
+        "p": "88"
+       },
+       {
+        "zh": "L'Ar Men",
+        "ko": "에멘탈·토마토·시금치·디종 머스터드",
+        "en": "Emmental, tomato, spinach, Dijon",
+        "p": "78"
+       }
+      ],
+      "nameEn": "🥬 Vegetarian galettes"
+     },
+     {
+      "name": "🍌 디저트 크레페",
+      "items": [
+       {
+        "zh": "焦糖香蕉薄饼",
+        "ko": "캐러멜 바나나 크레페 ⭐인기 1위",
+        "en": "Caramel banana crêpe ⭐ #1",
+        "p": "55"
+       },
+       {
+        "zh": "火焰冰淇淋",
+        "ko": "불 붙여 주는 플랑베 아이스크림 크레페 🔥",
+        "en": "Flambé crêpe with ice cream 🔥",
+        "p": "69"
+       }
+      ],
+      "nameEn": "🍌 Dessert crêpes"
+     },
+     {
+      "name": "🍎 음료",
+      "items": [
+       {
+        "zh": "Keltys Cider",
+        "ko": "브르타뉴 유기농 사과주 (1병)",
+        "en": "Organic Breton cider (bottle)",
+        "p": "188"
+       }
+      ],
+      "nameEn": "🍎 Drinks"
+     }
+    ]
+   }
   }
  ],
  "sights": [
