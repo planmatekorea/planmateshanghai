@@ -426,7 +426,7 @@
 
   <div class="wx" id="wx" hidden><button type="button" class="wx-top" id="wxTop" aria-expanded="false"><span class="wx-ic" id="wxIc">🌤️</span><span class="wx-main"><div class="wx-l1" id="wxL1"></div><div class="wx-l2" id="wxL2"></div></span><span class="wx-arrow">▼</span></button><div class="wx-more" id="wxMore"></div></div>
 
-  <div class="panel active" id="panel-list"><div id="homePromo"></div><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div id="restaurantList"></div></div>
+  <div class="panel active" id="panel-list"><div id="homePromo"></div><div id="guideBannerWrap" style="margin-bottom:14px"><button type="button" class="gd-card" id="guideBanner" style="margin-bottom:4px;background:#FFF8E1;border-color:#F0DFA0"><span class="gd-ico">✈️</span><span class="gd-body"><span class="gd-title">처음 오세요? 입국카드·결제 준비!</span><div class="gd-sub">출발 전에 끝내두면 도착해서 편해요</div></span><span class="gd-prog">보기 ›</span></button><div style="text-align:right"><button type="button" id="guideBannerOff" style="background:none;border:none;color:#888;font-size:12px;padding:4px 6px;cursor:pointer;font-family:inherit">✕ 다시 보지 않기</button></div></div><div class="shop-chips" id="restCats"></div><div id="restaurantList"></div></div>
   <div class="panel" id="panel-search"><div id="searchList"></div></div>
   <div class="panel" id="panel-sights"><div id="sightsList"></div></div>
   <div class="panel" id="panel-hotels"><div class="shop-chips" id="hotelTiers"></div><div id="hotelsList"></div></div>
@@ -491,7 +491,7 @@
   <button type="button" class="install-close" id="installClose" aria-label="닫기">✕</button>
 </div>
 
-<script src="i18n-en.js?v=4"></script>
+<script src="i18n-en.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -508,7 +508,7 @@
     QUEUE_FEE: 5000,
     CAFE_REVIEW_URL: 'https://cafe.naver.com/f-e/cafes/31723689/menus/5?viewType=L',                             // 줄서기 후 '후기 쓰기' 버튼이 열 네이버 카페 주소(글쓰기·게시판)                                 // 줄서기 대행료(원)
     PAY_URL: '',                                     // 카카오페이·토스 송금 링크(선택)
-    DATA_VERSION: '51'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
+    DATA_VERSION: '53'                                // 데이터 갱신 시 숫자를 올리면 캐시가 새로 고쳐집니다
   }, window.PLANMATE_CONFIG || {});
 
   // ===== 언어 (한국어 / English) — 오른쪽 위 배지를 누르면 바뀌어요 =====
@@ -559,6 +559,7 @@
     ['restaurants', 'sights', 'hotels', 'shops'].forEach(function (k) {
       (p[k] || []).forEach(function (x) {
         if (x.cat && cats[x.cat]) x.cat = cats[x.cat];
+        if (x.sub && cats[x.sub]) x.sub = cats[x.sub];
         var e = P[x.id]; if (!e) return;
         if (e.address != null && x.address) x.addressZh = x.address;
         ['name', 'nameKr', 'desc', 'price', 'hours', 'floor', 'phoneNote', 'address', 'where', 'note'].forEach(function (f) { if (e[f] != null) x[f] = e[f]; });
@@ -601,7 +602,7 @@
 
 
   var MAX_PHOTOS = 3;
-  var state = { places: { rest: [], sight: [], hotel: [], shop: [] }, categories: [], shopCats: [], shopCat: '', hotelTier: '', logo: '', reviews: [], keyword: '', nearby: null, writeType: 'rest', photos: [], gallery: [], gIndex: 0, sending: false };
+  var state = { places: { rest: [], sight: [], hotel: [], shop: [] }, categories: [], shopCats: [], shopCat: '', restCat: '', hotelTier: '', logo: '', reviews: [], keyword: '', nearby: null, writeType: 'rest', photos: [], gallery: [], gIndex: 0, sending: false };
   var TYPE_KEY = { rest: 'restaurants', sight: 'sights', hotel: 'hotels', shop: 'shops' };
   var TYPE_LABEL = { rest: '맛집', sight: '관광지', hotel: '호텔', shop: '쇼핑' };
   function defEmoji(type, p) { return type === 'hotel' ? hotelStars(p.stars) : (type === 'shop' ? '🛍️' : '🏛️'); }
@@ -850,7 +851,7 @@
   function matches(type, p) {
     if (isLocked(p) && (state.keyword || state.nearby)) return false;
     if (state.keyword) {
-      var hay = normKo([p.name, p.nameKr, p.address, p.cat, p.desc, type === 'hotel' ? (p.stars + '성급') : '', (ALIASES[p.id] || []).join(' '), (p.aliases || []).join(' ')].join(' '));
+      var hay = normKo([p.name, p.nameKr, p.address, p.cat, p.sub, p.desc, type === 'hotel' ? (p.stars + '성급') : '', (ALIASES[p.id] || []).join(' '), (p.aliases || []).join(' ')].join(' '));
       if (!kwTerms(state.keyword).some(function (t) { t = normKo(t); return t && hay.indexOf(t) >= 0; })) return false;
     }
     if (state.nearby) {
@@ -866,7 +867,7 @@
   function card(type, p) {
     if (isLocked(p)) return lockedCard(type, p);
     var cat = (type === 'shop' ? state.shopCats : state.categories).find(function (c) { return c.name === p.cat; }) || { emoji: type === 'shop' ? '🛍️' : '🍜' };
-    var tag = (type === 'rest' || type === 'shop') ? cat.emoji + ' ' + esc(p.cat || (type === 'shop' ? '쇼핑' : '')) : (type === 'sight' ? '🏛️ 관광지' : esc(tierLabel(p)));
+    var tag = (type === 'rest' || type === 'shop') ? cat.emoji + ' ' + esc(p.cat || (type === 'shop' ? '쇼핑' : '')) + (p.sub ? ' · ' + esc(p.sub) : '') : (type === 'sight' ? '🏛️ 관광지' : esc(tierLabel(p)));
     var avg = avgOf(type, p.id);
     var thumb = p.image ? thumbImg(safeUrl(p.image)) : esc(p.emoji || defEmoji(type, p));
     var sub = (type === 'rest' || type === 'shop') ? '<div class="rest-name-sub">' + esc(p.nameKr || '') + '</div>' : '';
@@ -875,13 +876,13 @@
   }
 
   function renderType(type, containerId) {
-    var items = state.places[type].filter(function (p) { return matches(type, p) && (type !== 'shop' || !state.shopCat || p.cat === state.shopCat) && (type !== 'hotel' || !state.hotelTier || p.tier === state.hotelTier); });
+    var items = state.places[type].filter(function (p) { return matches(type, p) && (type !== 'shop' || !state.shopCat || p.cat === state.shopCat) && (type !== 'rest' || !state.restCat || p.cat === state.restCat) && (type !== 'hotel' || !state.hotelTier || p.tier === state.hotelTier); });
     if (state.nearby) items.sort(function (a, b) { return a._d - b._d; });
     else if (!isOpen()) items = items.filter(function (p) { return !p.locked; }).concat(items.filter(function (p) { return p.locked; }));
     $(containerId).innerHTML = passBanner(type) + (items.length ? items.map(function (p) { return card(type, p); }).join('') : '<div class="empty">' + (state.keyword || state.nearby || state.shopCat ? (type === 'shop' ? '조건에 맞는 항목이 없어요' : '조건에 맞는 장소가 없어요') : (type === 'shop' ? '쇼핑 추천을 준비 중이에요. 곧 올릴게요!' : '등록된 장소가 없어요')) + '</div>');
   }
   // 호텔 등급: 럭셔리 5성급 / 가성비 5성급 / 가성비 호텔
-  var HOTEL_TIERS = [{ id: '', label: '🏨 전체' }, { id: 'lux5', label: '💎 럭셔리 5성급' }, { id: 'value5', label: '👍 가성비 5성급' }, { id: 'value', label: '💰 가성비 호텔' }, { id: 'family', label: '👨‍👩‍👧‍👦 대가족 레지던스' }];
+  var HOTEL_TIERS = [{ id: '', label: '🏨 전체' }, { id: 'lux5', label: '💎 럭셔리 5성급' }, { id: 'value5', label: '👍 가성비 5성급' }, { id: 'four', label: '⭐ 4성급' }, { id: 'value', label: '💰 가성비 호텔' }, { id: 'family', label: '👨‍👩‍👧‍👦 레지던스' }];
   function tierLabel(p) { var t = HOTEL_TIERS.find(function (x) { return x.id && x.id === p.tier; }); return t ? t.label : '🏨 호텔'; }
   function renderHotelTiers() {
     $('hotelTiers').innerHTML = HOTEL_TIERS.filter(function (t) { return !t.id || state.places.hotel.some(function (p) { return p.tier === t.id; }); })
@@ -1007,6 +1008,10 @@
     document.querySelector('.tab[data-tab="write"]').addEventListener('click', function () { tkLoad(false); });
     tkRender();
   }
+  function renderRestChips() {   // 맛집 큰 분류: 중식 / 야경 / 한식 / 양식 / 일식 / 카페·나이차
+    var all = [{ name: '', emoji: '🍽️', label: EN ? 'All' : '전체' }].concat(state.categories.filter(function (c) { return state.places.rest.some(function (p) { return p.cat === c.name; }); }).map(function (c) { return { name: c.name, emoji: c.emoji, label: c.name }; }));
+    $('restCats').innerHTML = all.map(function (c) { return '<button type="button" class="shop-chip' + (state.restCat === c.name ? ' on' : '') + '" data-cat="' + esc(c.name) + '">' + esc(c.emoji) + ' ' + esc(c.label) + '</button>'; }).join('');
+  }
   function renderShopChips() {
     var all = [{ name: '', emoji: '🛍️', label: '전체' }].concat(state.shopCats.map(function (c) { return { name: c.name, emoji: c.emoji, label: c.name }; }));
     $('shopCats').innerHTML = all.map(function (c) { return '<button type="button" class="shop-chip' + (state.shopCat === c.name ? ' on' : '') + '" data-cat="' + esc(c.name) + '">' + esc(c.emoji) + ' ' + esc(c.label) + '</button>'; }).join('');
@@ -1025,7 +1030,7 @@
     });
     $('searchList').innerHTML = '<div class="search-head">🔎 "' + esc(state.keyword) + '" 통합 검색 · ' + total + '곳</div>' + (total ? html : '<div class="empty">검색 결과가 없어요<br><small>다른 단어로 찾아보세요 (예: 베이징덕, 딤섬, 호텔)</small></div>');
   }
-  function renderAll() { renderSearch(); renderType('rest', 'restaurantList'); renderType('sight', 'sightsList'); renderHotelTiers(); renderType('hotel', 'hotelsList'); renderShopChips(); renderType('shop', 'shopList'); if ($('infoModal').classList.contains('show') && state.openItem) renderModalReviews(); }
+  function renderAll() { renderSearch(); renderRestChips(); renderType('rest', 'restaurantList'); renderType('sight', 'sightsList'); renderHotelTiers(); renderType('hotel', 'hotelsList'); renderShopChips(); renderType('shop', 'shopList'); if ($('infoModal').classList.contains('show') && state.openItem) renderModalReviews(); }
 
   // ===== 상세 모달 =====
   // 지도 3종 연결: 정확한 좌표(geo, 중국 지도 좌표계)가 있으면 그 자리에 핀을 꽂고, 없으면 중국어 가게 이름으로 검색해요
@@ -1075,7 +1080,7 @@
   }
   function menuHtml(p) {
     var m = p.menu; if (!m || !m.groups) return '';
-    return '<details class="menu-box" data-notr><summary>' + (EN ? '📋 Menu & prices (show the Chinese name to order)' : '📋 메뉴판 · 가격 (중국어 이름을 보여주며 주문하세요)') + '</summary>' +
+    return '<details class="menu-box" data-notr' + (m.open ? ' open' : '') + '><summary>' + (m.title ? esc(EN ? (m.titleEn || m.title) : m.title) : (EN ? '📋 Menu & prices (show the Chinese name to order)' : '📋 메뉴판 · 가격 (중국어 이름을 보여주며 주문하세요)')) + '</summary>' +
       m.groups.map(function (g) { return '<div class="menu-g">' + esc(EN ? (g.nameEn ||g.name).replace('양꼬치·꼬치', 'Skewers').replace('해산물·기타', 'Seafood & more').replace('채소구이', 'Grilled veg').replace('식사', 'Rice & noodles').replace('찬 요리·디저트', 'Cold dishes & dessert') : g.name) + '</div>' + g.items.map(function (it) { return '<div class="menu-i"><div class="mz">' + esc(it.zh) + '<small>' + esc(EN ? it.en : it.ko) + '</small></div><div class="mp">¥' + esc(it.p) + '</div></div>'; }).join(''); }).join('') +
       '<div class="menu-note">' + esc(EN ? (m.noteEn || '') : (m.note || '')) + '</div></details>';
   }
@@ -1104,7 +1109,7 @@
       list.map(function (x, k) {
         return '<div class="br-item' + (bv.me && k === 0 ? ' near' : '') + '"><div class="br-name">' + (bv.me && k === 0 ? '⭐ ' : '') + esc(brLabel(x.b)) + (x.d != null ? '<span class="br-dist">' + (x.d < 1 ? Math.round(x.d * 1000) + 'm' : x.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
           '<div class="br-addr">' + esc(x.b[1]) + ' ' + addrCopyBtn(x.b[1]) + '</div>' + mapLinks(brPlace(p, x.b)) +
-          '<button type="button" class="br-wx" data-act="wxbranch" data-bi="' + x.i + '">' + (EN ? '💚 Get a queue number in WeChat (free)' : '💚 위챗에서 이 지점 번호표 직접 뽑기 (무료)') + '</button>' + (EN ? '</div>' : '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>');
+          (o.type !== 'rest' ? '</div>' : '<button type="button" class="br-wx" data-act="wxbranch" data-bi="' + x.i + '">' + (EN ? '💚 Get a queue number in WeChat (free)' : '💚 위챗에서 이 지점 번호표 직접 뽑기 (무료)') + '</button>' + (EN ? '</div>' : '<button type="button" class="br-q" data-act="qbranch" data-bi="' + x.i + '">🕒 이 지점 줄서기 요청 (' + CONFIG.QUEUE_FEE.toLocaleString() + '원)</button></div>'));
       }).join('') +
       '<div class="blog-hint">지점 정보는 고덕지도 기준이에요. 문을 닫았거나 옮긴 곳이 있을 수 있어요.</div>' +
       '<button class="book-btn secondary" data-act="qback">‹ 상세로 돌아가기</button>';
@@ -1160,12 +1165,12 @@
     if (type === 'hotel') rows += '<div class="modal-info-row"><span class="icon">⭐</span> ' + (p.stars > 0 ? p.stars + (p.tier === 'family' ? '성급 레지던스' : '성급 호텔') : '호텔') + (p.tier ? ' · ' + esc(tierLabel(p).replace(/^\S+\s/, '')) : '') + '</div>';
     if (type !== 'shop' || p.address) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">📍</span><span style="flex:1;min-width:0;word-break:break-word">' + (p.address ? esc(p.address) + (p.floor ? ' <b class="floor-kr">' + esc(p.floor) + '</b>' : '') + ' ' + addrCopyBtn(p.addressZh || p.address) + (p.addressZh && p.addressZh !== p.address ? '<div class="addr-zh">' + esc(p.addressZh) + '</div>' : '') + '<br>' + mapLinks(p) : '주소 없음') + '</span></div>';
     if ((type !== 'sight' && type !== 'shop') || p.phone) rows += '<div class="modal-info-row"><span class="icon">📞</span> ' + esc(p.phone || '번호 없음') + (p.phoneNote ? ' <span style="font-size:12px;color:#888">(' + esc(p.phoneNote) + ')</span>' : '') + (p.phone ? ' <a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">전화걸기</a>' : '') + '</div>';
-    if (type === 'rest' && p.branches && p.branches.length > 1) rows += '<div class="chain-row">🔗 <span><b>체인점</b> · 상하이에 <b>' + p.branches.length + '곳</b></span><button type="button" data-act="branches">내 근처 지점 보기</button></div>';
+    if ((type === 'rest' || type === 'shop') && p.branches && p.branches.length > 1) rows += '<div class="chain-row">🔗 <span><b>' + (type === 'shop' ? '매장' : '체인점') + '</b> · 상하이에 <b>' + p.branches.length + '곳</b></span><button type="button" data-act="branches">' + (type === 'shop' ? '매장 위치 보기' : '내 근처 지점 보기') + '</button></div>';
     if (p.price) rows += '<div class="modal-info-row"><span class="icon">💰</span> ' + esc(p.price) + '</div>';
     if (p.hours) rows += '<div class="modal-info-row"><span class="icon">🕒</span> ' + esc(p.hours) + '</div>';
     if (p.note) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">💡</span><span style="flex:1;min-width:0">' + esc(p.note) + '</span></div>';
     if (p.where) rows += '<div class="modal-info-row" style="align-items:flex-start"><span class="icon">🛒</span><span style="flex:1;min-width:0">' + esc(p.where) + '</span></div>';
-    if (type === 'rest' || (type === 'shop' && p.cat)) rows += '<div class="modal-info-row"><span class="icon">🏷️</span> ' + ((cat && cat.emoji) || (type === 'shop' ? '🛍️' : '🍜')) + ' ' + esc(p.cat || '') + '</div>';
+    if (type === 'rest' || (type === 'shop' && p.cat)) rows += '<div class="modal-info-row"><span class="icon">🏷️</span> ' + ((cat && cat.emoji) || (type === 'shop' ? '🛍️' : '🍜')) + ' ' + esc(p.cat || '') + (p.sub ? ' · ' + esc(p.sub) : '') + '</div>';
     var buttons = '';
     if (type !== 'shop' && hasXY(p)) buttons += '<button class="book-btn" data-act="route">' + (isPicked(type, p.id) ? '✓ 동선에 담겼어요 (누르면 빼기)' : (type === 'hotel' ? '🏨 이 호텔에서 출발하기 (동선)' : '🗺️ 동선에 담기')) + '</button>';
     if (type === 'rest' && canWx(p)) buttons += '<button class="book-btn wx-btn" data-act="wxq">' + (EN ? '💚 Get a queue number in WeChat (free)' : '💚 위챗에서 번호표 직접 뽑기 (무료)') + '</button>';
@@ -1525,8 +1530,8 @@
 
   // 장소 성격: 낮 / 식사 / 밤
   function kindOf(o) {
-    var p = o.p, c = String(p.cat || '');
-    if (o.t === 'rest') { if (/BAR|바|술/i.test(c)) return 'night'; if (/카페|cafe|디저트/i.test(c)) return 'day'; return 'meal'; }
+    var p = o.p, c = String(p.cat || '') + ' ' + String(p.sub || '');
+    if (o.t === 'rest') { if (/BAR|바|술|야경/i.test(c)) return 'night'; if (/카페|cafe|디저트|나이차/i.test(c)) return 'day'; return 'meal'; }
     if (p.slot === 'night') return 'night';
     return 'day';
   }
@@ -1905,6 +1910,7 @@
   $('searchClearBtn').addEventListener('click', function () { $('searchInput').value = ''; state.keyword = ''; state.searchView = false; state.nearby = null; renderAll(); });
   $('nearbyBtn').addEventListener('click', nearby);
   $('hotelTiers').addEventListener('click', function (e) { var b = e.target.closest('.shop-chip'); if (!b) return; state.hotelTier = b.dataset.tier; renderAll(); });
+  $('restCats').addEventListener('click', function (e) { var b = e.target.closest('.shop-chip'); if (!b) return; state.restCat = b.dataset.cat; renderAll(); });
   $('shopCats').addEventListener('click', function (e) { var b = e.target.closest('.shop-chip'); if (!b) return; state.shopCat = b.dataset.cat; renderAll(); });
   ['restaurantList', 'sightsList', 'hotelsList', 'shopList', 'searchList'].forEach(function (cid) {
     $(cid).addEventListener('click', function (e) { if (e.target.closest('[data-act="pass"]')) { openPassModal(); return; } var ra = e.target.closest('.rc-add'); if (ra) { e.stopPropagation(); togglePick(ra.dataset.route, ra.dataset.rid); return; } var c = e.target.closest('.rest-card'); if (c && e.target.closest('.br-go') && state.nearby) { bv.me = { lat: state.nearby.lat, lng: state.nearby.lng }; openDetail(c.dataset.type, c.dataset.id); openBranches({ type: c.dataset.type, id: c.dataset.id }); return; } if (c) { if (c.dataset.lock) openPassModal(); else openDetail(c.dataset.type, c.dataset.id); } });
