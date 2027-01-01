@@ -1,6 +1,7 @@
 {
  "listTitle": "Before you go",
  "listNote": [
+  "New: **C-ETA pre-registration** for visa-free Korean, Japanese, NZ & Peruvian passports (required from April 1, 2027).",
   "Fill in the **arrival card** online before your flight and screenshot the QR.",
   "**Alipay** is the main way to pay; **WeChat Pay** is a handy backup (WeChat is also China's main messenger).",
   "Google, Instagram and WhatsApp are blocked on local networks — a **travel eSIM** gets around this."
@@ -11,7 +12,7 @@
    "id": "entry",
    "icon": "🛂",
    "title": "Entry",
-   "desc": "Fill in the arrival card before you fly"
+   "desc": "C-ETA pre-registration & arrival card"
   },
   {
    "id": "pay",
@@ -33,6 +34,80 @@
   }
  ],
  "guides": [
+  {
+   "id": "c-eta",
+   "icon": "📝",
+   "title": "Visa-free pre-registration (C-ETA)",
+   "sub": "Korean, Japanese, NZ & Peruvian passports · required from April 1, 2027",
+   "time": "About 10 min",
+   "basis": "Based on official notices (checked Jan 2, 2027) · screenshots coming after the site opens",
+   "why": "From **January 4, 2027**, ordinary passport holders from **Korea, Japan, New Zealand and Peru** entering China **visa-free** must submit an online **C-ETA** declaration before travel. Visa-free entry itself does not change. This is **separate from the arrival card**.",
+   "prep": [
+    "Passport (ordinary)",
+    "Flight and entry date",
+    "Hotel address in China",
+    "Phone number and email"
+   ],
+   "links": [
+    {
+     "label": "Open the official C-ETA site",
+     "url": "http://consular.mfa.gov.cn/CETA/"
+    }
+   ],
+   "sections": [
+    {
+     "title": "① Do I need it?",
+     "bullets": [
+      "Yes, if you enter **visa-free** on an ordinary **Korean, Japanese, NZ or Peruvian** passport",
+      "No, if you hold a Chinese **visa** or **residence permit**",
+      "Other nationalities: not required for now"
+     ]
+    },
+    {
+     "title": "② When is it required?",
+     "bullets": [
+      "**Jan 4 – Mar 31, 2027**: trial period. You can still be admitted without it after border checks",
+      "**From April 1, 2027**: without an approved C-ETA you will need a **visa**",
+      "Processing time not announced yet, so apply **a few days before** you fly"
+     ]
+    },
+    {
+     "title": "③ How to apply",
+     "steps": [
+      {
+       "text": "Open the **official site** above",
+       "note": "Check the address is **consular.mfa.gov.cn**. Beware of paid look-alike agents."
+      },
+      {
+       "text": "Enter passport details, travel dates and hotel, then **submit**",
+       "note": "The site opens on Jan 4; step-by-step screenshots coming soon."
+      },
+      {
+       "text": "**Screenshot** the approval screen",
+       "note": "So you can show it offline."
+      }
+     ]
+    },
+    {
+     "title": "Good to know",
+     "bullets": [
+      "C-ETA is **not a visa**. It pre-registers your visa-free entry",
+      "You still fill in the **arrival card** (s.nia.gov.cn) separately",
+      "Fees not announced yet"
+     ]
+    }
+   ],
+   "tips": [
+    "Required from April 1",
+    "Separate from the arrival card",
+    "Use only mfa.gov.cn"
+   ],
+   "source": {
+    "name": "Source: Korean MOFA travel safety notice (Jan 2027)",
+    "url": "https://www.0404.go.kr/bbs/safetyNtc/2347937/detail2?ntnCd=189"
+   },
+   "cat": "entry"
+  },
   {
    "id": "arrival-card",
    "icon": "🛬",
